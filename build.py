@@ -269,7 +269,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=12">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=13">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -335,7 +335,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=12" defer></script>{extra_js}
+<script src="{p}js/site.js?v=13" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -905,16 +905,18 @@ def map_section(p, n="07"):
 </section>'''
 
 def ga_snippet():
+    gc = SITECFG.get('goatcounter_code', '').strip()
+    out = f'<script data-goatcounter="https://{gc}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' if gc else ''
     gid = SITECFG.get('ga_measurement_id', '').strip()
-    if not gid: return ''
-    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>\n'
+    if not gid: return out
+    return out + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>\n'
             f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{gid}");</script>\n')
 
 def privacy():
     p = ''
     gid = SITECFG.get('ga_measurement_id', '').strip()
     ga = ('<h2>Analytics</h2><p>We use Google Analytics to understand how visitors use this site: which pages are viewed, roughly where visits come from, and which buttons are used (for example, tapping our phone number or the estimate button). Google Analytics uses cookies and collects information such as your browser, device and an approximate location. We do not send your name, phone number, project details or photos to Google Analytics. You can learn how Google uses this data at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">policies.google.com/technologies/partner-sites</a>, and you can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Google Analytics opt-out browser add-on</a>.</p>'
-          if gid else '<h2>Analytics</h2><p>This site does not currently use analytics or advertising trackers.</p>')
+          if gid else ('<h2>Analytics</h2><p>We use GoatCounter, a privacy-friendly visitor counter, to see how many people visit this site, which pages they view, roughly where visits come from (for example Google or Facebook), and which buttons are used, such as tapping our phone number or the estimate button. GoatCounter does not use cookies, does not track you across other websites, and does not collect your name, phone number, project details or photos. Learn more at <a href="https://www.goatcounter.com/help/privacy" rel="noopener" target="_blank">goatcounter.com/help/privacy</a>.</p>' if SITECFG.get('goatcounter_code') else '<h2>Analytics</h2><p>This site does not currently use analytics or advertising trackers.</p>'))
     body = f'''<main id="main"><section class="phero plain"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Privacy</nav><h1 class="h-xl">Privacy policy</h1><p class="lead">Last updated {datetime.date.today().strftime("%B %-d, %Y")}.</p></div></section>
 <section class="sec"><div class="wrap faq" style="max-width:820px;font-size:17px">
 <h2>Who we are</h2><p>Southern Scapes LLC is a locally owned outdoor construction company serving Memphis and West Tennessee. Questions about this policy: call {TEL}.</p>

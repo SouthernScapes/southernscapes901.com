@@ -59,6 +59,7 @@
   d.addEventListener('click',function(e){
     var a=e.target.closest('a[data-track]');if(!a)return;
     var prm={link_location:a.dataset.loc||'',page_path:location.pathname};
+    if(window.ssTrack){window.ssTrack(a.dataset.track,prm);return}
     if(typeof window.gtag==='function')window.gtag('event',a.dataset.track,prm);else window.dataLayer.push(Object.assign({event:a.dataset.track},prm));
   });
 

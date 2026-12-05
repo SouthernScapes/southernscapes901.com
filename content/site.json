@@ -1,4 +1,5 @@
 {
-  "_help": "Site-wide settings. ga_measurement_id: your Google Analytics 4 ID (starts with G-). Leave empty to turn analytics off.",
-  "ga_measurement_id": ""
+  "_help": "Site-wide settings. ga_measurement_id: your Google Analytics 4 ID (starts with G-). Leave empty to turn analytics off. goatcounter_code: GoatCounter account (dashboard at https://<code>.goatcounter.com).",
+  "ga_measurement_id": "",
+  "goatcounter_code": "southernscapes901"
 }
