@@ -269,7 +269,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=13">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=14">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -335,7 +335,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=13" defer></script>{extra_js}
+<script src="{p}js/site.js?v=14" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -378,7 +378,7 @@ def final_cta(title, p):
     <h2 class="h-l" id="final-h" style="margin-top:18px;max-width:900px">{e(title)}</h2>
     {tel("phone", TEL, "final_cta")}
     <div class="ctas">{est("btn-gold", "Request an Estimate", "final_cta")}{tool("btn btn-line", "Design Your Yard Free", "final_cta")}</div>
-    <div class="next">
+    <div class="cta-next">
       <div><b>Request</b>Send the estimate form or call. It takes a couple of minutes.</div>
       <div><b>Hours</b>Monday–Friday, 7:00 AM – 5:00 PM.</div>
       <div><b>Already a client?</b><a href="{LOGIN}" target="_blank" rel="noopener" style="color:#fff">Log in to your client hub →</a></div>
