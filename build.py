@@ -107,12 +107,12 @@ def diagram_block(p, which=("wall", "patio"), uid="d"):
         lab = f' aria-labelledby="{uid}-t{i}"' if len(which) > 1 else f' aria-label="{e(name)} diagram"'
         panels += (f'<div class="panel" id="{uid}-p{i}" role="tabpanel"{lab}{"" if i==0 else " hidden"}>'
                    f'<div class="diagram"><img src="{p}img/{f}" alt="{e(alt)}" width="{w}" height="{h}">{legend(lg)}'
-                   f'<p class="diagram-note">Typical section for illustration. Final design depends on height, soil and site conditions.</p></div></div>')
+                   f'<p class="diagram-note">Typical section for illustration. Final design depends on {"height, soil and site conditions" if k == "wall" else "soil, use and site conditions"}.</p></div></div>')
     t = f'<div class="tabs" role="tablist" aria-label="Construction diagrams">{tabs}</div>' if tabs else ''
     return t + panels
 
 SERV = [
- dict(slug="custom-retaining-walls", name="Custom Retaining Walls", short="Retaining Walls", cat="walls",
+ dict(slug="custom-retaining-walls", gal="Retaining wall", name="Custom Retaining Walls", short="Retaining Walls", cat="walls",
   card="8oktomi87ob2mi7klgvjhzbqw6fi", hero="img/hero.jpg",
   blurb="Standard and engineered walls with proper base preparation, reinforcement and drainage, built to hold grade for the long run.",
   title="Retaining Wall Contractor in Memphis, TN | Southern Scapes",
@@ -129,7 +129,7 @@ SERV = [
    ("Do you remove and replace failing retaining walls?", "<p>Yes. We remove and replace failing or improperly installed retaining walls with structurally sound solutions built for long-term performance. Our process includes evaluating the cause of failure, such as poor drainage, inadequate base preparation, or soil pressure, and rebuilding the wall with proper compaction, reinforcement, and drainage systems to prevent future issues.</p>"),
    ("Can you match the existing wall or home exterior?", "<p>Yes. We can match existing retaining walls or complement your home's exterior using a variety of materials, colors, textures, and design options. Whether you're looking to maintain a consistent look or upgrade the overall appearance, we offer solutions that blend seamlessly with your property while maintaining structural strength and durability.</p>")],
   cta="Schedule a retaining wall estimate"),
- dict(slug="hardscaping-and-masonry", name="Hardscaping & Masonry", short="Hardscaping", cat="hardscape",
+ dict(slug="hardscaping-and-masonry", gal="Hardscaping", name="Hardscaping & Masonry", short="Hardscaping", cat="hardscape",
   card="35kzt6tut6kt7vf954ki96ffvfom", hero="qqltpvgamkal5aixxf1d98fkd25r",
   blurb="Paver patios, walkways, steps, seat walls and stonework set on a compacted base so they stay level and sharp for decades.",
   title="Hardscaping & Paver Patios in Memphis, TN | Southern Scapes",
@@ -140,9 +140,9 @@ SERV = [
   problems=["Bare or worn areas that should be usable outdoor space", "Patios and walkways that have sunk or shifted", "Entries and walkways that need clean structure", "Steps between levels of the yard", "Seat walls, outdoor bars and fireplaces"],
   approach=("diagram", ("patio",)),
   feats=[("Longevity", ["Stone and pavers hold up to heat, freezes, and heavy use for decades. No rot, no warping, no constant upkeep. Just an outdoor space that looks as good in 20 years as it does today."]),
-   ("Local Expertise in Tennessee", ["Serving Shelby and Fayette County with trusted knowledge of local climate and styles."])],
+   ("Local Expertise in Tennessee", ["Serving Shelby and Fayette Counties with trusted knowledge of local climate and styles."])],
   faqs=[], cta="Plan your patio or hardscape project"),
- dict(slug="excavation", name="Grading & Excavation", short="Excavation", cat="excavation",
+ dict(slug="excavation", gal="Grading & excavation", name="Grading & Excavation", short="Excavation", cat="excavation",
   card="u4xctcz4wh1ee6j56kuh0nf2z8h4", hero="5xu5em8vwe5g052yfvxlm4yfkvhn",
   blurb="Land clearing, grading, trenching and site preparation with the right equipment and careful elevation control.",
   title="Excavation & Grading Contractor in Memphis, TN | Southern Scapes",
@@ -161,7 +161,7 @@ SERV = [
   faqs=[("What types of excavation projects does Southern Scapes handle?", "<p>Southern Scapes handles a wide range of residential and commercial excavation projects. Our services include site preparation, grading and leveling, drainage correction, trenching, land clearing, foundation prep, driveway and pad preparation, and excavation for hardscape and retaining wall installations.</p>"),
    ("Are your excavation services suitable for both small and large projects?", "<p>Yes. Southern Scapes handles excavation projects of all sizes, from minor drainage corrections and trenching to full site preparation, grading, and land clearing operations. Every project is approached with the same level of precision, planning, and attention to detail.</p>")],
   cta="Start your site work the right way"),
- dict(slug="drainage-solutions", name="Drainage Solutions", short="Drainage", cat="drainage",
+ dict(slug="drainage-solutions", gal="Drainage", name="Drainage Solutions", short="Drainage", cat="drainage",
   card="l56so3f8p17myjbgf1kuqh7i03wq", hero="b1y2pbk2pqiplgafmepgyuy84rc8",
   blurb="French drains, catch basins, channel drains, dry wells and dry creek beds that move water away from your home for good.",
   title="Drainage Contractor in Memphis, TN | French Drains | Southern Scapes",
@@ -176,9 +176,9 @@ SERV = [
                       ("Send it somewhere safe", "Water is carried to a proper outlet or dispersed through a dry well.")]),
   feats=[("Built to last", ["Corrugated pipe sags, crushes, and clogs. SDR 35 is rigid, smooth-wall PVC that holds its slope, resists crushing, and keeps water flowing for decades."]),
    ("Dry wells", ["Dry wells are a great way to disperse water when there are no other options."]),
-   ("Dry riverbeds", ["Aesthetics and functionality: a river rock bed moves runoff away and looks great doing it."])],
+   ("Dry creek beds", ["Aesthetics and functionality: a river rock bed moves runoff away and looks great doing it."])],
   faqs=[], cta="Fix the water problem at the source"),
- dict(slug="landscape-design-and-installation", name="Landscape Design & Installation", short="Landscape Design", cat="landscape",
+ dict(slug="landscape-design-and-installation", gal="Landscape", name="Landscape Design & Installation", short="Landscape Design", cat="landscape",
   card="dj5eonokdsdz6rq6ccjaaygf9mxo", hero="r6qdqc4icgrvikl18itj4idptngq",
   blurb="Flower bed design, plants, sod, mulch, stone borders and raised planters, planned to work with your hardscape.",
   title="Landscape Design & Installation in Memphis, TN | Southern Scapes",
@@ -195,7 +195,7 @@ SERV = [
    ("Hardscape and planting together", ["Because we build walls, patios and drainage too, the planting plan and the structure underneath it are designed as one project."]),
    ("Finished details", ["Stacked stone borders, raised planters and built-in lighting give beds a finished, permanent look."])],
   faqs=[], cta="Plan your new landscape"),
- dict(slug="lawn-and-landscape", name="Lawn & Landscape Maintenance", short="Lawn Maintenance", cat="lawn", minor=True,
+ dict(slug="lawn-and-landscape", gal="Lawn care", ap_title="Done right, every visit.", name="Lawn & Landscape Maintenance", short="Lawn Maintenance", cat="lawn", minor=True,
   card="xrpcj2rlm9sq5nb8s3mokyfq4zu6", hero="nfyj2zvmvefqp050azzh8js1zel8",
   blurb="Mowing, edging, trimming, mulch and seasonal cleanups to keep the property sharp year-round.",
   title="Lawn & Landscape Maintenance in Memphis, TN | Southern Scapes",
@@ -211,7 +211,7 @@ SERV = [
   feats=[("Professional Mowing", ["Our professional mowing services are designed to keep your lawn clean, even, and consistently maintained throughout the season. We focus on proper cutting height, sharp blade performance, and detailed edging to promote healthy turf growth and a well-defined finish."]),
    ("Enhance Curb Appeal", ["A well-maintained lawn and landscape make a strong first impression. Our services are designed to keep your property clean, manicured, and visually appealing through consistent mowing, detailed edging, fresh mulch, and seasonal cleanups."]),
    ("Seasonal Maintenance & Care", ["From leaf removal and debris cleanups to bed refreshing and routine landscape upkeep, we ensure your lawn and landscape stay healthy, organized, and prepared for each season."])],
-  faqs=[("What areas do you serve for lawn and landscape services?", "<p>Southern Scapes LLC proudly serves West Memphis AR, Memphis TN, Lakeland TN, Germantown TN, Cordova TN, Collierville TN, Bartlett TN, and Arlington TN.</p>"),
+  faqs=[("What areas do you serve for lawn and landscape services?", "<p>Southern Scapes LLC proudly serves West Memphis, AR, along with Memphis, Lakeland, Germantown, Cordova, Collierville, Bartlett and Arlington, TN.</p>"),
    ("What types of landscaping services do you offer?", "<p>We provide complete outdoor solutions, from routine maintenance to large-scale landscape construction:</p><ul><li>Professional lawn mowing and routine maintenance</li><li>Seasonal leaf cleanups and property cleanups</li><li>Shrub trimming and landscape maintenance</li><li>Grading and drainage correction</li><li>Erosion control and water management solutions</li><li>Custom hardscaping, including patios and walkways</li><li>Retaining wall construction</li><li>Full flower bed design and installation</li><li>Mulch, sod, and plant installation</li></ul>")],
   cta="Keep your property sharp year-round"),
 ]
@@ -976,7 +976,7 @@ def service(s):
 
 <section class="sec dark" aria-labelledby="ap-h">
   <div class="wrap build">
-    <div class="rv"><span class="eyebrow">{dark_head}</span><h2 class="h-l" id="ap-h" style="margin-top:18px">Built correctly from the ground up.</h2><p class="lead" style="margin-top:22px">{e(s['blurb'])}</p></div>
+    <div class="rv"><span class="eyebrow">{dark_head}</span><h2 class="h-l" id="ap-h" style="margin-top:18px">{e(s.get("ap_title", "Built correctly from the ground up."))}</h2><p class="lead" style="margin-top:22px">{e(s['blurb'])}</p></div>
     <div class="rv d1">{appr}</div>
   </div>
 </section>
@@ -990,7 +990,7 @@ def service(s):
 
 <section class="sec lime" aria-labelledby="gal-h">
   <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">Our work</span><h2 class="h-l" id="gal-h" style="margin-top:18px">{e(s['short'])} projects.</h2></div><div><a class="link-arrow" href="../work.html">See all projects <span>→</span></a></div></div>
+    <div class="sec-head"><div><span class="eyebrow">Our work</span><h2 class="h-l" id="gal-h" style="margin-top:18px">{e(s.get("gal", s["short"]))} projects.</h2></div><div><a class="link-arrow" href="../work.html">See all projects <span>→</span></a></div></div>
     <div class="pgrid" data-lightbox>{galh}</div>
   </div>
 </section>
