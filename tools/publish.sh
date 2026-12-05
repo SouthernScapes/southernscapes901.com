@@ -4,7 +4,7 @@ set -e
 MSG="${1:-Site update}"
 cd /home/claude/ss2 && python3 build.py >/dev/null
 (curl -s -o /dev/null http://127.0.0.1:8765/ || (cd out && nohup python3 -m http.server 8765 >/dev/null 2>&1 &)); sleep 1
-python3 /tmp/t8.py
+python3 /tmp/t8.py ${TESTPAGES:-}
 cd /home/claude/southernscapes901.com && git pull -q --rebase
 for f in $(ls -A); do case "$f" in .git|README.md) ;; *) rm -rf "$f";; esac; done
 cp -r /home/claude/ss2/out/. . && git add -A
