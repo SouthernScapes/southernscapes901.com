@@ -269,7 +269,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=5">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=6">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -335,7 +335,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=5" defer></script>{extra_js}
+<script src="{p}js/site.js?v=6" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -815,7 +815,7 @@ def studio():
     schema = {"@graph": [BUSINESS, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Project Studio", "item": SITE + "/studio.html"}]}]}
     write("studio.html", head("Project Studio: Plan Your Wall, Patio or Drainage Project | Southern Scapes",
           "Configure your retaining wall, paver patio, drainage or grading project and send the brief to Southern Scapes in Memphis, TN.",
-          "studio.html", p, schema) + header(p) + body + footer(p, '<script src="js/studio.js?v=4" defer></script>'))
+          "studio.html", p, schema) + header(p) + body + footer(p, '<script src="js/studio.js?v=6" defer></script>'))
 
 # ---------------- project map (town-level, stylized SVG; no third-party tiles)
 PLACES = _c('places.json')
