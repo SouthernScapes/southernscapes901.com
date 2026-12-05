@@ -269,7 +269,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=9">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=10">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -335,7 +335,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=9" defer></script>{extra_js}
+<script src="{p}js/site.js?v=10" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -646,12 +646,13 @@ def home():
 
 <section class="sec" id="process" aria-labelledby="proc-h">
   <div class="wrap">
-    {sec_head("07", "Our process", "Clear from the first call.", '<p class="lead">You\'ll know what\'s being built, how, and what it costs before any work starts.</p>', "proc-h")}
+    {sec_head("07", "Our process", "Clear from the first call.", '<p class="lead">You\'ll know exactly what\'s being built, how, and what it costs, and nothing starts until you approve it.</p>', "proc-h")}
     <ol class="process">
-      <li class="rv"><h3>Request an estimate</h3><p>Send a request online or call {TEL}. Tell us about the project and the property.</p></li>
+      <li class="rv"><h3>Request</h3><p>Send a request online or call {TEL}. Tell us about the project and the property.</p></li>
       <li class="rv d1"><h3>Site visit</h3><p>We walk the property, look at grade, drainage and soil, and talk through what you want.</p></li>
-      <li class="rv d2"><h3>Written quote</h3><p>You get a detailed quote with the scope of work before anything starts.</p></li>
-      <li class="rv d3"><h3>Build and walkthrough</h3><p>We build it right from the ground up and walk the finished work with you.</p></li>
+      <li class="rv d2"><h3>Itemized quote</h3><p>You get a thorough, itemized quote that spells out the scope and materials.</p></li>
+      <li class="rv d3"><h3>Approval</h3><p>Nothing starts until you've reviewed the quote and approved it.</p></li>
+      <li class="rv d4"><h3>Build</h3><p>We build it right from the ground up and walk the finished work with you.</p></li>
     </ol>
   </div>
 </section>

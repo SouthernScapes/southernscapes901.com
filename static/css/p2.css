@@ -383,3 +383,7 @@
   .story-steps li{min-height:0;opacity:1;border-left:0;padding:0 0 34px}
   .story-steps .m-only{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:16px}
 }
+.process{grid-template-columns:repeat(5,1fr)}
+.process li{padding-right:22px}.process li+li{padding-left:22px}
+@media (max-width:1080px){.process{grid-template-columns:repeat(3,1fr);row-gap:44px}.process li:nth-child(4){padding-left:0}}
+@media (max-width:640px){.process{grid-template-columns:1fr}.process li{padding-left:0!important}}
