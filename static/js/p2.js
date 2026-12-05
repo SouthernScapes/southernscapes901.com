@@ -19,7 +19,7 @@
     var num=$('.ctl .num b',hero),cap=$('.ctl .cap',hero),bar=$('.bar i',hero);
     var dur=(+hero.dataset.slides||8)*1000;
     hero.style.setProperty('--dur',(dur/1000)+'s');
-    function load(i){var f=slides[i],im=f&&$('img',f);if(!im)return Promise.resolve();if(im.dataset.src&&!im.getAttribute('src')){im.src=im.dataset.src}return im.decode?im.decode().catch(function(){}):Promise.resolve()}
+    function load(i){var f=slides[i],im=f&&$('img',f);if(!im)return Promise.resolve();if(im.dataset.src&&!im.getAttribute('src')){if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src}return im.decode?im.decode().catch(function(){}):Promise.resolve()}
     function paint(i){
       num.textContent=('0'+(i+1)).slice(-2);
       var c=slides[i].dataset;cap.innerHTML='<small>'+c.cat+'</small>'+c.cap;
@@ -177,25 +177,6 @@
     var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=+e.target.dataset.i;
       imgs.forEach(function(m,j){m.classList.toggle('on',j===i)});lis.forEach(function(l,j){l.classList.toggle('cur',j===i)});if(sn)sn.textContent='0'+(i+1)})},{rootMargin:'-45% 0px -45% 0px'});
     lis.forEach(function(l){sio.observe(l)});
-  }
-
-  /* ---------- materials compare ---------- */
-  var cmp=$('.cmp');
-  if(cmp){
-    var picks=[];
-    function pad(){requestAnimationFrame(function(){d.body.style.paddingBottom=(cmp.offsetHeight+(w.innerWidth<=900?76:0))+'px'})}
-    function draw(){
-      $$('[data-cmp]').forEach(function(b){var on=picks.indexOf(b.dataset.cmp)>=0;b.setAttribute('aria-pressed',on);b.textContent=on?'Comparing':'Compare'});
-      if(!picks.length){cmp.classList.remove('open');d.body.style.paddingBottom='';return}
-      if(picks.length<2){var one=$('[data-mat="'+picks[0]+'"]');$('.cmp-body',cmp).innerHTML='<p style="margin:0;color:rgba(255,255,255,.8)"><b style="color:#fff">'+esc(one.dataset.name)+'</b> selected. Pick one more material to compare side by side.</p>';cmp.classList.add('open');pad();return}
-      var M=picks.map(function(id){return $('[data-mat="'+id+'"]')});
-      var rows=[['Look','look'],['Best for','best'],['Durability','dur'],['Maintenance','maint'],['Good to know','gk']];
-      var h='<table><thead><tr><th></th>'+M.map(function(m){return '<td><img src="'+$('.sw img',m).getAttribute('src')+'" alt="">'+esc(m.dataset.name)+'</td>'}).join('')+'</tr></thead><tbody>';
-      rows.forEach(function(r){h+='<tr><th>'+r[0]+'</th>'+M.map(function(m){return '<td>'+esc(m.dataset[r[1]])+'</td>'}).join('')+'</tr>'});
-      $('.cmp-body',cmp).innerHTML=h+'</tbody></table>';cmp.classList.add('open');pad();
-    }
-    $$('[data-cmp]').forEach(function(b){b.addEventListener('click',function(){var id=b.dataset.cmp,i=picks.indexOf(id);if(i>=0)picks.splice(i,1);else{picks.push(id);if(picks.length>2)picks.shift();track('material_compare',{material:id})}draw()})});
-    $('[data-cmp-close]',cmp).addEventListener('click',function(){picks=[];draw()});
   }
 
   /* ---------- remember what the visitor is exploring (on-device only) ---------- */

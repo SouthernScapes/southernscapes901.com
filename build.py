@@ -27,6 +27,35 @@ def wpath(slug, maxw=1200):
     return f"img/work/{slug}-{ok[-1]}.webp"
 def wsrcset(slug, p=''):
     return ', '.join(f"{p}img/work/{slug}-{s}.webp {s}w" for s in sorted(APPROVED[slug]['sizes']))
+JSIZES = json.load(open(os.path.join(HERE, 'content', 'jobber-sizes.json')))
+def jsrcset(pid):
+    s = sorted(JSIZES.get(pid, []))
+    if len(s) < 2: return ''
+    return ', '.join(f"/img/j/{pid}{'' if w == s[-1] else '-' + str(w)}.webp {w}w" for w in s)
+def isrc(x, w=700):
+    """best single file for a target width (thumbnails, cards)"""
+    if x.startswith('work:'): return wpath(x[5:], w)
+    if x in ('img/hero.jpg', 'img/wall-side.jpg'): return x.replace('.jpg', '-700.webp' if w <= 700 else '-1100.webp')
+    if x.startswith('img/'): return x
+    s = sorted(JSIZES.get(x, []))
+    if not s: return CF + x + '.webp'
+    ok = [v for v in s if v >= w] or s[-1:]
+    return f"/img/j/{x}{'' if ok[0] == s[-1] else '-' + str(ok[0])}.webp"
+_DIM = {}
+def dims(x):
+    """intrinsic width/height of an image ref, for CLS + lazy-loading layout"""
+    if x in _DIM: return _DIM[x]
+    from PIL import Image
+    if x.startswith('work:'): f = os.path.join(HERE, 'static', wpath(x[5:], 700).lstrip('/'))
+    elif x.startswith('img/'): f = os.path.join(HERE, 'static', x)
+    else: f = os.path.join(HERE, 'static', 'img', 'j', x + '.webp')
+    try:
+        with Image.open(f) as i: _DIM[x] = i.size
+    except Exception: _DIM[x] = None
+    return _DIM[x]
+def wh(x):
+    d = dims(x)
+    return f' width="{d[0]}" height="{d[1]}"' if d else ''
 def im(x):
     if x.startswith('work:'): return wpath(x[5:])
     return x if x.startswith('img/') else CF + x + '.webp'
@@ -112,7 +141,7 @@ def diagram_block(p, which=("wall", "patio"), uid="d"):
     return t + panels
 
 SERV = [
- dict(slug="custom-retaining-walls", gal="Retaining wall", name="Custom Retaining Walls", short="Retaining Walls", cat="walls",
+ dict(slug="custom-retaining-walls", ap_title="What goes into a wall that lasts.", gal="Retaining wall", name="Custom Retaining Walls", short="Retaining Walls", cat="walls",
   card="8oktomi87ob2mi7klgvjhzbqw6fi", hero="img/hero.jpg",
   blurb="Standard and engineered walls with proper base preparation, reinforcement and drainage, built to hold grade for the long run.",
   title="Retaining Wall Contractor in Memphis, TN | Southern Scapes",
@@ -129,7 +158,7 @@ SERV = [
    ("Do you remove and replace failing retaining walls?", "<p>Yes. We remove and replace failing or improperly installed retaining walls with structurally sound solutions built for long-term performance. Our process includes evaluating the cause of failure, such as poor drainage, inadequate base preparation, or soil pressure, and rebuilding the wall with proper compaction, reinforcement, and drainage systems to prevent future issues.</p>"),
    ("Can you match the existing wall or home exterior?", "<p>Yes. We can match existing retaining walls or complement your home's exterior using a variety of materials, colors, textures, and design options. Whether you're looking to maintain a consistent look or upgrade the overall appearance, we offer solutions that blend seamlessly with your property while maintaining structural strength and durability.</p>")],
   cta="Schedule a retaining wall estimate"),
- dict(slug="hardscaping-and-masonry", gal="Hardscaping", name="Hardscaping & Masonry", short="Hardscaping", cat="hardscape",
+ dict(slug="hardscaping-and-masonry", ap_title="What's under a patio that lasts.", gal="Hardscaping", name="Hardscaping & Masonry", short="Hardscaping", cat="hardscape",
   card="35kzt6tut6kt7vf954ki96ffvfom", hero="qqltpvgamkal5aixxf1d98fkd25r",
   blurb="Paver patios, walkways, steps, seat walls and stonework set on a compacted base so they stay level and sharp for decades.",
   title="Hardscaping & Paver Patios in Memphis, TN | Southern Scapes",
@@ -142,13 +171,13 @@ SERV = [
   feats=[("Longevity", ["Stone and pavers hold up to heat, freezes, and heavy use for decades. No rot, no warping, no constant upkeep. Just an outdoor space that looks as good in 20 years as it does today."]),
    ("Local Expertise in Tennessee", ["Serving Shelby and Fayette Counties with trusted knowledge of local climate and styles."])],
   faqs=[], cta="Plan your patio or hardscape project"),
- dict(slug="excavation", gal="Grading & excavation", name="Grading & Excavation", short="Excavation", cat="excavation",
+ dict(slug="excavation", ap_title="Grade first. Build second.", gal="Grading & excavation", name="Grading & Excavation", short="Excavation", cat="excavation",
   card="u4xctcz4wh1ee6j56kuh0nf2z8h4", hero="5xu5em8vwe5g052yfvxlm4yfkvhn",
   blurb="Land clearing, grading, trenching and site preparation with the right equipment and careful elevation control.",
   title="Excavation & Grading Contractor in Memphis, TN | Southern Scapes",
   desc="Land clearing, grading, trenching and site prep for residential and commercial projects in Memphis and West Tennessee. Call (901) 860-8957.",
   h1="Grading & excavation in Memphis, TN",
-  sub="Southern Scapes LLC provides reliable excavation solutions for your land development needs.",
+  sub="Land clearing, grading, trenching and site prep that gives every project a stable, well-drained start.",
   intro="Every lasting project depends on correct grade.",
   problems=["Overgrown lots that need clearing", "Uneven ground and poor slope", "Water that pools because of grade", "Site prep for patios, walls, driveways and pads", "Trenching for drainage"],
   approach=("steps", [("Evaluate the site", "Soil conditions, existing grade and surrounding structures."),
@@ -161,7 +190,7 @@ SERV = [
   faqs=[("What types of excavation projects does Southern Scapes handle?", "<p>Southern Scapes handles a wide range of residential and commercial excavation projects. Our services include site preparation, grading and leveling, drainage correction, trenching, land clearing, foundation prep, driveway and pad preparation, and excavation for hardscape and retaining wall installations.</p>"),
    ("Are your excavation services suitable for both small and large projects?", "<p>Yes. Southern Scapes handles excavation projects of all sizes, from minor drainage corrections and trenching to full site preparation, grading, and land clearing operations. Every project is approached with the same level of precision, planning, and attention to detail.</p>")],
   cta="Start your site work the right way"),
- dict(slug="drainage-solutions", gal="Drainage", name="Drainage Solutions", short="Drainage", cat="drainage",
+ dict(slug="drainage-solutions", ap_title="Find it. Route it. Fix it.", gal="Drainage", name="Drainage Solutions", short="Drainage", cat="drainage",
   card="l56so3f8p17myjbgf1kuqh7i03wq", hero="b1y2pbk2pqiplgafmepgyuy84rc8",
   blurb="French drains, catch basins, channel drains, dry wells and dry creek beds that move water away from your home for good.",
   title="Drainage Contractor in Memphis, TN | French Drains | Southern Scapes",
@@ -178,7 +207,7 @@ SERV = [
    ("Dry wells", ["Dry wells are a great way to disperse water when there are no other options."]),
    ("Dry creek beds", ["Aesthetics and functionality: a river rock bed moves runoff away and looks great doing it."])],
   faqs=[], cta="Fix the water problem at the source"),
- dict(slug="landscape-design-and-installation", gal="Landscape", name="Landscape Design & Installation", short="Landscape Design", cat="landscape",
+ dict(slug="landscape-design-and-installation", ap_title="Planted with a plan.", gal="Landscape", name="Landscape Design & Installation", short="Landscape Design", cat="landscape",
   card="dj5eonokdsdz6rq6ccjaaygf9mxo", hero="r6qdqc4icgrvikl18itj4idptngq",
   blurb="Flower bed design, plants, sod, mulch, stone borders and raised planters, planned to work with your hardscape.",
   title="Landscape Design & Installation in Memphis, TN | Southern Scapes",
@@ -220,7 +249,6 @@ ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
 
 def est(cls, label="Request an Estimate", loc=""):
-    c = f' class="{cls}"' if cls else ''
     c = f' class="btn {cls}"' if cls else ''
     return f'<a{c} href="{EST}" target="_blank" rel="noopener" data-track="estimate_click" data-loc="{loc}">{label}</a>'
 def tel(cls, label=TEL, loc=""):
@@ -266,10 +294,9 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=14">
+<script>document.documentElement.className+=" js"</script>
+<link rel="preload" href="{p}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=17">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -290,11 +317,11 @@ def header(p):
         <li class="hide-md"><a href="{p}materials.html">Materials</a></li>
         <li><a href="{p}studio.html">Project Studio</a></li>
         <li class="hide-md">{tel("tel", TEL, "header")}</li>
-        <li><button class="saved-btn" type="button" data-open-coll aria-label="Open My Project Collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Saved</span><b>0</b></button></li>
+        <li><button class="saved-btn" type="button" data-open-coll ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Saved</span><b>0</b><span class="sr"> items, open My Project Collection</span></button></li>
         <li>{est("btn-forest", "Free Estimate", "header")}</li>
       </ul>
     </nav>
-    <button class="saved-btn mobile-only" type="button" data-open-coll aria-label="Open My Project Collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><b>0</b></button>
+    <button class="saved-btn mobile-only" type="button" data-open-coll ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><b>0</b><span class="sr"> saved items, open My Project Collection</span></button>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -335,7 +362,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=14" defer></script>{extra_js}
+<script src="{p}js/site.js?v=17" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -352,11 +379,31 @@ def fig(src, cap, cat=None, p='', cls='', lazy=True):
     lz = ' loading="lazy"' if lazy else ''
     if src.startswith('work:'):
         slug = src[5:]
-        return f'<figure{c} class="{cls}"><img src="{p}{wpath(slug, 700)}" srcset="{wsrcset(slug, p)}" sizes="(max-width: 900px) 100vw, 33vw" alt="{e(cap)}"{lz} decoding="async"><figcaption>{small}{e(cap)}</figcaption></figure>'
-    url = (p + src) if src.startswith('img/') else im(src)
-    return f'<figure{c} class="{cls}"><img src="{url}" alt="{e(cap)}"{lz} decoding="async"><figcaption>{small}{e(cap)}</figcaption></figure>'
+        return f'<figure{c} class="{cls}"><img src="{p}{wpath(slug, 700)}" srcset="{wsrcset(slug, p)}" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 46vw, 380px" alt="{e(cap)}"{wh(src)}{lz} decoding="async"><figcaption>{small}{e(cap)}</figcaption></figure>'
+    if src in ('img/hero.jpg', 'img/wall-side.jpg'):
+        n = src[4:-4]
+        return f'<figure{c} class="{cls}"><img src="{p}img/{n}-700.webp" srcset="{p}img/{n}-700.webp 700w, {p}img/{n}-1100.webp 1100w, {p}img/{n}-1800.webp 1800w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 46vw, 380px" alt="{e(cap)}"{wh(src)}{lz} decoding="async"><figcaption>{small}{e(cap)}</figcaption></figure>'
+    url = (p + src) if src.startswith('img/') else isrc(src, 1200)
+    ss = '' if src.startswith('img/') else jsrcset(src)
+    ssa = f' srcset="{ss}" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 46vw, 380px"' if ss else ''
+    return f'<figure{c} class="{cls}"><img src="{url}"{ssa} alt="{e(cap)}"{wh(src)}{lz} decoding="async"><figcaption>{small}{e(cap)}</figcaption></figure>'
 
+_IMGTAG = re.compile(r'<img\b(?![^>]*\bwidth=)[^>]*>')
+def _add_dims(m):
+    tag = m.group(0)
+    src = re.search(r'\bsrc="([^"]+)"', tag)
+    if not src or src.group(1).startswith(('http', 'data:')): return tag
+    rel = re.sub(r'^(\.\./)+|^/', '', src.group(1).split('?')[0])
+    d = _DIM.get(rel)
+    if rel not in _DIM:
+        try:
+            from PIL import Image
+            with Image.open(os.path.join(HERE, 'static', rel)) as i: d = i.size
+        except Exception: d = None
+        _DIM[rel] = d
+    return tag.replace('<img', f'<img width="{d[0]}" height="{d[1]}"', 1) if d else tag
 def write(path, s):
+    if path.endswith('.html') and not os.environ.get('SS_NODIMS'): s = _IMGTAG.sub(_add_dims, s)
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w').write(s)
@@ -372,7 +419,7 @@ HOME_FAQ = [
 
 def final_cta(title, p):
     return f'''<section class="final" aria-labelledby="final-h">
-  <img src="{p}img/wall-side.jpg" alt="" loading="lazy">
+  <img src="{p}img/wall-side-1100.webp" srcset="{p}img/wall-side-700.webp 700w, {p}img/wall-side-1100.webp 1100w, {p}img/wall-side-1800.webp 1800w" sizes="100vw" alt="" loading="lazy" decoding="async">
   <div class="wrap">
     <span class="eyebrow">Start your project</span>
     <h2 class="h-l" id="final-h" style="margin-top:18px;max-width:900px">{e(title)}</h2>
@@ -398,19 +445,29 @@ def sec_head(n, eyebrow, title, right='', hid=''):
 DRIFT = [("-2%", "1%", "1.5%", "-1%"), ("1.5%", "-1%", "-1.5%", "1%"), ("0%", "2%", "0%", "-1.5%"),
          ("-1.5%", "-1%", "1.5%", "1%"), ("2%", "0%", "-2%", "0%"), ("0%", "-1.5%", "0%", "1.5%")]
 
+def slide_srcset(x, p=''):
+    if x.startswith('work:'): return wsrcset(x[5:], p)
+    if x == 'img/hero.jpg': return f'{p}img/hero-700.webp 700w, {p}img/hero-1100.webp 1100w, {p}img/hero-1800.webp 1800w'
+    if x.startswith('img/'): return ''
+    return jsrcset(x)
 def hero_slides(p):
     out = []
     for i, sl in enumerate(SLIDES['slides']):
         x0, y0, x1, y1 = DRIFT[i % len(DRIFT)]
-        style = f'--x0:{x0};--y0:{y0};--x1:{x1};--y1:{y1}'
+        style = f'--x0:{x0};--y0:{y0};--x1:{x1};--y1:{y1}' + (f";--pos:{sl['pos']}" if sl.get('pos') else '') + (f";--pos-m:{sl['pos_m']}" if sl.get('pos_m') else '')
         if i == 0 and sl['src'] == 'img/hero.jpg':
             imgh = (f'<picture><source type="image/webp" srcset="{p}img/hero-700.webp 700w, {p}img/hero-1100.webp 1100w, {p}img/hero-1800.webp 1800w" sizes="100vw">'
                     f'<img src="{p}img/hero.jpg" alt="{e(sl["caption"])}" width="1800" height="1350" fetchpriority="high" style="{style}"></picture>')
         elif i == 0:
-            imgh = f'<img src="{im(sl["src"]) if not sl["src"].startswith("img/") else p + sl["src"]}" alt="{e(sl["caption"])}" fetchpriority="high" style="{style}">'
+            src0 = (p + wpath(sl['src'][5:], 1800)) if sl['src'].startswith('work:') else ((p + sl['src']) if sl['src'].startswith('img/') else im(sl['src']))
+            ss = slide_srcset(sl['src'], p)
+            ssa = f' srcset="{ss}" sizes="100vw"' if ss else ''
+            imgh = f'<img src="{src0}"{ssa} alt="{e(sl["caption"])}" fetchpriority="high" decoding="async" style="{style}">'
         else:
             src = (p + wpath(sl['src'][5:], 1800)) if sl['src'].startswith('work:') else ((p + sl['src']) if sl['src'].startswith('img/') else im(sl['src']))
-            imgh = f'<img data-src="{src}" alt="{e(sl["caption"])}" decoding="async" style="{style}">'
+            ss = slide_srcset(sl['src'], p)
+            ssa = f' data-srcset="{ss}" sizes="100vw"' if ss else ''
+            imgh = f'<img data-src="{src}"{ssa} alt="{e(sl["caption"])}" decoding="async" style="{style}">'
         out.append(f'<figure class="slide{" on" if i == 0 else ""}" data-cat="{e(sl["category"])}" data-cap="{e(sl["caption"])}" aria-hidden="{"false" if i == 0 else "true"}">{imgh}</figure>')
     return ''.join(out)
 
@@ -521,7 +578,7 @@ def story_section(p):
     def src(x, w=1200):
         if x.startswith('work:'): return p + wpath(x[5:], w)
         if x == 'img/hero.jpg': return p + 'img/hero-1100.webp'
-        return im(x)
+        return isrc(x, w)
     stack = ''.join(f'<img src="{src(s[3])}" alt="{e(s[2])}" loading="lazy" class="{"on" if i == 0 else ""}" data-i="{i}">' for i, s in enumerate(steps))
     items = ''.join(f'<li data-i="{i}"><img class="m-only" src="{src(s[3], 700)}" alt="" loading="lazy"><span class="k">{s[0]}</span><h3>{s[1]}</h3><p>{e(s[2])}</p></li>' for i, s in enumerate(steps))
     return f'''<section class="sec" id="story" aria-labelledby="story-h">
@@ -547,7 +604,7 @@ def home():
     for i, s in enumerate(SERV, 1):
         rows += (f'<a class="svc-row rv{" minor" if s.get("minor") else ""}" href="services/{s["slug"]}.html">'
                  f'<span class="num">0{i}</span><div><h3>{e(s["name"])}</h3><p>{e(s["blurb"])}</p></div>'
-                 f'<span class="go" aria-hidden="true">→</span><div class="thumb"><img src="{im(s["card"])}" alt="" loading="lazy" decoding="async"></div></a>')
+                 f'<span class="go" aria-hidden="true">→</span><div class="thumb"><img src="{isrc(s["card"])}" alt="" loading="lazy" decoding="async"></div></a>')
     feat_ids = ["img/hero.jpg", "qqltpvgamkal5aixxf1d98fkd25r", "o2hxcihh9asbk5en9mkvth66ytox", "bw9s64obcpdcehcicek9m3birywi", "work:paver-patio-seat-wall", "5xu5em8vwe5g052yfvxlm4yfkvhn"]
     pm = {s: (c, k) for s, c, k in PHOTOS}
     proj = ''.join(fig(i, pm[i][0], pm[i][1], p, 'rv-img') for i in feat_ids)
@@ -672,12 +729,18 @@ def home():
 </main>
 <aside class="dpop" role="dialog" aria-labelledby="dpop-h" aria-modal="false" hidden>
   <button type="button" class="dpop-x" aria-label="Close">&times;</button>
-  <img src="{im('qqltpvgamkal5aixxf1d98fkd25r')}" alt="" loading="lazy">
+  <img src="{isrc('qqltpvgamkal5aixxf1d98fkd25r', 700)}" alt="" loading="lazy">
   <div class="dpop-b"><span class="eyebrow">New · Free</span><h2 id="dpop-h">See your yard redesigned before we build it.</h2><p>Upload a photo and try new patios, walls and beds in minutes.</p>
   {tool("btn btn-gold", "Design My Yard Free", "popup")}<button type="button" class="dpop-later">Maybe later</button></div>
 </aside>
 '''
-    pre = '<link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-700.webp 700w, img/hero-1100.webp 1100w, img/hero-1800.webp 1800w" imagesizes="100vw" fetchpriority="high">\n'
+    s0 = SLIDES['slides'][0]['src']
+    if s0 == 'img/hero.jpg':
+        pre = '<link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-700.webp 700w, img/hero-1100.webp 1100w, img/hero-1800.webp 1800w" imagesizes="100vw" fetchpriority="high">\n'
+    else:
+        ss0 = slide_srcset(s0)
+        pre = (f'<link rel="preload" as="image" imagesrcset="{ss0}" imagesizes="100vw" fetchpriority="high">\n' if ss0
+               else f'<link rel="preload" as="image" href="{im(s0) if not s0.startswith("img/") else s0}" fetchpriority="high">\n')
     write("index.html", head("Southern Scapes | Retaining Walls, Hardscaping & Drainage in Memphis, TN",
         "Retaining walls, paver patios, grading, excavation and drainage in Memphis, Germantown, Collierville and West Tennessee. Locally owned. Call (901) 860-8957.",
         "", p, schema, preload=pre) + header(p) + body + footer(p))
@@ -689,16 +752,16 @@ def materials():
         if x.startswith('work:'): return wpath(x[5:], w)
         if x == 'img/hero.jpg': return 'img/hero-700.webp'
         if x == 'img/wall-side.jpg': return 'img/wall-side-700.webp'
-        return im(x)
+        return isrc(x, w)
     cards = ''
     for m in MATS['materials']:
         ph = m['photos']
         if ph:
-            sw = f'<div class="sw"><img src="{ph_src(ph[0], 1200)}" alt="{e(m["name"])} in a Southern Scapes project" loading="lazy"><span class="tag">From our jobs</span></div>'
+            sw = f'<div class="sw"><img src="{ph_src(ph[0], 700)}"{(' srcset="' + slide_srcset(ph[0]) + '" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 92vw, 380px"') if slide_srcset(ph[0]) else ''} alt="{e(m["name"])} in a Southern Scapes project" loading="lazy"><span class="tag">From our jobs</span></div>'
         else:
             sw = f'<div class="sw sw-empty"><span>{e(m["name"])}</span><small>Ask to see samples</small></div>'
         brands = f'<p class="brands">{" · ".join(e(x) for x in m["brands"])}</p>' if m.get('brands') else ''
-        seen = (f'<div class="seen" aria-label="Project photos">' + ''.join(f'<img src="{ph_src(x)}" alt="" loading="lazy">' for x in ph[1:9]) + '</div>') if len(ph) > 1 else ''
+        seen = (f'<div class="seen" role="group" aria-label="Project photos">' + ''.join(f'<img src="{ph_src(x)}" alt="" loading="lazy">' for x in ph[1:9]) + '</div>') if len(ph) > 1 else ''
         cards += f'''<article class="mat rv" data-mat="{m['id']}" data-name="{e(m['name'])}">
   {sw}
   <div class="bd"><h3>{e(m['name'])}</h3>{brands}
@@ -717,6 +780,7 @@ def materials():
 </section>
 <section class="sec" style="padding-top:56px">
   <div class="wrap">
+    <h2 class="sr">Materials</h2>
     <div class="mats">{cards}</div>
   </div>
 </section>
@@ -740,12 +804,12 @@ def case_pages():
                   ("Materials", '<ul>' + ''.join(f'<li>{e(m)}</li>' for m in c.get('materials', [])) + '</ul>' if c.get('materials') else ''),
                   ("The result", c.get('result'))]
         grid = ''.join(f'<h2>{t}</h2><div class="rv">{v if t == "Materials" else e(v)}</div>' for t, v in fields if v)
-        photos = ''.join(f'<figure><img src="{(p + x["src"]) if x["src"].startswith("img/") else im(x["src"])}" alt="{e(x["caption"])}" loading="lazy"><figcaption>{e(x["caption"])}</figcaption></figure>' for x in c['photos'])
+        photos = ''.join(f'<figure><img src="{(p + isrc(x["src"], 1100)) if x["src"].startswith("img/") else isrc(x["src"], 1200)}" alt="{e(x["caption"])}" loading="lazy"><figcaption>{e(x["caption"])}</figcaption></figure>' for x in c['photos'])
         svc = next((s for s in SERV if s['cat'] == c['category']), SERV[0])
         schema = {"@graph": [BUSINESS, {"@type": "Article", "headline": f"{c['title']}, {c['location']}", "about": c['summary'], "image": SITE + "/" + h0 if h0.startswith('img/') else im(h0), "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"}},
                   {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Our Work", "item": SITE + "/work.html"}, {"@type": "ListItem", "position": 3, "name": c['title'], "item": SITE + "/" + path}]}]}
         body = f'''<main id="main">
-<section class="cs-hero"><img src="{heroimg}" alt="{e(c['title'])}, {e(c['location'])}" fetchpriority="high">
+<section class="cs-hero"><img src="{heroimg}"{(' srcset="' + p + 'img/hero-700.webp 700w, ' + p + 'img/hero-1100.webp 1100w, ' + p + 'img/hero-1800.webp 1800w" sizes="100vw"') if h0 == 'img/hero.jpg' else ''} alt="{e(c['title'])}, {e(c['location'])}" fetchpriority="high">
   <div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../work.html">Our Work</a> / Case study</nav>
   <p class="measure" style="color:var(--bronze-lt)"><span>{e(CATNAME[c['category']])}</span><i></i><span>{e(c['location'])}</span></p>
   <h1 class="h-xl" style="max-width:1000px">{e(c['title'])}</h1><p class="lead" style="color:rgba(255,255,255,.82);margin-top:22px">{e(c['summary'])}</p></div></section>
@@ -758,12 +822,15 @@ def case_pages():
 '''
         write(path, head(f"{c['title']} in {c['location']} | Southern Scapes Case Study", c['summary'][:155], path, p, schema, ogimg=(SITE + '/' + h0) if h0.startswith('img/') else im(h0)) + header(p) + body + footer(p))
 
-def cases_grid(p):
+def cases_grid(p, eager=False):
     out = ''
+    lazy = ' fetchpriority="high"' if eager else ' loading="lazy"'
     for c in CASES['cases']:
         h0 = c['photos'][0]['src']
         src = (p + ('img/hero-1100.webp' if h0 == 'img/hero.jpg' else h0)) if h0.startswith('img/') else im(h0)
-        out += f'<a class="case" href="{p}projects/{c["slug"]}.html"><img src="{src}" alt="" loading="lazy"><div><small>Case study · {e(c["location"])}</small><h3>{e(c["title"])}</h3></div></a>'
+        ss = slide_srcset(h0, p)
+        ssa = f' srcset="{ss}" sizes="(max-width: 700px) calc(100vw - 40px), 1160px"' if ss else ''
+        out += f'<a class="case" href="{p}projects/{c["slug"]}.html"><img src="{src}"{ssa} alt=""{lazy}><div><small>Case study · {e(c["location"])}</small><h3>{e(c["title"])}</h3></div></a>'
     return out
 
 # ---------------- studio
@@ -799,7 +866,7 @@ COMMON = {
 
 def studio():
     p = ''
-    def imgsrc(x): return '' if not x else im(x)
+    def imgsrc(x): return '' if not x else isrc(x, 700)
     def tcard(k, v):
         imh = f'<span class="im"><img src="{imgsrc(v["img"])}" alt="" loading="lazy"></span>' if v['img'] else ''
         return f'<label class="opt"><input type="radio" name="type" value="{k}" data-label="{e(v["label"])}">{imh}<span class="t">{e(v["label"])}</span></label>'
@@ -854,7 +921,7 @@ def studio():
     schema = {"@graph": [BUSINESS, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Project Studio", "item": SITE + "/studio.html"}]}]}
     write("studio.html", head("Project Studio: Plan Your Wall, Patio or Drainage Project | Southern Scapes",
           "Configure your retaining wall, paver patio, drainage or grading project and send the brief to Southern Scapes in Memphis, TN.",
-          "studio.html", p, schema) + header(p) + body + footer(p, '<script src="js/studio.js?v=6" defer></script>'))
+          "studio.html", p, schema) + header(p) + body + footer(p, '<script src="js/studio.js?v=7" defer></script>'))
 
 # ---------------- project map (town-level, stylized SVG; no third-party tiles)
 PLACES = _c('places.json')
@@ -943,7 +1010,7 @@ def service(s):
         appr = diagram_block(p, val, "sd")
     else:
         appr = '<ol class="approach">' + ''.join(f'<li><div><b>{e(a)}</b><span>{e(b)}</span></div></li>' for a, b in val) + '</ol>'
-    rel = ''.join(f'<a href="{o["slug"]}.html"><img src="{im(o["card"])}" alt="" loading="lazy"><span>{e(o["name"])}</span></a>' for o in SERV if o is not s)
+    rel = ''.join(f'<a href="{o["slug"]}.html"><img src="{isrc(o["card"])}" alt="" loading="lazy"><span>{e(o["name"])}</span></a>' for o in SERV if o is not s)
     faqs = s['faqs']
     faqsec = f'''<section class="sec" aria-labelledby="faq-h"><div class="wrap faq-grid"><div><span class="eyebrow">FAQ</span><h2 class="h-m" id="faq-h" style="margin-top:18px">{e(s["name"])} questions</h2></div><div class="faq">{faq_html(faqs)}</div></div></section>''' if faqs else ''
     graph = [BUSINESS,
@@ -958,7 +1025,7 @@ def service(s):
     dark_head = "How we build it" if kind == 'diagram' else "Our approach"
     body = f'''<main id="main">
 <section class="phero">
-  <img src="{heroimg}" alt="{e(s['name'])} by Southern Scapes" fetchpriority="high">
+  <img src="{heroimg}"{(' srcset="' + p + 'img/hero-700.webp 700w, ' + p + 'img/hero-1100.webp 1100w, ' + p + 'img/hero-1800.webp 1800w" sizes="100vw"') if local else ((' srcset="' + jsrcset(s['hero']) + '" sizes="100vw"') if jsrcset(s['hero']) else '')} alt="{e(s['name'])} by Southern Scapes" fetchpriority="high">
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#services">Services</a> / {e(s['name'])}</nav>
     <h1 class="h-xl" style="max-width:900px">{e(s['h1'])}</h1>
@@ -1022,10 +1089,11 @@ def work():
   </div>
 </section>
 <section class="sec" style="padding-top:56px;padding-bottom:0">
-  <div class="wrap"><p class="measure"><span>Case studies</span><i></i><span>{len(CASES['cases'])}</span></p><div class="cases">{cases_grid(p)}</div></div>
+  <div class="wrap"><h2 class="sr">Case studies</h2><p class="measure"><span>Case studies</span><i></i><span>{len(CASES['cases'])}</span></p><div class="cases">{cases_grid(p, True)}</div></div>
 </section>
 <section class="sec" style="padding-top:56px">
   <div class="wrap">
+    <h2 class="sr">Project photos</h2>
     <p class="measure"><span>Project photos</span><i></i><span>{len(PHOTOS)}</span></p>
     <div class="filters" role="group" aria-label="Filter projects">{btns}</div>
     <p class="count" aria-live="polite">{len(PHOTOS)} project photos</p>
@@ -1042,8 +1110,8 @@ def work():
 
 def notfound():
     p = '/'
-    rel = ''.join(f'<a href="/services/{o["slug"]}.html"><img src="{im(o["card"])}" alt="" loading="lazy"><span>{e(o["name"])}</span></a>' for o in SERV)
-    body = f'''<main id="main"><section class="sec nf"><div class="wrap"><span class="eyebrow">Page not found</span><h1 class="h-l" style="margin:18px 0 24px">That page moved or doesn't exist.</h1><p class="lead" style="margin-bottom:30px">Try one of these instead, or call {TEL}.</p><div class="related">{rel}</div><p style="margin-top:34px"><a class="link-arrow" href="/">Back to the homepage <span>→</span></a></p></div></section></main>'''
+    rel = ''.join(f'<a href="/services/{o["slug"]}.html"><img src="{isrc(o["card"])}" alt="" loading="lazy"><span>{e(o["name"])}</span></a>' for o in SERV)
+    body = f'''<main id="main"><section class="sec nf"><div class="wrap"><span class="eyebrow">Page not found</span><h1 class="h-l" style="margin:18px 0 24px">That page moved or doesn't exist.</h1><p class="lead" style="margin-bottom:30px">Try one of these instead, or call {TEL}.</p><h2 class="sr">Our services</h2><div class="related">{rel}</div><p style="margin-top:34px"><a class="link-arrow" href="/">Back to the homepage <span>→</span></a></p></div></section></main>'''
     write("404.html", head("Page not found | Southern Scapes", "This page could not be found.", "404.html", p, BUSINESS, noindex=True) + header(p) + body + footer(p))
 
 def seo_files():

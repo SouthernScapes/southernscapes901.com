@@ -1,36 +1,48 @@
 {
-  "_help": "Homepage slideshow. Order here = order on the site. 'src' is a photo id from Jobber's photo host or a file in img/. The first slide loads first, so use your strongest photo. 4-6 slides. Use photos at least 1000 px wide; smaller ones look blurry full screen.",
+  "_help": "Homepage slideshow. Order here = order on the site. 'src' is a photo id from Jobber's photo host or a file in img/. The first slide loads first, so use your strongest photo. 4-6 slides. Use photos at least 1000 px wide; smaller ones look blurry full screen. 'pos' / 'pos_m' set where each photo is centered on computer / phone (left-right% top-bottom%).",
   "seconds_per_slide": 8,
   "slides": [
     {
-      "src": "img/hero.jpg",
-      "category": "Retaining Walls",
-      "caption": "Segmental block wall and raised patio \u00b7 Piperton, TN"
-    },
-    {
       "src": "qqltpvgamkal5aixxf1d98fkd25r",
       "category": "Hardscaping",
-      "caption": "Paver patio with fire pit and seat walls"
-    },
-    {
-      "src": "5xu5em8vwe5g052yfvxlm4yfkvhn",
-      "category": "Grading & Excavation",
-      "caption": "Excavator on a lakeside site at sunset"
-    },
-    {
-      "src": "bw9s64obcpdcehcicek9m3birywi",
-      "category": "Retaining Walls",
-      "caption": "Lakeside retaining wall"
-    },
-    {
-      "src": "work:dry-creek-bed-new-sod",
-      "category": "Drainage",
-      "caption": "River rock dry creek bed with new sod"
+      "caption": "Paver patio with fire pit and seat walls",
+      "pos": "50% 60%",
+      "pos_m": "62% 50%"
     },
     {
       "src": "r6qdqc4icgrvikl18itj4idptngq",
       "category": "Landscape",
-      "caption": "Raised planter wall with built-in lights"
+      "caption": "Raised planter wall with built-in lights",
+      "pos": "50% 55%",
+      "pos_m": "58% 50%"
+    },
+    {
+      "src": "img/hero.jpg",
+      "category": "Retaining Walls",
+      "caption": "Segmental block wall and raised patio \u00b7 Piperton, TN",
+      "pos": "50% 70%",
+      "pos_m": "42% 50%"
+    },
+    {
+      "src": "5xu5em8vwe5g052yfvxlm4yfkvhn",
+      "category": "Grading & Excavation",
+      "caption": "Excavator on a lakeside site at sunset",
+      "pos": "50% 58%",
+      "pos_m": "55% 50%"
+    },
+    {
+      "src": "bw9s64obcpdcehcicek9m3birywi",
+      "category": "Retaining Walls",
+      "caption": "Lakeside retaining wall",
+      "pos": "50% 50%",
+      "pos_m": "68% 50%"
+    },
+    {
+      "src": "work:dry-creek-bed-new-sod",
+      "category": "Drainage",
+      "caption": "River rock dry creek bed with new sod",
+      "pos": "50% 62%",
+      "pos_m": "40% 50%"
     }
   ]
 }

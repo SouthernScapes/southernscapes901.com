@@ -63,5 +63,8 @@
     if(typeof window.gtag==='function')window.gtag('event',a.dataset.track,prm);else window.dataLayer.push(Object.assign({event:a.dataset.track},prm));
   });
 
+  // mark the current page in the menus
+  var here=location.pathname.replace(/\/index\.html$/,'/').replace(/\/$/,'/index.html');
+  d.querySelectorAll('.menu a[href],.mnav a[href],.sub a[href]').forEach(function(a){try{var u=new URL(a.getAttribute('href'),location.href);if(!u.hash&&u.pathname.replace(/\/$/,'/index.html')===here)a.setAttribute('aria-current','page')}catch(e){}});
   var y=d.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 })();
