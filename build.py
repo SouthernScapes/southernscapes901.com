@@ -5,8 +5,8 @@ import html, json, os, re, shutil, sys, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'out')
 SITE = "https://southernscapes901.com"
-CF = "https://d13cw1lxlociqy.cloudfront.net/"
-LOGO = CF + "0u2lvlkdppscua3dp1kuhgfzr9o8"
+CF = "/img/j/"   # project photos moved off Jobber into the repo
+LOGO = "/img/logo.webp"
 EST = "https://clienthub.getjobber.com/hubs/fea1fa29-923f-487a-bf44-989da8cf4bed/public/requests/1830272/embedded_new"
 LOGIN = "https://clienthub.getjobber.com/client_hubs/fea1fa29-923f-487a-bf44-989da8cf4bed/login/new?source=share_login"
 DES = "https://design.aquihere.com/embed.html?partner=soutgr9dwx"
@@ -29,7 +29,7 @@ def wsrcset(slug, p=''):
     return ', '.join(f"{p}img/work/{slug}-{s}.webp {s}w" for s in sorted(APPROVED[slug]['sizes']))
 def im(x):
     if x.startswith('work:'): return wpath(x[5:])
-    return x if x.startswith('img/') else CF + x
+    return x if x.startswith('img/') else CF + x + '.webp'
 
 PHOTOS_BASE = [  # (src, caption, category)
  ("img/hero.jpg", "Segmental block retaining wall, one year after install. Piperton, TN", "walls"),
@@ -39,7 +39,6 @@ PHOTOS_BASE = [  # (src, caption, category)
  ("c18ilhbqxu5op26df3zfy5zjlhwk", "Front yard wall at a brick home", "walls"),
  ("z7inpjinhua50il82bydo72sy0li", "Retaining wall project", "walls"),
  ("g9srp16iqps968mreragb905hzpt", "Wood retaining wall beside a brick house", "walls"),
- ("8oktomi87ob2mi7klgvjhzbqw6fi", "Retaining wall project", "walls"),
  ("h1bxhxiwy3k7m7idgjbv5theom41", "Patio wall and steps at sunset", "walls"),
  ("bw9s64obcpdcehcicek9m3birywi", "Lakeside retaining wall", "walls"),
  ("2f2e0i5cbf4c2xw524hg7o8vi2eg", "Paver patio with outdoor bar and stacked stone fireplace", "hardscape"),
@@ -51,7 +50,6 @@ PHOTOS_BASE = [  # (src, caption, category)
  ("urbqwbxa1g5hgf651opel85os3no", "River rock dry creek bed", "drainage"),
  ("pqjbpip5tn2dns1tip9mjgazy9ag", "SDR 35 PVC drain line installation", "drainage"),
  ("47t8idair957fxtk2gvvrj3id93y", "Dry well installation", "drainage"),
- ("l56so3f8p17myjbgf1kuqh7i03wq", "Drainage project", "drainage"),
  ("drrdi1sb39h7zgpbv2thbm8uywci", "Drainage project", "drainage"),
  ("b1y2pbk2pqiplgafmepgyuy84rc8", "Drain line installation", "drainage"),
  ("ca1pdafl12upp7e1v70dix9kjann", "Grading and excavation project", "excavation"),
@@ -234,7 +232,7 @@ def tool(cls, label="Design Your Yard Free", loc=""):
 
 BUSINESS = {
  "@type": "HomeAndConstructionBusiness", "@id": SITE + "/#business", "name": "Southern Scapes LLC",
- "url": SITE + "/", "logo": LOGO, "image": SITE + "/img/hero.jpg", "telephone": "+1-901-860-8957",
+ "url": SITE + "/", "logo": SITE + "/img/logo.png", "image": SITE + "/img/hero.jpg", "telephone": "+1-901-860-8957",
  "description": "Locally owned outdoor construction company serving Memphis and West Tennessee: retaining walls, hardscaping, excavation, grading, drainage and landscape installation.",
  "address": {"@type": "PostalAddress", "addressLocality": "Eads", "addressRegion": "TN", "addressCountry": "US"},
  "areaServed": [{"@type": "City", "name": f"{a}, TN"} for a in AREAS],
@@ -247,6 +245,7 @@ def ld(obj):
 
 def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=False, body="", preload=""):
     url = SITE + "/" + path
+    if ogimg.startswith('/'): ogimg = SITE + ogimg
     canon = '<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">'
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -265,11 +264,10 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <meta property="og:image" content="{ogimg}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{LOGO}">
-<link rel="apple-touch-icon" href="{LOGO}">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://d13cw1lxlociqy.cloudfront.net">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 {preload}<link rel="stylesheet" href="{p}css/site.css?v=5">
 {ga_snippet()}
@@ -500,7 +498,7 @@ def anatomy_section(p):
 def not_sure_section(p):
     btns = ''.join(f'<button type="button" data-id="{x["id"]}" aria-pressed="false">{e(x["label"])}</button>' for x in PROBS['problems'])
     names = {s['slug']: s['name'] for s in SERV}
-    data = json.dumps({"problems": PROBS['problems'], "names": names, "cf": CF, "est": EST}).replace("</", "<\\/")
+    data = json.dumps({"problems": [dict(x, photos=[y if y.startswith("img/") else im(y) for y in x["photos"]]) for x in PROBS['problems']], "names": names, "cf": "", "est": EST}).replace("</", "<\\/")
     nojs = ''.join(f'<noscript><a href="services/{x["services"][0]}.html">{e(x["label"])}</a> </noscript>' for x in PROBS['problems'])
     return f'''<section class="sec lime" id="start" aria-labelledby="ns-h" data-ns>
   <div class="wrap">
@@ -762,14 +760,14 @@ COMMON = {
 
 def studio():
     p = ''
-    def imgsrc(x): return '' if not x else (x if x.startswith('img/') else CF + x)
+    def imgsrc(x): return '' if not x else im(x)
     def tcard(k, v):
         imh = f'<span class="im"><img src="{imgsrc(v["img"])}" alt="" loading="lazy"></span>' if v['img'] else ''
         return f'<label class="opt"><input type="radio" name="type" value="{k}" data-label="{e(v["label"])}">{imh}<span class="t">{e(v["label"])}</span></label>'
     types = ''.join(tcard(k, v) for k, v in STUDIO.items())
     def chips(name, items, kind='checkbox'):
         return '<div class="chips">' + ''.join(f'<label class="chip-opt"><input type="{kind}" name="{name}" value="{a}" data-label="{e(b)}"><span>{e(b)}</span></label>' for a, b in items) + '</div>'
-    cfg = {"types": STUDIO, "cf": CF, "est": EST, "sms": "+19018608957"}
+    cfg = {"types": {k: dict(v, mats=[dict(m, img=im(m["img"])) if m.get("img") else m for m in v["mats"]]) for k, v in STUDIO.items()}, "cf": "", "est": EST, "sms": "+19018608957"}
     steps_nav = ''.join(f'<a href="#s{i}">Step {i}</a>' for i in range(1, 10))
     body = f'''<main id="main">
 <section class="phero plain">
@@ -849,7 +847,7 @@ def map_section(p, n="07"):
             r = k * 46 * (1 + .14 * math.sin(3 * a + k * .4) + .07 * math.sin(5 * a + 1.3))
             pts.append(f'{620 + r * math.cos(a) * 1.4:.0f} {360 + r * math.sin(a):.0f}')
         contours += f'<path d="M{" L".join(pts)}Z"/>'
-    cfgpl = {"places": PLACES['places'], "cf": CF, "cases": {c['slug']: c['title'] for c in CASES['cases']}, "p": p}
+    cfgpl = {"places": [dict(x, photos=[y if y.startswith("img/") else im(y) for y in x["photos"]]) for x in PLACES['places']], "cf": "", "cases": {c['slug']: c['title'] for c in CASES['cases']}, "p": p}
     svg = f'''<svg viewBox="0 0 {W} {H}" role="group" aria-label="Map of Southern Scapes project areas around Memphis">
 <g fill="none" stroke="#c6a46e" stroke-opacity=".16">{contours}</g>
 <g stroke="rgba(255,255,255,.06)">{''.join(f'<path d="M{x} 0V{H}"/>' for x in range(0, W, 100))}{''.join(f'<path d="M0 {y}H{W}"/>' for y in range(0, H, 100))}</g>
