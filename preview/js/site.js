@@ -259,6 +259,24 @@
   var pr=$('[data-personal]');
   if(pr){var it=store('ss-interest');if(it&&it.name){pr.innerHTML='Planning '+(/^[aeiou]/i.test(it.name)?'an ':'a ')+esc(it.name.toLowerCase())+' project? <a href="studio.html?type='+esc(it.studio)+'#s1">Pick up in the Project Studio →</a>';pr.hidden=false}}
 
+  /* ---------- design tool popup (homepage, once a week, never blocks the page) ---------- */
+  var pop=$('.dpop');
+  if(pop){
+    var last=store('ss-dpop')||0,WEEK=7*864e5;
+    function hide(why){pop.classList.remove('show');setTimeout(function(){pop.hidden=true},500);store('ss-dpop',Date.now());if(why)track('design_popup_'+why,{})}
+    if(Date.now()-last>WEEK){
+      setTimeout(function(){
+        if(d.body.classList.contains('menu-open')||(drawer&&drawer.classList.contains('open')))return;
+        pop.hidden=false;requestAnimationFrame(function(){pop.classList.add('show')});track('design_popup_view',{});
+      },3500);
+    }
+    $('.dpop-x',pop).addEventListener('click',function(){hide('close')});
+    $('.dpop-later',pop).addEventListener('click',function(){hide('later')});
+    $('a',pop).addEventListener('click',function(){hide('')});
+    d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)hide('close')});
+    d.addEventListener('click',function(e){if(e.target.closest('[data-track=design_tool_click]')&&!pop.contains(e.target))store('ss-dpop',Date.now())});
+  }
+
   /* ---------- project map ---------- */
   var mp=$('[data-map]');
   if(mp){
