@@ -68,7 +68,12 @@
       "name": "Limestone",
       "brands": [],
       "use": "Steps, wall caps and slabs.",
-      "photos": []
+      "photos": [
+        "work:mat-limestone-4",
+        "work:mat-limestone-3",
+        "work:mat-limestone-2",
+        "work:mat-limestone-1"
+      ]
     },
     {
       "id": "boulders",
