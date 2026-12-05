@@ -17,6 +17,9 @@ IG = "https://www.instagram.com/southernscapes901/"
 AREAS = ["Memphis", "Germantown", "Collierville", "Bartlett", "Cordova", "Lakeland", "Arlington", "Eads", "Piperton"]
 TODAY = datetime.date.today().isoformat()
 e = html.escape
+def _c(n): return json.load(open(os.path.join(HERE, 'content', n)))
+SLIDES, REVIEWS, MATS, CASES, PROBS = _c('slides.json'), _c('reviews.json'), _c('materials.json'), _c('case-studies.json'), _c('problems.json')
+STUDIO_TYPE = {"walls": "walls", "hardscape": "patio", "drainage": "drainage", "excavation": "excavation", "landscape": "landscape", "lawn": "landscape"}
 
 def im(x):
     return x if x.startswith('img/') else CF + x
@@ -30,8 +33,8 @@ PHOTOS = [  # (src, caption, category)
  ("z7inpjinhua50il82bydo72sy0li", "Retaining wall project", "walls"),
  ("g9srp16iqps968mreragb905hzpt", "Wood retaining wall beside a brick house", "walls"),
  ("8oktomi87ob2mi7klgvjhzbqw6fi", "Retaining wall project", "walls"),
- ("h1bxhxiwy3k7m7idgjbv5theom41", "Retaining wall project", "walls"),
- ("bw9s64obcpdcehcicek9m3birywi", "Retaining wall project", "walls"),
+ ("h1bxhxiwy3k7m7idgjbv5theom41", "Patio wall and steps at sunset", "walls"),
+ ("bw9s64obcpdcehcicek9m3birywi", "Lakeside retaining wall", "walls"),
  ("2f2e0i5cbf4c2xw524hg7o8vi2eg", "Paver patio with outdoor bar and stacked stone fireplace", "hardscape"),
  ("cyuud5nagzztcti9oc45uwtfh5yu", "Gray paver patio with a seat wall and stone veneer", "hardscape"),
  ("o2hxcihh9asbk5en9mkvth66ytox", "Oklahoma steps for easy patio access", "hardscape"),
@@ -41,16 +44,16 @@ PHOTOS = [  # (src, caption, category)
  ("img/patio.jpg", "Courtyard paver patio with a charcoal soldier course border", "hardscape"),
  ("35kzt6tut6kt7vf954ki96ffvfom", "Hardscape project", "hardscape"),
  ("agpp22nuddqeskw0x9b4f0vlsc0l", "Hardscape project", "hardscape"),
- ("qqltpvgamkal5aixxf1d98fkd25r", "Hardscape project", "hardscape"),
+ ("qqltpvgamkal5aixxf1d98fkd25r", "Paver patio with fire pit and seat walls", "hardscape"),
  ("urbqwbxa1g5hgf651opel85os3no", "River rock dry creek bed", "drainage"),
  ("pqjbpip5tn2dns1tip9mjgazy9ag", "SDR 35 PVC drain line installation", "drainage"),
  ("47t8idair957fxtk2gvvrj3id93y", "Dry well installation", "drainage"),
  ("l56so3f8p17myjbgf1kuqh7i03wq", "Drainage project", "drainage"),
  ("drrdi1sb39h7zgpbv2thbm8uywci", "Drainage project", "drainage"),
- ("b1y2pbk2pqiplgafmepgyuy84rc8", "Drainage project", "drainage"),
+ ("b1y2pbk2pqiplgafmepgyuy84rc8", "Drain line installation", "drainage"),
  ("ca1pdafl12upp7e1v70dix9kjann", "Grading and excavation project", "excavation"),
  ("u4xctcz4wh1ee6j56kuh0nf2z8h4", "Grading and excavation project", "excavation"),
- ("5xu5em8vwe5g052yfvxlm4yfkvhn", "Grading and excavation project", "excavation"),
+ ("5xu5em8vwe5g052yfvxlm4yfkvhn", "Excavator on a lakeside site at sunset", "excavation"),
  ("r6qdqc4icgrvikl18itj4idptngq", "Raised planter wall with built-in lights", "landscape"),
  ("dj5eonokdsdz6rq6ccjaaygf9mxo", "Stacked stone flower bed", "landscape"),
  ("yi3pdigaocit8j9adxzsz4ef80xh", "Privacy flower bed, West Memphis", "landscape"),
@@ -59,7 +62,7 @@ PHOTOS = [  # (src, caption, category)
  ("gvpvdbxdneyqea3vzjpe3avte2ay", "Maintained lawns along a suburban street", "lawn"),
  ("xrpcj2rlm9sq5nb8s3mokyfq4zu6", "Lawn maintenance", "lawn"),
  ("9udr2sheubnugnbekmy5beeqxx9o", "Lawn maintenance", "lawn"),
- ("nfyj2zvmvefqp050azzh8js1zel8", "Lawn maintenance", "lawn"),
+ ("nfyj2zvmvefqp050azzh8js1zel8", "Front yard with fresh beds and edged lawn", "lawn"),
 ]
 CATS = [("walls", "Retaining Walls"), ("hardscape", "Hardscaping"), ("drainage", "Drainage"),
         ("excavation", "Excavation"), ("landscape", "Landscape"), ("lawn", "Lawn")]
@@ -120,7 +123,7 @@ SERV = [
    ("Can you match the existing wall or home exterior?", "<p>Yes. We can match existing retaining walls or complement your home's exterior using a variety of materials, colors, textures, and design options. Whether you're looking to maintain a consistent look or upgrade the overall appearance, we offer solutions that blend seamlessly with your property while maintaining structural strength and durability.</p>")],
   cta="Schedule a retaining wall estimate"),
  dict(slug="hardscaping-and-masonry", name="Hardscaping & Masonry", short="Hardscaping", cat="hardscape",
-  card="35kzt6tut6kt7vf954ki96ffvfom", hero="2f2e0i5cbf4c2xw524hg7o8vi2eg",
+  card="35kzt6tut6kt7vf954ki96ffvfom", hero="qqltpvgamkal5aixxf1d98fkd25r",
   blurb="Paver patios, walkways, steps, seat walls and stonework set on a compacted base so they stay level and sharp for decades.",
   title="Hardscaping & Paver Patios in Memphis, TN | Southern Scapes",
   desc="Paver patio installation, walkways, steps, seat walls and stone masonry in Memphis, Germantown, Collierville and West Tennessee. Call (901) 860-8957.",
@@ -133,7 +136,7 @@ SERV = [
    ("Local Expertise in Tennessee", ["Serving Shelby and Fayette County with trusted knowledge of local climate and styles."])],
   faqs=[], cta="Plan your patio or hardscape project"),
  dict(slug="excavation", name="Grading & Excavation", short="Excavation", cat="excavation",
-  card="u4xctcz4wh1ee6j56kuh0nf2z8h4", hero="ca1pdafl12upp7e1v70dix9kjann",
+  card="u4xctcz4wh1ee6j56kuh0nf2z8h4", hero="5xu5em8vwe5g052yfvxlm4yfkvhn",
   blurb="Land clearing, grading, trenching and site preparation with the right equipment and careful elevation control.",
   title="Excavation & Grading Contractor in Memphis, TN | Southern Scapes",
   desc="Land clearing, grading, trenching and site prep for residential and commercial projects in Memphis and West Tennessee. Call (901) 860-8957.",
@@ -152,7 +155,7 @@ SERV = [
    ("Are your excavation services suitable for both small and large projects?", "<p>Yes. Southern Scapes handles excavation projects of all sizes, from minor drainage corrections and trenching to full site preparation, grading, and land clearing operations. Every project is approached with the same level of precision, planning, and attention to detail.</p>")],
   cta="Start your site work the right way"),
  dict(slug="drainage-solutions", name="Drainage Solutions", short="Drainage", cat="drainage",
-  card="l56so3f8p17myjbgf1kuqh7i03wq", hero="urbqwbxa1g5hgf651opel85os3no",
+  card="l56so3f8p17myjbgf1kuqh7i03wq", hero="b1y2pbk2pqiplgafmepgyuy84rc8",
   blurb="French drains, catch basins, channel drains, dry wells and dry creek beds that move water away from your home for good.",
   title="Drainage Contractor in Memphis, TN | French Drains | Southern Scapes",
   desc="French drains, catch basins, channel drains, dry wells and dry creek beds in Memphis and West Tennessee. Built with SDR 35 pipe. Call (901) 860-8957.",
@@ -186,7 +189,7 @@ SERV = [
    ("Finished details", ["Stacked stone borders, raised planters and built-in lighting give beds a finished, permanent look."])],
   faqs=[], cta="Plan your new landscape"),
  dict(slug="lawn-and-landscape", name="Lawn & Landscape Maintenance", short="Lawn Maintenance", cat="lawn", minor=True,
-  card="xrpcj2rlm9sq5nb8s3mokyfq4zu6", hero="zzz5ssl5wlqh7rd803irhehcu7we",
+  card="xrpcj2rlm9sq5nb8s3mokyfq4zu6", hero="nfyj2zvmvefqp050azzh8js1zel8",
   blurb="Mowing, edging, trimming, mulch and seasonal cleanups to keep the property sharp year-round.",
   title="Lawn & Landscape Maintenance in Memphis, TN | Southern Scapes",
   desc="Professional mowing, edging, shrub trimming, mulch and seasonal cleanups in Memphis, Lakeland, Germantown, Collierville and Bartlett. Call (901) 860-8957.",
@@ -233,7 +236,7 @@ if EMAIL: BUSINESS["email"] = EMAIL
 def ld(obj):
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", **obj}, ensure_ascii=False).replace("</", "<\\/") + '</script>'
 
-def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=False):
+def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=False, body="", preload=""):
     url = SITE + "/" + path
     canon = '<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">'
     return f'''<!DOCTYPE html>
@@ -259,10 +262,10 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://d13cw1lxlociqy.cloudfront.net">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{p}css/site.css?v=3">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=4">
 {ld(schema)}
 </head>
-<body>
+<body{body}>
 <a class="skip" href="#main">Skip to content</a>
 '''
 
@@ -276,19 +279,23 @@ def header(p):
       <ul class="menu">
         <li class="has-sub"><a href="{p}index.html#services">Services</a><ul class="sub">{subs}</ul></li>
         <li><a href="{p}work.html">Our Work</a></li>
-        <li class="hide-md"><a href="{p}index.html#process">Process</a></li>
-        <li class="hide-md"><a href="{p}index.html#reviews">Reviews</a></li>
-        <li>{tel("tel", TEL, "header")}</li>
+        <li class="hide-md"><a href="{p}materials.html">Materials</a></li>
+        <li><a href="{p}studio.html">Project Studio</a></li>
+        <li class="hide-md">{tel("tel", TEL, "header")}</li>
+        <li><button class="saved-btn" type="button" data-open-coll aria-label="Open My Project Collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Saved</span><b>0</b></button></li>
         <li>{est("btn-forest", "Free Estimate", "header")}</li>
       </ul>
     </nav>
+    <button class="saved-btn mobile-only" type="button" data-open-coll aria-label="Open My Project Collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><b>0</b></button>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Mobile">
   <a href="{p}index.html#services">Services</a><div class="small">{msubs}</div>
   <a href="{p}work.html">Our Work</a>
-  <a href="{p}index.html#process">Process</a>
+  <a href="{p}studio.html">Project Studio</a>
+  <a href="{p}materials.html">Material Library</a>
+  <a href="{p}index.html#anatomy">How We Build</a>
   <a href="{p}index.html#reviews">Reviews</a>
   {tool("", "Design Your Yard Free", "mobile_menu")}
   {tel("", TEL, "mobile_menu")}
@@ -296,7 +303,7 @@ def header(p):
 </nav>
 '''
 
-def footer(p):
+def footer(p, extra_js=""):
     links = ''.join(f'<a href="{p}services/{s["slug"]}.html">{e(s["name"])}</a>' for s in SERV)
     mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else ''
     return f'''<footer class="site-footer">
@@ -308,8 +315,19 @@ def footer(p):
     <div class="fine"><span>© <span id="yr">2026</span> Southern Scapes LLC. All rights reserved.</span><span>{" · ".join(AREAS)}</span></div>
   </div>
 </footer>
+<div class="scrim"></div>
+<aside class="coll" aria-label="My Project Collection" inert>
+  <div class="coll-head"><h2>My Project Collection</h2><button type="button" aria-label="Close">&times;</button></div>
+  <div class="coll-body">
+    <h3>Saved photos</h3><div class="coll-grid"></div>
+    <h3>Materials</h3><ul class="coll-mats"></ul>
+    <h3>Notes</h3><textarea aria-label="Project notes" placeholder="What do you like about these? Anything we should know?"></textarea>
+    <p class="coll-empty" style="font-size:13px;margin-top:10px">Saved on this device only. No account needed.</p>
+  </div>
+  <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
+</aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=3" defer></script>
+<script src="{p}js/site.js?v=4" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -357,6 +375,135 @@ def final_cta(title, p):
   </div>
 </section>'''
 
+
+# ================================================================ Phase II
+CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'
+CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+
+def sec_head(n, eyebrow, title, right='', hid=''):
+    idattr = f' id="{hid}"' if hid else ''
+    return f'<div class="sec-head" data-n="{n}"><div><span class="eyebrow">{eyebrow}</span><h2 class="h-l"{idattr} style="margin-top:18px">{title}</h2></div>{right}</div>'
+
+DRIFT = [("-2%", "1%", "1.5%", "-1%"), ("1.5%", "-1%", "-1.5%", "1%"), ("0%", "2%", "0%", "-1.5%"),
+         ("-1.5%", "-1%", "1.5%", "1%"), ("2%", "0%", "-2%", "0%"), ("0%", "-1.5%", "0%", "1.5%")]
+
+def hero_slides(p):
+    out = []
+    for i, sl in enumerate(SLIDES['slides']):
+        x0, y0, x1, y1 = DRIFT[i % len(DRIFT)]
+        style = f'--x0:{x0};--y0:{y0};--x1:{x1};--y1:{y1}'
+        if i == 0 and sl['src'] == 'img/hero.jpg':
+            imgh = (f'<picture><source type="image/webp" srcset="{p}img/hero-700.webp 700w, {p}img/hero-1100.webp 1100w, {p}img/hero-1800.webp 1800w" sizes="100vw">'
+                    f'<img src="{p}img/hero.jpg" alt="{e(sl["caption"])}" width="1800" height="1350" fetchpriority="high" style="{style}"></picture>')
+        elif i == 0:
+            imgh = f'<img src="{im(sl["src"]) if not sl["src"].startswith("img/") else p + sl["src"]}" alt="{e(sl["caption"])}" fetchpriority="high" style="{style}">'
+        else:
+            src = (p + sl['src']) if sl['src'].startswith('img/') else im(sl['src'])
+            imgh = f'<img data-src="{src}" alt="{e(sl["caption"])}" decoding="async" style="{style}">'
+        out.append(f'<figure class="slide{" on" if i == 0 else ""}" data-cat="{e(sl["category"])}" data-cap="{e(sl["caption"])}" aria-hidden="{"false" if i == 0 else "true"}">{imgh}</figure>')
+    return ''.join(out)
+
+# ---------------- anatomy (layered SVG, conceptual)
+ANAT_PARTS = {
+ "ground": ("Existing ground", "We read the slope, soil and where water goes before anything is designed.", "Designing without reading the site puts walls in the wrong place and leaves water with nowhere to go."),
+ "excavation": ("Excavation", "We dig past topsoil to firm ground and cut room for drainage behind the wall.", "Building on topsoil, or leaving no room behind the wall, invites settling and trapped water."),
+ "foundation": ("Compacted foundation", "Native soil under the wall is compacted so the base can't sink.", "Uncompacted soil settles, and the wall settles with it."),
+ "pad": ("Leveling pad", "Compacted gravel, set level, so every course above starts true.", "A soft or crooked base shows up later as wavy, leaning courses."),
+ "blocks": ("Retaining wall blocks", "The first course is buried, and each course steps back slightly into the hill.", "Blocks stacked straight up on grade, with no setback or burial, are far easier to push over."),
+ "pipe": ("Perforated drain pipe", "Collects water behind the wall and carries it out.", "Water with no exit builds pressure behind the wall, one of the most common reasons walls fail."),
+ "aggregate": ("Drainage aggregate", "Clean stone behind the wall lets water drain freely instead of building pressure.", "Backfilling with dirt holds water against the back of the wall."),
+ "fabric": ("Geotextile separation", "Fabric between the stone and the soil keeps fine soil from clogging the drainage zone.", "Without it, soil slowly works into the stone and the drainage stops doing its job."),
+ "geogrid": ("Geogrid reinforcement", "Where the design requires it, layers of grid tie the wall into the soil mass behind it.", "Taller walls built without required reinforcement can bulge or overturn."),
+ "backfill": ("Compacted backfill", "Soil behind the drainage zone is placed and compacted in layers.", "Loose, dumped fill settles and leaves dips and gaps behind the wall."),
+ "cap": ("Capstones", "Adhered caps finish the wall and lock the top course.", "Loose caps shift, slide and get knocked off."),
+ "grade": ("Finished grading", "The surface is shaped so water runs away from the wall, not over or behind it.", "Grade that slopes toward the wall sends every storm straight into it."),
+}
+ANAT_STEPS = [
+ (1, "ground", "Existing ground", "Every project starts by reading the site: the slope, the soil and where water goes when it rains."),
+ (2, "excavation", "Excavation", "We dig past topsoil to firm ground, and cut back far enough to make room for drainage behind the wall."),
+ (3, "pad", "Foundation & leveling pad", "The subgrade is compacted, then topped with a compacted gravel pad set dead level."),
+ (4, "blocks", "Wall blocks", "The first course goes in below grade. Each course above steps back into the hill."),
+ (5, "pipe", "Perforated drain pipe", "A drain pipe at the base collects water behind the wall and carries it out."),
+ (6, "aggregate", "Drainage aggregate & fabric", "Clean stone relieves water pressure. Geotextile fabric keeps soil from clogging it."),
+ (7, "geogrid", "Geogrid & compacted backfill", "Where the design calls for it, geogrid ties the wall into soil that's compacted in layers."),
+ (8, "cap", "Capstones", "Caps are adhered to finish the wall and lock the top course in place."),
+ (9, "grade", "Finished grading", "The final grade sends surface water away from the wall. What's left to see is the part everyone notices."),
+]
+
+def anat_svg():
+    courses = ''.join(f'<g class="course"><rect x="{300+6*i}" y="{418-52*i}" width="110" height="52" rx="3" fill="#8d8a84" stroke="#5f5c56" stroke-width="2"/><rect x="{300+6*i}" y="{418-52*i}" width="14" height="52" fill="#a19d95"/></g>' for i in range(6))
+    return f'''<svg class="anat" viewBox="0 0 660 560" role="img" aria-label="Conceptual cross-section of a segmental retaining wall, built up layer by layer">
+<defs>
+<pattern id="a-soil" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#9a7a55"/><circle cx="5" cy="6" r="1.4" fill="#86683f"/><circle cx="16" cy="15" r="1.2" fill="#86683f"/></pattern>
+<pattern id="a-native" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#7d6243"/><circle cx="7" cy="9" r="1.3" fill="#6a5236"/><circle cx="17" cy="18" r="1.1" fill="#6a5236"/></pattern>
+<pattern id="a-stone" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#b9b6ad"/><circle cx="4" cy="4" r="3" fill="#d6d3cb" stroke="#8f8c84" stroke-width=".8"/><circle cx="12" cy="10" r="3.2" fill="#cfccc3" stroke="#8f8c84" stroke-width=".8"/><circle cx="4" cy="13" r="2.2" fill="#dcd9d1" stroke="#8f8c84" stroke-width=".8"/></pattern>
+<pattern id="a-pad" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#a8a49a"/><circle cx="3" cy="3" r="1.6" fill="#c7c3b9"/><circle cx="8" cy="7" r="1.4" fill="#8e8a80"/></pattern>
+<pattern id="a-comp" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#6a5236"/><path d="M0 0V8" stroke="#8c6f4c" stroke-width="2"/></pattern>
+</defs>
+<rect width="660" height="560" fill="#fbfaf6"/>
+<g data-s="1" data-part="ground"><rect x="0" y="505" width="660" height="55" fill="url(#a-native)"/><polygon points="0,440 250,440 600,140 660,140 660,505 0,505" fill="url(#a-soil)"/></g>
+<path data-s="1" data-e="1" d="M0 440 H250 L600 140 H660" fill="none" stroke="#3f7a3a" stroke-width="6"/>
+<g data-s="2" data-part="excavation"><polygon points="250,440 285,440 285,505 480,505 600,140" fill="#fbfaf6" stroke="#a98552" stroke-width="2" stroke-dasharray="7 5"/><text data-s="2" data-e="3" x="455" y="300" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#a98552">Excavated</text></g>
+<g data-s="7" data-part="backfill"><polygon points="430,140 660,140 660,505 396,505" fill="url(#a-soil)"/></g>
+<g data-s="3" data-part="foundation"><rect x="280" y="505" width="200" height="14" fill="url(#a-comp)"/></g>
+<g data-s="3" data-part="pad"><rect x="288" y="470" width="182" height="35" fill="url(#a-pad)" stroke="#6f6b62"/></g>
+<g data-s="6" data-part="aggregate"><polygon points="410,470 530,470 566,200 446,200" fill="url(#a-stone)"/></g>
+<g data-s="6" data-part="fabric"><polyline points="446,200 566,200 530,470" fill="none" stroke="#1f4d2b" stroke-width="3.5" stroke-dasharray="9 5"/></g>
+<g data-s="5" data-part="pipe"><circle cx="436" cy="452" r="13" fill="#2b2b2b"/><circle cx="436" cy="452" r="9" fill="#555"/><circle cx="436" cy="443" r="1.6" fill="#ddd"/><circle cx="445" cy="452" r="1.6" fill="#ddd"/><circle cx="427" cy="452" r="1.6" fill="#ddd"/></g>
+<g data-s="4" data-part="blocks">{courses}</g>
+<g data-s="7" data-part="geogrid" stroke="#c9a66b" stroke-width="4" stroke-dasharray="14 6"><path d="M330 366 H632"/><path d="M342 262 H632"/></g>
+<g data-s="8" data-part="cap"><rect x="322" y="138" width="130" height="20" rx="3" fill="#c9a66b" stroke="#8c6f3e" stroke-width="2"/></g>
+<g data-s="9" data-part="grade"><rect x="0" y="440" width="300" height="65" fill="url(#a-soil)"/><path d="M0 440 H300" stroke="#3f7a3a" stroke-width="6"/><path d="M452 140 H660" stroke="#3f7a3a" stroke-width="6"/><path d="M60 418 h-40 m8 -6 l-8 6 l8 6" stroke="#1f4d2b" stroke-width="2" fill="none"/>
+<text x="20" y="400" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#1b1f1c">Water away</text><text x="530" y="128" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#1b1f1c">Retained soil</text></g>
+</svg>'''
+
+def anatomy_section(p):
+    steps = ''
+    for n, part, title, text in ANAT_STEPS:
+        extra = f'<img src="{p}img/hero-1100.webp" alt="The finished wall one year after install, Piperton, TN" loading="lazy" width="1100" height="825"><p class="anat-note">The real thing: a Southern Scapes wall in Piperton, TN, one year after it was built.</p>' if n == 9 else ''
+        steps += f'<li data-part="{part}"><div><span class="k">Step 0{n}</span><h3>{e(title)}</h3><p>{e(text)}</p>{extra}</div></li>'
+    parts_btns = ''.join(f'<button type="button" data-part="{k}" aria-pressed="false">{e(v[0])}</button>' for k, v in ANAT_PARTS.items())
+    data = json.dumps({k: {"name": v[0], "why": v[1], "risk": v[2]} for k, v in ANAT_PARTS.items()})
+    return f'''<section class="sec dark" id="anatomy" aria-labelledby="anat-h" data-anat>
+  <div class="wrap">
+    {sec_head("03", "Construction anatomy", "What you don't see matters most.", '<p class="lead">Scroll to build a retaining wall layer by layer. Tap any part to see what it does, and what happens when it gets skipped.</p>', "anat-h")}
+    <div class="anat-wrap">
+      <div class="anat-stage">
+        <div class="anat-card">{anat_svg()}</div>
+        <div class="anat-tools"><button type="button" data-explode aria-pressed="false">Exploded view</button></div>
+        <div class="anat-info" aria-live="polite"></div>
+        <div class="parts" aria-label="Wall components">{parts_btns}</div>
+        <p class="anat-note">Conceptual illustration. Actual construction depends on site conditions, engineering requirements and manufacturer specifications.</p>
+      </div>
+      <ol class="anat-steps">{steps}</ol>
+    </div>
+  </div>
+  <script type="application/json" id="anat-data">{data}</script>
+</section>'''
+
+def not_sure_section(p):
+    btns = ''.join(f'<button type="button" data-id="{x["id"]}" aria-pressed="false">{e(x["label"])}</button>' for x in PROBS['problems'])
+    names = {s['slug']: s['name'] for s in SERV}
+    data = json.dumps({"problems": PROBS['problems'], "names": names, "cf": CF, "est": EST}).replace("</", "<\\/")
+    nojs = ''.join(f'<noscript><a href="services/{x["services"][0]}.html">{e(x["label"])}</a> </noscript>' for x in PROBS['problems'])
+    return f'''<section class="sec lime" id="start" aria-labelledby="ns-h" data-ns>
+  <div class="wrap">
+    <div class="ns">
+      <div><span class="eyebrow">Not sure where to start?</span><h2 class="h-l" id="ns-h" style="margin:18px 0 22px">Start with the problem.</h2><p class="lead">Pick what's going on at your property. We'll point you to what usually fixes it, real projects like it, and the fastest way to get it looked at.</p></div>
+      <div><div class="ns-opts">{btns}</div>{nojs}</div>
+    </div>
+    <div class="ns-res" hidden aria-live="polite"></div>
+  </div>
+  <script type="application/json" id="ns-data">{data}</script>
+</section>'''
+
+def reviews_html():
+    out = ''
+    for i, r in enumerate(REVIEWS['reviews']):
+        txt = f'“{e(r["text"])}”' if r['text'] else 'Five-star rating.'
+        out += f'<blockquote class="quote rv{" d" + str(i) if i else ""}"><span class="stars" aria-label="5 stars">★★★★★</span><p>{txt}</p><cite>{e(r["name"])} · Google review</cite></blockquote>'
+    return out
+
 def home():
     p = ''
     rows = ''
@@ -364,22 +511,34 @@ def home():
         rows += (f'<a class="svc-row rv{" minor" if s.get("minor") else ""}" href="services/{s["slug"]}.html">'
                  f'<span class="num">0{i}</span><div><h3>{e(s["name"])}</h3><p>{e(s["blurb"])}</p></div>'
                  f'<span class="go" aria-hidden="true">→</span><div class="thumb"><img src="{im(s["card"])}" alt="" loading="lazy" decoding="async"></div></a>')
-    feat_ids = ["img/hero.jpg", "2f2e0i5cbf4c2xw524hg7o8vi2eg", "cyuud5nagzztcti9oc45uwtfh5yu", "rlbocs0aio5hwh7x788akqzs7trs", "o2hxcihh9asbk5en9mkvth66ytox", "urbqwbxa1g5hgf651opel85os3no"]
+    feat_ids = ["img/hero.jpg", "qqltpvgamkal5aixxf1d98fkd25r", "o2hxcihh9asbk5en9mkvth66ytox", "bw9s64obcpdcehcicek9m3birywi", "yi3pdigaocit8j9adxzsz4ef80xh", "5xu5em8vwe5g052yfvxlm4yfkvhn"]
     pm = {s: (c, k) for s, c, k in PHOTOS}
     proj = ''.join(fig(i, pm[i][0], pm[i][1], p, 'rv-img') for i in feat_ids)
+    proj = proj.replace('src="img/hero.jpg"', 'src="img/hero-1100.webp"', 1)
+    n = len(SLIDES['slides'])
     schema = {"@graph": [BUSINESS, {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Southern Scapes LLC", "publisher": {"@id": SITE + "/#business"}}, faq_schema(HOME_FAQ)]}
+    c0 = SLIDES['slides'][0]
     body = f'''<main id="main">
-<section class="hero">
-  <div class="hero-media"><img src="img/hero.jpg" alt="Segmental block retaining wall and raised patio built by Southern Scapes in Piperton, TN" fetchpriority="high" width="1800" height="1350"></div>
+<section class="hero" data-slides="{SLIDES.get('seconds_per_slide', 8)}" aria-roledescription="carousel" aria-label="Southern Scapes projects">
+  <div class="slides">{hero_slides(p)}</div>
   <div class="wrap">
     {tool("chip", "<b>Free</b> Design your yard online and see it before we build it →", "hero_chip")}
     <h1 class="h-xl">Expert landscaping, masonry &amp; drainage in Memphis, Tennessee</h1>
     <p class="lead">Retaining walls, hardscaping, grading and drainage built correctly from the ground up, for homeowners across Memphis and West Tennessee.</p>
     <div class="ctas">{est("btn-gold", "Request an Estimate", "hero")}<a class="btn btn-line" href="#work">Explore Our Work</a></div>
-    <div class="hero-meta">
-      <span><span class="stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google</span>
-      <span>Call {tel("", "<strong>" + TEL + "</strong>", "hero_meta")}</span>
-      <span>Locally owned · <strong>West Tennessee</strong></span>
+    <div class="hero-foot">
+      <div class="hero-meta">
+        <span><span class="stars" aria-hidden="true">★★★★★</span> <strong>{REVIEWS['rating']}</strong> on Google</span>
+        <span>Call {tel("", "<strong>" + TEL + "</strong>", "hero_meta")}</span>
+        <span>Locally owned · <strong>West Tennessee</strong></span>
+      </div>
+      <div class="ctl">
+        <span class="cap" aria-live="polite"><small>{e(c0['category'])}</small>{e(c0['caption'])}</span>
+        <span class="num"><b>01</b> / {n:02d}</span>
+        <span class="bar" aria-hidden="true"><i></i></span>
+        <button type="button" class="prev" aria-label="Previous photo">{CHEV_L}</button>
+        <button type="button" class="next" aria-label="Next photo">{CHEV_R}</button>
+      </div>
     </div>
   </div>
 </section>
@@ -391,60 +550,43 @@ def home():
       <div class="rv d1">
         <p>Southern Scapes is built on precision, hard work, and doing projects the right way from the ground up. As a locally owned and operated company serving West Tennessee, we specialize in structural hardscaping, expert grading, excavation, retaining walls, drainage solutions, and professional landscape installations.</p>
         <p>We focus on solid foundations, clean execution, and long-term durability, and we treat every property as if it were our own.</p>
-        <a class="link-arrow" href="#build">How we build <span>→</span></a>
+        <a class="link-arrow" href="#anatomy">See how we build <span>→</span></a>
+        <p class="lead" data-personal hidden style="font-size:16px;margin-top:22px"></p>
       </div>
     </div>
     <div class="facts">
       <div class="rv"><b>2023</b><span>Serving West Tennessee since</span></div>
-      <div class="rv d1"><b>5.0</b><span>Rating on Google</span></div>
-      <div class="rv d2"><b>9</b><span>Communities served across the Memphis area</span></div>
+      <div class="rv d1"><b data-count="{REVIEWS['rating']}">{REVIEWS['rating']}</b><span>Rating on Google</span></div>
+      <div class="rv d2"><b data-count="{len(AREAS)}">{len(AREAS)}</b><span>Communities served across the Memphis area</span></div>
     </div>
   </div>
 </section>
 
-<section class="sec lime" id="services" aria-labelledby="svc-h">
+{not_sure_section(p)}
+
+<section class="sec" id="services" aria-labelledby="svc-h">
   <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow">What we build</span><h2 class="h-l" id="svc-h" style="margin-top:18px">Outdoor construction, done right.</h2></div>
-      <p class="lead">Structural work comes first: walls, hardscape, grading and drainage. Planting and maintenance finish the job.</p>
-    </div>
+    {sec_head("02", "What we build", "Outdoor construction, done right.", '<p class="lead">Structural work comes first: walls, hardscape, grading and drainage. Planting and maintenance finish the job.</p>', "svc-h")}
     <div class="svc-list">{rows}</div>
   </div>
 </section>
 
+{anatomy_section(p)}
+
 <section class="sec" id="work" aria-labelledby="work-h">
   <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow">Featured work</span><h2 class="h-l" id="work-h" style="margin-top:18px">Craftsmanship you can see.</h2></div>
-      <div><p class="lead" style="margin-bottom:20px">Real projects from around the Memphis area. Tap any photo to view it full screen.</p><a class="link-arrow" href="work.html">View the full portfolio <span>→</span></a></div>
-    </div>
+    {sec_head("04", "Featured work", "Craftsmanship you can see.", '<div><p class="lead" style="margin-bottom:20px">Real projects from around the Memphis area. Tap a photo to view it full screen, or bookmark it for your project.</p><a class="link-arrow" href="work.html">View the full portfolio <span>→</span></a></div>', "work-h")}
     <div class="proj" data-lightbox>{proj}</div>
   </div>
 </section>
 
-<section class="sec dark" id="build" aria-labelledby="build-h">
-  <div class="wrap build">
-    <div class="rv">
-      <span class="eyebrow">Our construction approach</span>
-      <h2 class="h-l" id="build-h" style="margin-top:18px">Strong foundations. Lasting results.</h2>
-      <p class="lead" style="margin-top:22px">What you see is the last few inches. What makes it last is everything underneath.</p>
-      <ul class="principles">
-        <li><h3>Base preparation</h3><p>Excavated to firm ground and built up with compacted stone, so walls stay straight and patios stay level.</p></li>
-        <li><h3>Drainage management</h3><p>Water is planned for from the start, with drainage stone, pipe and slope that send it away from the structure and your home.</p></li>
-        <li><h3>Compaction and structure</h3><p>Material placed and compacted in layers, with reinforcement where the design calls for it.</p></li>
-      </ul>
-    </div>
-    <div class="rv d1">{diagram_block(p, ("wall", "patio"), "hd")}</div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="tool-h">
+<section class="sec lime" aria-labelledby="tool-h">
   <div class="wrap tool">
     <div class="rv">
-      <span class="eyebrow">Free yard designer</span>
+      <span class="eyebrow">Plan before you call</span>
       <h2 class="h-l" id="tool-h" style="margin-top:18px">See it before we build it.</h2>
-      <p class="lead" style="margin:22px 0 34px">Upload a photo of your yard and try new beds, walls, patios and stone on your actual space. Find a look you like, send it to us, and we'll quote it.</p>
-      {tool("btn btn-forest", "Design Your Yard Free " + ARROW, "tool_section")}
+      <p class="lead" style="margin:22px 0 30px">Try designs on a photo of your own yard, or build a full project brief in the Project Studio: type, materials, size, conditions and budget, in a few minutes.</p>
+      <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px">{tool("btn btn-forest", "Design Your Yard Free " + ARROW, "tool_section")}<a class="btn btn-line-dk" href="studio.html">Open the Project Studio</a></div>
     </div>
     <ol class="steps rv d1">
       <li><div><b>Snap a photo</b><span>Stand back far enough to get the whole area in frame.</span></div></li>
@@ -456,24 +598,14 @@ def home():
 
 <section class="sec char" id="reviews" aria-labelledby="rev-h">
   <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow">Client reviews</span><h2 class="h-l" id="rev-h" style="margin-top:18px">Quality you can trust.</h2></div>
-      <div class="rating"><b>5.0</b><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><br><span style="color:rgba(255,255,255,.7);font-size:15px">Rating on Google</span></div></div>
-    </div>
-    <div class="quotes">
-      <blockquote class="quote rv"><span class="stars" aria-label="5 stars">★★★★★</span><p>“Need something done? These guys will do it for the best price around! They are legit! 10/10 service!”</p><cite>Gas Clothing · Google review</cite></blockquote>
-      <blockquote class="quote rv d1"><span class="stars" aria-label="5 stars">★★★★★</span><p>“Very professional and did exactly what I was looking for.”</p><cite>Josh Likes · Google review</cite></blockquote>
-      <blockquote class="quote rv d2"><span class="stars" aria-label="5 stars">★★★★★</span><p>Five-star rating.</p><cite>Scott Anderton · Google review</cite></blockquote>
-    </div>
+    {sec_head("05", "Client reviews", "Quality you can trust.", f'<div class="rating"><b>{REVIEWS["rating"]}</b><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><br><span style="color:rgba(255,255,255,.7);font-size:15px">Rating on Google</span></div></div>', "rev-h")}
+    <div class="quotes">{reviews_html()}</div>
   </div>
 </section>
 
 <section class="sec" id="process" aria-labelledby="proc-h">
   <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow">Our process</span><h2 class="h-l" id="proc-h" style="margin-top:18px">Clear from the first call.</h2></div>
-      <p class="lead">You'll know what's being built, how, and what it costs before any work starts.</p>
-    </div>
+    {sec_head("06", "Our process", "Clear from the first call.", '<p class="lead">You\'ll know what\'s being built, how, and what it costs before any work starts.</p>', "proc-h")}
     <ol class="process">
       <li class="rv"><h3>Request an estimate</h3><p>Send a request online or call {TEL}. Tell us about the project and the property.</p></li>
       <li class="rv d1"><h3>Site visit</h3><p>We walk the property, look at grade, drainage and soil, and talk through what you want.</p></li>
@@ -501,9 +633,180 @@ def home():
 {final_cta("Outdoor construction without compromise.", p)}
 </main>
 '''
+    pre = '<link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-700.webp 700w, img/hero-1100.webp 1100w, img/hero-1800.webp 1800w" imagesizes="100vw" fetchpriority="high">\n'
     write("index.html", head("Southern Scapes | Retaining Walls, Hardscaping & Drainage in Memphis, TN",
         "Retaining walls, paver patios, grading, excavation and drainage in Memphis, Germantown, Collierville and West Tennessee. Locally owned. Call (901) 860-8957.",
-        "", p, schema) + header(p) + body + footer(p))
+        "", p, schema, preload=pre) + header(p) + body + footer(p))
+
+# ---------------- materials
+def materials():
+    p = ''
+    cards = ''
+    for m in MATS['materials']:
+        ph = m['photos']
+        sw = (p + ph[0]) if ph[0].startswith('img/') else im(ph[0])
+        if ph[0] == 'img/hero.jpg': sw = 'img/hero-700.webp'
+        seen = ''.join(f'<img src="{(p + x) if x.startswith("img/") else im(x)}" alt="" loading="lazy">' for x in ph[:3])
+        attrs = ' '.join(f'data-{k}="{e(v)}"' for k, v in [("mat", m['id']), ("name", m['name']), ("look", m['look']), ("best", m['best_for']), ("dur", m['durability']), ("maint", m['maintenance']), ("gk", m['good_to_know'])])
+        cards += f'''<article class="mat rv" {attrs}>
+  <div class="sw"><img src="{sw}" alt="{e(m['name'])} in a Southern Scapes project" loading="lazy"><span class="tag">Seen in our projects</span></div>
+  <div class="bd"><h3>{e(m['name'])}</h3>
+  <dl><dt>Look</dt><dd>{e(m['look'])}</dd><dt>Best for</dt><dd>{e(m['best_for'])}</dd><dt>Durability</dt><dd>{e(m['durability'])}</dd><dt>Upkeep</dt><dd>{e(m['maintenance'])}</dd></dl>
+  <p class="gk">{e(m['good_to_know'])}</p>
+  <div class="seen" aria-label="Project photos">{seen}</div>
+  <div class="acts"><button type="button" data-cmp="{m['id']}" aria-pressed="false">Compare</button><button type="button" data-save-mat="{m['id']}" aria-pressed="false">Save</button></div></div>
+</article>'''
+    schema = {"@graph": [BUSINESS, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Material Library", "item": SITE + "/materials.html"}]}]}
+    body = f'''<main id="main">
+<section class="phero plain">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Material Library</nav>
+    <h1 class="h-xl">Material Library</h1>
+    <p class="lead">The materials we build with, shown in our own finished projects. Compare any two side by side, and save the ones you like to your project.</p>
+  </div>
+</section>
+<section class="sec" style="padding-top:56px">
+  <div class="wrap">
+    <p class="measure"><span>{len(MATS['materials'])} materials</span><i></i><span>{e(MATS['note'])}</span></p>
+    <div class="mats">{cards}</div>
+  </div>
+</section>
+<div class="cmp" aria-live="polite"><div class="wrap"><div class="cmp-top"><b>Compare materials</b><button type="button" data-cmp-close>Close</button></div><div class="cmp-body"></div></div></div>
+{final_cta("Pick the material. We'll build the rest.", p)}
+</main>
+'''
+    write("materials.html", head("Material Library: Pavers, Wall Block & Stone | Southern Scapes",
+          "Compare segmental wall block, concrete pavers, stacked stone, river rock and more, shown in Southern Scapes projects around Memphis, TN.",
+          "materials.html", p, schema) + header(p) + body + footer(p))
+
+# ---------------- case studies
+def case_pages():
+    for c in CASES['cases']:
+        p = '../'
+        path = f"projects/{c['slug']}.html"
+        h0 = c['photos'][0]['src']
+        heroimg = p + ('img/hero-1800.webp' if h0 == 'img/hero.jpg' else h0) if h0.startswith('img/') else im(h0)
+        stats = ''.join(f'<div class="stat rv"><b>{e(s["value"])}<small>{e(s.get("unit", ""))}</small></b><span>{e(s["label"])}</span></div>' for s in c.get('stats', []))
+        fields = [("The problem", c.get('problem')), ("The objective", c.get('objective')), ("Site challenges", c.get('challenges')),
+                  ("Our approach", c.get('approach')), ("Construction", c.get('process')),
+                  ("Materials", '<ul>' + ''.join(f'<li>{e(m)}</li>' for m in c.get('materials', [])) + '</ul>' if c.get('materials') else ''),
+                  ("The result", c.get('result'))]
+        grid = ''.join(f'<h2>{t}</h2><div class="rv">{v if t == "Materials" else e(v)}</div>' for t, v in fields if v)
+        photos = ''.join(f'<figure><img src="{(p + x["src"]) if x["src"].startswith("img/") else im(x["src"])}" alt="{e(x["caption"])}" loading="lazy"><figcaption>{e(x["caption"])}</figcaption></figure>' for x in c['photos'])
+        svc = next((s for s in SERV if s['cat'] == c['category']), SERV[0])
+        schema = {"@graph": [BUSINESS, {"@type": "Article", "headline": f"{c['title']}, {c['location']}", "about": c['summary'], "image": SITE + "/" + h0 if h0.startswith('img/') else im(h0), "author": {"@id": SITE + "/#business"}, "publisher": {"@id": SITE + "/#business"}},
+                  {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Our Work", "item": SITE + "/work.html"}, {"@type": "ListItem", "position": 3, "name": c['title'], "item": SITE + "/" + path}]}]}
+        body = f'''<main id="main">
+<section class="cs-hero"><img src="{heroimg}" alt="{e(c['title'])}, {e(c['location'])}" fetchpriority="high">
+  <div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../work.html">Our Work</a> / Case study</nav>
+  <p class="measure" style="color:var(--bronze-lt)"><span>{e(CATNAME[c['category']])}</span><i></i><span>{e(c['location'])}</span></p>
+  <h1 class="h-xl" style="max-width:1000px">{e(c['title'])}</h1><p class="lead" style="color:rgba(255,255,255,.82);margin-top:22px">{e(c['summary'])}</p></div></section>
+{f'<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="stats">{stats}</div></div></section>' if stats else ''}
+<section class="sec"><div class="wrap cs-grid">{grid}</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="cs-photos" data-lightbox>{photos}</div></div></section>
+<section class="sec lime"><div class="wrap"><span class="eyebrow">Similar project?</span><h2 class="h-l" style="margin:18px 0 26px">Start yours.</h2><div style="display:flex;flex-wrap:wrap;gap:12px">{est("btn-forest", "Request an Estimate", "case_study")}<a class="btn btn-line-dk" href="../studio.html?type={STUDIO_TYPE[c['category']]}#s1">Plan it in the Project Studio</a><a class="btn btn-line-dk" href="../services/{svc['slug']}.html">About {e(svc['name'].lower())}</a></div></div></section>
+{final_cta("Outdoor construction without compromise.", p)}
+</main>
+'''
+        write(path, head(f"{c['title']} in {c['location']} | Southern Scapes Case Study", c['summary'][:155], path, p, schema, ogimg=(SITE + '/' + h0) if h0.startswith('img/') else im(h0)) + header(p) + body + footer(p))
+
+def cases_grid(p):
+    out = ''
+    for c in CASES['cases']:
+        h0 = c['photos'][0]['src']
+        src = (p + ('img/hero-1100.webp' if h0 == 'img/hero.jpg' else h0)) if h0.startswith('img/') else im(h0)
+        out += f'<a class="case" href="{p}projects/{c["slug"]}.html"><img src="{src}" alt="" loading="lazy"><div><small>Case study · {e(c["location"])}</small><h3>{e(c["title"])}</h3></div></a>'
+    return out
+
+# ---------------- studio
+STUDIO = {
+ "walls": {"label": "Retaining wall", "img": "img/hero-700.webp", "matTitle": "Wall material", "matShort": "Material",
+   "mats": [{"id": "segmental-block", "label": "Segmental block", "img": "img/hero-700.webp"}, {"id": "stacked-stone", "label": "Natural stone", "img": "dj5eonokdsdz6rq6ccjaaygf9mxo"}, {"id": "timber", "label": "Timber", "img": "g9srp16iqps968mreragb905hzpt"}, {"id": "unsure", "label": "Not sure yet", "note": "We'll recommend one"}],
+   "dims": [{"kind": "range", "name": "len", "label": "Wall length", "min": 10, "max": 300, "step": 5, "value": 40, "unit": "ft"},
+            {"kind": "range", "name": "ht", "label": "Height above grade", "min": 1, "max": 10, "step": 0.5, "value": 3, "unit": "ft"},
+            {"kind": "chips", "name": "acc", "label": "Site access", "short": "Access", "opts": [{"id": "easy", "label": "Easy, equipment can get in"}, {"id": "limited", "label": "Limited, narrow gate or slope"}, {"id": "difficult", "label": "Difficult, hand-carry only"}]}]},
+ "patio": {"label": "Paver patio", "img": "cyuud5nagzztcti9oc45uwtfh5yu", "matTitle": "Patio surface", "matShort": "Surface",
+   "mats": [{"id": "concrete-pavers", "label": "Concrete pavers", "img": "ek3mfxivk0cew04oj7l348dmegyc"}, {"id": "natural-stone", "label": "Natural stone"}, {"id": "unsure", "label": "Not sure yet", "note": "We'll recommend one"}],
+   "dims": [{"kind": "range", "name": "area", "label": "Patio size", "min": 50, "max": 2000, "step": 10, "value": 300, "unit": "sq ft"},
+            {"kind": "chips", "name": "prep", "label": "Site preparation", "short": "Site prep", "opts": [{"id": "minimal", "label": "Mostly level"}, {"id": "moderate", "label": "Some grading needed"}, {"id": "major", "label": "Slope, or old patio to remove"}]},
+            {"kind": "chips", "name": "opts", "multi": True, "label": "Add-ons", "short": "Add-ons", "opts": [{"id": "seat-wall", "label": "Seat wall"}, {"id": "steps", "label": "Steps"}, {"id": "fire", "label": "Fire feature"}, {"id": "bar", "label": "Outdoor bar"}, {"id": "lighting", "label": "Lighting"}]}]},
+ "drainage": {"label": "Drainage", "img": "urbqwbxa1g5hgf651opel85os3no", "matTitle": "Drainage system", "matShort": "System",
+   "mats": [{"id": "french-drain", "label": "French drain", "img": "pqjbpip5tn2dns1tip9mjgazy9ag"}, {"id": "catch-basins", "label": "Catch basins"}, {"id": "channel-drain", "label": "Channel drain"}, {"id": "dry-well", "label": "Dry well", "img": "47t8idair957fxtk2gvvrj3id93y"}, {"id": "dry-creek", "label": "Dry creek bed", "img": "urbqwbxa1g5hgf651opel85os3no"}, {"id": "unsure", "label": "Not sure yet", "note": "We'll find the right fix"}],
+   "dims": [{"kind": "range", "name": "len", "label": "Approximate run length", "min": 10, "max": 500, "step": 5, "value": 60, "unit": "ft"},
+            {"kind": "chips", "name": "dcond", "multi": True, "label": "What's happening", "short": "Water issue", "opts": [{"id": "standing", "label": "Standing water"}, {"id": "downspouts", "label": "Downspouts"}, {"id": "toward-house", "label": "Runoff toward the house"}, {"id": "soggy", "label": "Soggy lawn"}, {"id": "erosion", "label": "Erosion"}]}]},
+ "excavation": {"label": "Grading & excavation", "img": "ca1pdafl12upp7e1v70dix9kjann", "matTitle": "Type of work", "matShort": "Work",
+   "mats": [{"id": "clearing", "label": "Land clearing", "img": "u4xctcz4wh1ee6j56kuh0nf2z8h4"}, {"id": "grading", "label": "Grading", "img": "ca1pdafl12upp7e1v70dix9kjann"}, {"id": "pad", "label": "Pad or driveway prep"}, {"id": "trenching", "label": "Trenching"}],
+   "dims": [{"kind": "range", "name": "area", "label": "Approximate area", "min": 500, "max": 43560, "step": 100, "value": 5000, "unit": "sq ft"}]},
+ "landscape": {"label": "Landscape install", "img": "r6qdqc4icgrvikl18itj4idptngq", "matTitle": "Main focus", "matShort": "Focus",
+   "mats": [{"id": "beds", "label": "Beds & plants", "img": "yi3pdigaocit8j9adxzsz4ef80xh"}, {"id": "sod", "label": "Sod", "img": "d7m630dyn0jnyk0b0aldolz1s7vl"}, {"id": "stone-borders", "label": "Stone borders & planters", "img": "dj5eonokdsdz6rq6ccjaaygf9mxo"}, {"id": "lighting", "label": "Landscape lighting", "img": "r6qdqc4icgrvikl18itj4idptngq"}],
+   "dims": [{"kind": "range", "name": "area", "label": "Approximate area", "min": 50, "max": 5000, "step": 10, "value": 400, "unit": "sq ft"}]},
+ "other": {"label": "Something else", "img": "", "matTitle": "Details", "matShort": "Details", "mats": [{"id": "unsure", "label": "I'll describe it", "note": "Use the notes in step 5"}], "dims": []},
+}
+COMMON = {
+ "cond": [("slope", "Sloped ground"), ("wet", "Wet or soggy areas"), ("access", "Tight access"), ("remove", "Something to remove first"), ("trees", "Trees or roots"), ("unsure", "Not sure")],
+ "style": [("clean", "Clean & modern"), ("natural", "Natural & rustic"), ("match", "Match the house"), ("lighting", "Built-in lighting"), ("seating", "Seating"), ("low", "Low maintenance")],
+ "budget": [("u5", "Under $5k"), ("5-10", "$5k – $10k"), ("10-25", "$10k – $25k"), ("25-50", "$25k – $50k"), ("50+", "$50k+"), ("unsure", "Not sure yet")],
+ "time": [("asap", "As soon as possible"), ("1-3", "1–3 months"), ("3-6", "3–6 months"), ("planning", "Just planning")],
+}
+
+def studio():
+    p = ''
+    def imgsrc(x): return '' if not x else (x if x.startswith('img/') else CF + x)
+    def tcard(k, v):
+        imh = f'<span class="im"><img src="{imgsrc(v["img"])}" alt="" loading="lazy"></span>' if v['img'] else ''
+        return f'<label class="opt"><input type="radio" name="type" value="{k}" data-label="{e(v["label"])}">{imh}<span class="t">{e(v["label"])}</span></label>'
+    types = ''.join(tcard(k, v) for k, v in STUDIO.items())
+    def chips(name, items, kind='checkbox'):
+        return '<div class="chips">' + ''.join(f'<label class="chip-opt"><input type="{kind}" name="{name}" value="{a}" data-label="{e(b)}"><span>{e(b)}</span></label>' for a, b in items) + '</div>'
+    cfg = {"types": STUDIO, "cf": CF, "est": EST, "sms": "+19018608957"}
+    steps_nav = ''.join(f'<a href="#s{i}">Step {i}</a>' for i in range(1, 10))
+    body = f'''<main id="main">
+<section class="phero plain">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Project Studio</nav>
+    <h1 class="h-xl">The Project Studio</h1>
+    <p class="lead">Configure your project the way you'd spec a new truck: type, materials, size, site, style, budget and timing. Your brief builds as you go, and you choose how to send it.</p>
+  </div>
+</section>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <nav class="st-prog" aria-label="Studio steps">{steps_nav}</nav>
+    <div class="studio">
+      <form id="studio" novalidate>
+        <fieldset class="st-step" id="s1" style="border:0;margin:0;padding-left:0;padding-right:0"><legend class="sr">Project type</legend><span class="st-k">01 · Project</span><h2>What are we building?</h2><p class="hint">Pick the closest match. You can add the rest in your notes.</p><div class="cards">{types}</div></fieldset>
+        <div class="st-step" id="s2"><span class="st-k">02 · Materials</span><h2 id="mat-title">Materials</h2><p class="hint">Photos are from our own projects.</p><div id="mat-opts"></div></div>
+        <div class="st-step" id="s3"><span class="st-k">03 · Size</span><h2>Approximate dimensions</h2><p class="hint">Ballpark is fine. We measure on site.</p><div id="dims"></div></div>
+        <div class="st-step" id="s4"><span class="st-k">04 · Site</span><h2>Property conditions</h2><p class="hint">Choose any that apply.</p>{chips("cond", COMMON["cond"])}</div>
+        <div class="st-step" id="s5"><span class="st-k">05 · Style</span><h2>Design preferences</h2><p class="hint">Choose any that apply, and tell us anything else.</p>{chips("style", COMMON["style"])}<div class="fld" style="margin-top:18px"><label for="notes">Notes</label><textarea id="notes" name="notes" placeholder="What do you want this space to do? Anything we should know?"></textarea></div></div>
+        <div class="st-step" id="s6"><span class="st-k">06 · Budget</span><h2>Budget range</h2><p class="hint">Helps us suggest the right materials and scope. It's not a commitment.</p>{chips("budget", COMMON["budget"], "radio")}</div>
+        <div class="st-step" id="s7"><span class="st-k">07 · Timing</span><h2>When would you like it done?</h2>{chips("time", COMMON["time"], "radio")}</div>
+        <div class="st-step" id="s8"><span class="st-k">08 · Photos</span><h2>Photos of your property</h2><p class="hint">Optional. Your photos stay on your device and are not uploaded. Attach them when you send the brief by text.</p><label class="drop"><input type="file" id="photos" accept="image/*" multiple><b>Choose photos</b><br><span style="color:var(--muted);font-size:14px">Up to 8 images</span></label><div class="thumbs"></div></div>
+        <div class="st-step st-send" id="s9"><span class="st-k" style="color:var(--bronze-lt)">09 · Send</span><h2>Send your brief to Southern Scapes</h2>
+          <p>Add your name and number so we can reach you. Choose how to send it. Nothing is sent until you press send in your messaging app or submit the estimate form.</p>
+          <div class="fld"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name"></div>
+          <div class="fld"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="fld"><label for="ct">City</label><input id="ct" name="city" autocomplete="address-level2" placeholder="e.g. Collierville"></div>
+          <div class="acts"><a class="btn btn-gold" href="sms:+19018608957" data-send="sms">Text brief to Southern Scapes</a><button class="btn btn-line" type="button" data-send="form">Copy brief &amp; open estimate form</button><button class="btn btn-line" type="button" data-send="download">Download brief</button></div>
+          <p class="status" role="status" hidden></p>
+        </div>
+      </form>
+      <aside class="brief" aria-label="Your project brief">
+        <h2>Your project brief</h2><p class="sub">Updates as you choose.</p>
+        <dl></dl>
+        <div class="scope" hidden></div>
+        <p class="fine"></p>
+        <div class="acts"><button class="btn btn-line" type="button" data-share>Copy share link</button>{est("btn-gold", "Request a site evaluation", "studio_brief")}</div>
+      </aside>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="studio-data">{json.dumps(cfg).replace("</", "<\\/")}</script>
+</main>
+'''
+    schema = {"@graph": [BUSINESS, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Project Studio", "item": SITE + "/studio.html"}]}]}
+    write("studio.html", head("Project Studio: Plan Your Wall, Patio or Drainage Project | Southern Scapes",
+          "Configure your retaining wall, paver patio, drainage or grading project and send the brief to Southern Scapes in Memphis, TN.",
+          "studio.html", p, schema) + header(p) + body + footer(p, '<script src="js/studio.js?v=4" defer></script>'))
 
 def service(s):
     p = '../'
@@ -527,7 +830,7 @@ def service(s):
                                                              {"@type": "ListItem", "position": 2, "name": s['name'], "item": SITE + "/" + path}]}]
     if faqs: graph.append(faq_schema(faqs))
     local = s['hero'].startswith('img/')
-    heroimg = (p + s['hero']) if local else im(s['hero'])
+    heroimg = (p + s['hero'].replace('hero.jpg', 'hero-1800.webp')) if local else im(s['hero'])
     ogimg = (SITE + '/' + s['hero']) if local else im(s['hero'])
     dark_head = "How we build it" if kind == 'diagram' else "Our approach"
     body = f'''<main id="main">
@@ -537,7 +840,7 @@ def service(s):
     <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#services">Services</a> / {e(s['name'])}</nav>
     <h1 class="h-xl" style="max-width:900px">{e(s['h1'])}</h1>
     <p class="lead">{e(s['sub'])}</p>
-    <div class="ctas">{est("btn-gold", "Request an Estimate", "service_hero")}{tel("btn btn-line", PHONE + " " + TEL, "service_hero")}</div>
+    <div class="ctas">{est("btn-gold", "Request an Estimate", "service_hero")}<a class="btn btn-line" href="../studio.html?type={STUDIO_TYPE[s['cat']]}#s1">Plan it in the Project Studio</a></div>
   </div>
 </section>
 
@@ -578,7 +881,8 @@ def service(s):
 {final_cta(s['cta'] + ".", p)}
 </main>
 '''
-    write(path, head(s['title'], s['desc'], path, p, {"@graph": graph}, ogimg) + header(p) + body + footer(p))
+    battrs = f' data-service="{s["slug"]}" data-service-name="{e(s["short"])}" data-studio="{STUDIO_TYPE[s["cat"]]}"'
+    write(path, head(s['title'], s['desc'], path, p, {"@graph": graph}, ogimg, body=battrs) + header(p) + body + footer(p))
 
 def work():
     p = ''
@@ -594,8 +898,12 @@ def work():
     <p class="lead">Retaining walls, patios, stonework, grading and drainage from around Memphis and West Tennessee. Every photo is a Southern Scapes project.</p>
   </div>
 </section>
+<section class="sec" style="padding-top:56px;padding-bottom:0">
+  <div class="wrap"><p class="measure"><span>Case studies</span><i></i><span>{len(CASES['cases'])}</span></p><div class="cases">{cases_grid(p)}</div></div>
+</section>
 <section class="sec" style="padding-top:56px">
   <div class="wrap">
+    <p class="measure"><span>Project photos</span><i></i><span>{len(PHOTOS)}</span></p>
     <div class="filters" role="group" aria-label="Filter projects">{btns}</div>
     <p class="count" aria-live="polite">{len(PHOTOS)} project photos</p>
     <div class="pgrid" data-lightbox>{grid}</div>
@@ -615,7 +923,7 @@ def notfound():
     write("404.html", head("Page not found | Southern Scapes", "This page could not be found.", "404.html", p, BUSINESS, noindex=True) + header(p) + body + footer(p))
 
 def seo_files():
-    urls = [("", "1.0"), ("work.html", "0.8")] + [(f"services/{s['slug']}.html", "0.9") for s in SERV]
+    urls = [("", "1.0"), ("work.html", "0.8"), ("studio.html", "0.8"), ("materials.html", "0.7")] + [(f"services/{s['slug']}.html", "0.9") for s in SERV] + [(f"projects/{c['slug']}.html", "0.7") for c in CASES['cases']]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls) + '</urlset>\n'
     write("sitemap.xml", sm)
@@ -630,6 +938,10 @@ if __name__ == '__main__':
             fp = os.path.join(OUT, n)
             shutil.rmtree(fp) if os.path.isdir(fp) else os.remove(fp)
     shutil.copytree(os.path.join(HERE, 'static'), OUT, dirs_exist_ok=True)
-    home(); work(); notfound(); seo_files()
+    for a, parts in (("css/site.css", ["css/site.css", "css/p2.css"]), ("js/site.js", ["js/site.js", "js/p2.js"])):
+        txt = "\n".join(open(os.path.join(HERE, "static", x)).read() for x in parts)
+        open(os.path.join(OUT, a), "w").write(txt)
+    for x in ("css/p2.css", "js/p2.js"): os.remove(os.path.join(OUT, x))
+    home(); work(); notfound(); materials(); studio(); case_pages(); seo_files()
     for s in SERV: service(s)
     print("built", OUT)

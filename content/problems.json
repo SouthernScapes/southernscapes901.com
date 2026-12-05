@@ -1,0 +1,12 @@
+{
+  "_help": "Not Sure Where to Start? Each problem points to services, photos and a short explanation. Not an engineering assessment.",
+  "problems": [
+    {"id": "pooling", "label": "Water pooling in my yard", "why": "Pooling usually means water has nowhere to go: low spots, flat grade, or downspouts dumping in one place. The fix is giving it a route.", "services": ["drainage-solutions", "excavation"], "studio": "drainage", "photos": ["urbqwbxa1g5hgf651opel85os3no", "pqjbpip5tn2dns1tip9mjgazy9ag"]},
+    {"id": "erosion", "label": "Soil washing away", "why": "Erosion comes from concentrated runoff and bare slopes. Dry creek beds, drainage and walls can slow water down and hold soil in place.", "services": ["drainage-solutions", "custom-retaining-walls"], "studio": "drainage", "photos": ["urbqwbxa1g5hgf651opel85os3no", "rlbocs0aio5hwh7x788akqzs7trs"]},
+    {"id": "failing-wall", "label": "A failing retaining wall", "why": "Leaning or bulging walls usually trace back to poor drainage, a weak base or soil pressure. We find the cause and rebuild it correctly.", "services": ["custom-retaining-walls"], "studio": "walls", "photos": ["img/hero.jpg", "c18ilhbqxu5op26df3zfy5zjlhwk"]},
+    {"id": "slope", "label": "A sloped yard I can't use", "why": "A retaining wall and grading can turn a slope into level, usable ground for a patio, lawn or beds.", "services": ["custom-retaining-walls", "excavation"], "studio": "walls", "photos": ["img/wall-side.jpg", "cqtxfbfhabf6obolihm2g2nx9r0r"]},
+    {"id": "patio", "label": "An outdated or sinking patio", "why": "Sinking and shifting start with the base. A new patio on a compacted base, with edge restraint and slope away from the house, is built to stay put.", "services": ["hardscaping-and-masonry"], "studio": "patio", "photos": ["cyuud5nagzztcti9oc45uwtfh5yu", "2f2e0i5cbf4c2xw524hg7o8vi2eg"]},
+    {"id": "grading", "label": "Poorly graded property", "why": "Grade decides where water goes. Re-grading sends it away from the house and sets up a stable surface for whatever comes next.", "services": ["excavation", "drainage-solutions"], "studio": "excavation", "photos": ["ca1pdafl12upp7e1v70dix9kjann", "u4xctcz4wh1ee6j56kuh0nf2z8h4"]},
+    {"id": "unfinished", "label": "An unfinished outdoor space", "why": "Most finished spaces combine hardscape and planting: a patio or walkway, defined beds, and details like lighting.", "services": ["hardscaping-and-masonry", "landscape-design-and-installation"], "studio": "patio", "photos": ["r6qdqc4icgrvikl18itj4idptngq", "o2hxcihh9asbk5en9mkvth66ytox"]}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "_help": "Real Google reviews only. Leave 'text' empty for a star-only review.",
+  "rating": "5.0",
+  "reviews": [
+    {"name": "Gas Clothing", "text": "Need something done? These guys will do it for the best price around! They are legit! 10/10 service!"},
+    {"name": "Josh Likes", "text": "Very professional and did exactly what I was looking for."},
+    {"name": "Scott Anderton", "text": ""}
+  ]
+}

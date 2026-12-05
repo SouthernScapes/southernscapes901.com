@@ -1,0 +1,36 @@
+{
+  "_help": "Homepage slideshow. Order here = order on the site. 'src' is a photo id from Jobber's photo host or a file in img/. The first slide loads first, so use your strongest photo. 4-6 slides. Use photos at least 1000 px wide; smaller ones look blurry full screen.",
+  "seconds_per_slide": 8,
+  "slides": [
+    {
+      "src": "img/hero.jpg",
+      "category": "Retaining Walls",
+      "caption": "Segmental block wall and raised patio \u00b7 Piperton, TN"
+    },
+    {
+      "src": "qqltpvgamkal5aixxf1d98fkd25r",
+      "category": "Hardscaping",
+      "caption": "Paver patio with fire pit and seat walls"
+    },
+    {
+      "src": "5xu5em8vwe5g052yfvxlm4yfkvhn",
+      "category": "Grading & Excavation",
+      "caption": "Excavator on a lakeside site at sunset"
+    },
+    {
+      "src": "bw9s64obcpdcehcicek9m3birywi",
+      "category": "Retaining Walls",
+      "caption": "Lakeside retaining wall"
+    },
+    {
+      "src": "b1y2pbk2pqiplgafmepgyuy84rc8",
+      "category": "Drainage",
+      "caption": "Drain line installation"
+    },
+    {
+      "src": "r6qdqc4icgrvikl18itj4idptngq",
+      "category": "Landscape",
+      "caption": "Raised planter wall with built-in lights"
+    }
+  ]
+}
