@@ -269,7 +269,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=7">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=8">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -335,7 +335,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=7" defer></script>{extra_js}
+<script src="{p}js/site.js?v=8" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -587,7 +587,7 @@ def home():
         <ol class="tb-steps"><li><b>01</b>Snap a photo</li><li><b>02</b>Try new looks</li><li><b>03</b>We build it</li></ol>
       </div>
       <a class="tb-vis rv d1" href="{DES}" target="_blank" rel="noopener" data-track="design_tool_click" data-loc="design_visual" aria-label="Open the free yard designer">
-        <img src="{wpath('gray-paver-patio-charcoal-border', 1200)}" srcset="{wsrcset('gray-paver-patio-charcoal-border')}" sizes="(max-width:900px) 100vw, 50vw" alt="Paver patio built by Southern Scapes" loading="lazy">
+        <img src="{im('qqltpvgamkal5aixxf1d98fkd25r')}" alt="Paver patio with fire pit and seat walls at night, built by Southern Scapes" loading="lazy">
         <span class="tb-tag">Your yard here <i>→</i></span>
       </a>
     </div>
