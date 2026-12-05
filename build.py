@@ -674,7 +674,7 @@ def home():
   <div class="slides">{hero_slides(p)}</div>
   <div class="wrap">
     {tool("chip", "<b>Free</b> Design your yard online and see it before we build it →", "hero_chip")}
-    <h1 class="h-xl">Retaining walls, patios &amp; drainage in Memphis, Tennessee</h1>
+    <h1 class="h-xl">Expert landscaping, masonry &amp; drainage in Memphis, Tennessee</h1>
     <p class="lead">Retaining walls, hardscaping, grading and drainage built correctly from the ground up, for homeowners across Memphis and West Tennessee.</p>
     <div class="ctas">{est("btn-gold", "Request an Estimate", "hero")}<a class="btn btn-line" href="#work">Explore Our Work</a></div>
     <div class="hero-foot">
