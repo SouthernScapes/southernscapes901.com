@@ -41,7 +41,7 @@
     dm.innerHTML=h+'</div>';
     $$('input[type=range]',dm).forEach(function(r){var n=$('input[data-for='+r.name+']',dm);
       r.addEventListener('input',function(){n.value=r.value;update()});
-      n.addEventListener('input',function(){var v=Math.max(+r.min,Math.min(+r.max,+n.value||0));r.value=v;update()})});
+      n.addEventListener('input',function(){var v=Math.max(+r.min,Math.min(+r.max,+n.value||0));r.value=v;update()});n.addEventListener('change',function(){n.value=r.value})});
     if(keep)applyParams(keep,true);
   }
 

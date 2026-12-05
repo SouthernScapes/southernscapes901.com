@@ -1,7 +1,0 @@
-{
-  "_help": "Headline and button tests. Set 'active' to true to split visitors between variants. Each visitor keeps the same variant. Results are sent as 'experiment_view' events once analytics is connected.",
-  "hero": {"active": false, "variants": [
-    {"id": "A", "headline": "Expert landscaping, masonry & drainage in Memphis, Tennessee", "cta": "Request an Estimate"},
-    {"id": "B", "headline": "Built with precision. Designed to last.", "cta": "Request a Site Evaluation"}
-  ]}
-}
