@@ -532,5 +532,18 @@
    1200,
    1800
   ]
+ },
+ {
+  "n": 0,
+  "slug": "mat-timber-1",
+  "caption": "Timber / Railroad Ties",
+  "category": "material",
+  "w": 1600,
+  "h": 1200,
+  "sizes": [
+   700,
+   1200,
+   1600
+  ]
  }
 ]
