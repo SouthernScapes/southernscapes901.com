@@ -1,5 +1,5 @@
 {
-  "_help": "Case studies. Only fill in facts that are true. Empty fields and empty stats are hidden on the site. stats: [{\"value\": \"84\", \"unit\": \"ft\", \"label\": \"of wall\"}].",
+  "_help": "Case studies. Only fill in facts that are true. Empty fields and empty stats are hidden on the site. stats: [{\"value\": \"84\", \"unit\": \"ft\", \"label\": \"of wall\"}]. seo_title / seo_desc: optional search title and description.",
   "cases": [
     {
       "slug": "piperton-retaining-wall-and-raised-patio",
@@ -12,13 +12,30 @@
       "challenges": "",
       "approach": "",
       "process": "",
-      "materials": ["Segmental retaining wall block", "Capstones"],
+      "materials": [
+        "Segmental retaining wall block",
+        "Capstones"
+      ],
       "result": "One year after installation the wall is straight, the courses are tight and the patio above is level.",
-      "stats": [{"value": "1", "unit": "yr", "label": "after install, still straight and level"}],
+      "stats": [
+        {
+          "value": "1",
+          "unit": "yr",
+          "label": "after install, still straight and level"
+        }
+      ],
       "photos": [
-        {"src": "img/hero.jpg", "caption": "One year after install"},
-        {"src": "img/wall-side.jpg", "caption": "Raised patio and wall system"}
-      ]
+        {
+          "src": "img/hero.jpg",
+          "caption": "One year after install"
+        },
+        {
+          "src": "img/wall-side.jpg",
+          "caption": "Raised patio and wall system"
+        }
+      ],
+      "seo_title": "Retaining Wall & Raised Patio in Piperton, TN | Southern Scapes",
+      "seo_desc": "How Southern Scapes built a segmental block retaining wall and raised, level patio in Piperton, TN, photographed one year after install."
     }
   ]
 }

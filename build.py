@@ -14,7 +14,12 @@ TEL, TELH = "(901) 860-8957", "tel:+19018608957"
 EMAIL = os.environ.get("SS_EMAIL", "").strip()
 FB = "https://www.facebook.com/profile.php?id=61575877397636"
 IG = "https://www.instagram.com/southernscapes901/"
-AREAS = ["Memphis", "Germantown", "Collierville", "Bartlett", "Cordova", "Lakeland", "Arlington", "Eads", "Piperton"]
+AREA_ST = [("Memphis", "TN"), ("Collierville", "TN"), ("Germantown", "TN"), ("Piperton", "TN"), ("Eads", "TN"), ("Cordova", "TN"),
+           ("Lakeland", "TN"), ("Arlington", "TN"), ("Bartlett", "TN"), ("Oakland", "TN"), ("Rossville", "TN"), ("Olive Branch", "MS")]
+AREAS = [a for a, _ in AREA_ST]
+def area_schema():
+    st = {"TN": "Tennessee", "MS": "Mississippi"}
+    return [{"@type": "City", "name": f"{a}, {s}", "containedInPlace": {"@type": "State", "name": st[s]}} for a, s in AREA_ST]
 TODAY = datetime.date.today().isoformat()
 e = html.escape
 def _c(n): return json.load(open(os.path.join(HERE, 'content', n)))
@@ -31,7 +36,7 @@ JSIZES = json.load(open(os.path.join(HERE, 'content', 'jobber-sizes.json')))
 def jsrcset(pid):
     s = sorted(JSIZES.get(pid, []))
     if len(s) < 2: return ''
-    return ', '.join(f"/img/j/{pid}{'' if w == s[-1] else '-' + str(w)}.webp {w}w" for w in s)
+    return ', '.join(f"{jbase(pid)}{'' if w == s[-1] else '-' + str(w)}.webp {w}w" for w in s)
 def isrc(x, w=700):
     """best single file for a target width (thumbnails, cards)"""
     if x.startswith('work:'): return wpath(x[5:], w)
@@ -40,7 +45,7 @@ def isrc(x, w=700):
     s = sorted(JSIZES.get(x, []))
     if not s: return CF + x + '.webp'
     ok = [v for v in s if v >= w] or s[-1:]
-    return f"/img/j/{x}{'' if ok[0] == s[-1] else '-' + str(ok[0])}.webp"
+    return f"{jbase(x)}{'' if ok[0] == s[-1] else '-' + str(ok[0])}.webp"
 _DIM = {}
 def dims(x):
     """intrinsic width/height of an image ref, for CLS + lazy-loading layout"""
@@ -58,7 +63,7 @@ def wh(x):
     return f' width="{d[0]}" height="{d[1]}"' if d else ''
 def im(x):
     if x.startswith('work:'): return wpath(x[5:])
-    return x if x.startswith('img/') else CF + x + '.webp'
+    return x if x.startswith('img/') else jbase(x) + '.webp'
 
 PHOTOS_BASE = [  # (src, caption, category)
  ("img/hero.jpg", "Segmental block retaining wall, one year after install. Piperton, TN", "walls"),
@@ -94,6 +99,23 @@ PHOTOS_BASE = [  # (src, caption, category)
  ("9udr2sheubnugnbekmy5beeqxx9o", "Flower bed installation", "landscape"),
  ("nfyj2zvmvefqp050azzh8js1zel8", "Front yard with fresh beds and edged lawn", "lawn"),
 ]
+# descriptive, search-friendly filenames for the photos that came from Jobber (served at /img/p/<name>.webp)
+def _slugify(t):
+    t = re.sub(r"[^a-z0-9]+", "-", t.lower().replace("&", " and ")).strip("-")
+    t = "-" + t + "-"
+    while True:
+        n = re.sub(r"-(a|an|the|with|on|of|for|by|along|beside)-", "-", t)
+        if n == t: return t.strip("-")
+        t = n
+PNAME = {"8oktomi87ob2mi7klgvjhzbqw6fi": "timber-lakeside-retaining-wall", "l56so3f8p17myjbgf1kuqh7i03wq": "river-rock-dry-creek-bed-new-sod"}
+for _pid, _cap, _ in PHOTOS_BASE + [(s["src"], s["caption"], "") for s in SLIDES["slides"]]:
+    if re.fullmatch(r"[a-z0-9]{28}", _pid) and _pid not in PNAME:
+        _n = _slugify(_cap.split(".")[0])[:60].strip("-")
+        while _n in PNAME.values(): _n += "-2"
+        PNAME[_pid] = _n
+PNAME_REV = {v: k for k, v in PNAME.items()}
+PCAP = {k: c for k, c, _ in PHOTOS_BASE + [(s["src"], s["caption"], "") for s in SLIDES["slides"]]}
+def jbase(pid): return f"/img/p/{PNAME[pid]}" if pid in PNAME else f"/img/j/{pid}"
 _order = ["walls", "hardscape", "drainage", "excavation", "landscape", "lawn"]
 PHOTOS = []
 for _c_ in _order:
@@ -143,43 +165,50 @@ def diagram_block(p, which=("wall", "patio"), uid="d"):
 SERV = [
  dict(slug="custom-retaining-walls", ap_title="What goes into a wall that lasts.", gal="Retaining wall", name="Custom Retaining Walls", short="Retaining Walls", cat="walls",
   card="8oktomi87ob2mi7klgvjhzbqw6fi", hero="img/hero.jpg",
-  blurb="Standard and engineered walls with proper base preparation, reinforcement and drainage, built to hold grade for the long run.",
-  title="Retaining Wall Contractor in Memphis, TN | Southern Scapes",
-  desc="Custom retaining walls in Memphis, Collierville, Germantown and West Tennessee. Proper base prep, drainage and reinforcement. Call (901) 860-8957.",
+  blurb="New walls and failing-wall replacement, with proper base preparation, reinforcement and drainage, built to hold grade for the long run.",
+  title="Retaining Wall Contractor in Memphis & Collierville, TN | Southern Scapes",
+  desc="New retaining walls and failing-wall replacement in Memphis, Collierville, Germantown and Piperton. Compacted base, drainage stone and geogrid. Free estimates.",
   h1="Custom retaining walls in Memphis, TN",
   sub="Engineered for strength, proper drainage, and long-term durability while enhancing the structure and appearance of your property.",
   intro="A retaining wall is only as good as what's behind and beneath it.",
-  problems=["Sloped yards with little usable space", "Soil washing out and eroding a grade", "Leaning, bulging or failing walls", "Elevation changes between the house, patio and lawn", "New walls that need to match an existing home or wall"],
+  problems=["Sloped yards with little usable space", "Soil washing out and eroding a grade", "Leaning, bulging or failing walls that need repair or replacement", "Elevation changes between the house, patio and lawn", "New walls that need to match an existing home or wall"],
   approach=("diagram", ("wall",)),
   feats=[("Structural Integrity", ["Our retaining walls are built with structural integrity as the top priority. We construct both standard and engineered retaining walls designed to meet structural requirements and handle significant soil pressure when needed. With proper base preparation, reinforced construction methods, and integrated drainage systems, every wall is built for long-term stability, performance, and durability."]),
    ("Increased Property Value", ["A professionally built retaining wall not only solves grading and elevation challenges, but also enhances curb appeal and overall property value. By creating usable space, improving drainage, and adding clean structural lines to your landscape, a properly constructed retaining wall becomes both a functional solution and a long-term investment in your property."]),
    ("Maximize Your Usable Outdoor Space", ["Our specialized retaining walls are designed to transform sloped or uneven areas into functional, usable space. By creating level surfaces and properly managing elevation changes, we help you reclaim more of your yard for patios, landscaping, or open lawn areas, all while ensuring long-term structural stability and proper drainage."])],
   faqs=[("Do you offer lighting with your retaining walls?", "<p>Yes. We can incorporate professional landscape lighting directly into your retaining wall design. From integrated wall lights and step lighting to accent fixtures that highlight stonework and surrounding features, our lighting solutions enhance visibility, safety, and overall curb appeal while complementing the structure of the wall.</p>"),
    ("Do you remove and replace failing retaining walls?", "<p>Yes. We remove and replace failing or improperly installed retaining walls with structurally sound solutions built for long-term performance. Our process includes evaluating the cause of failure, such as poor drainage, inadequate base preparation, or soil pressure, and rebuilding the wall with proper compaction, reinforcement, and drainage systems to prevent future issues.</p>"),
+   ("What retaining wall block do you install?", "<p>We install segmental wall block from Allan Block, Keystone, Belgard and Techo-Bloc, along with natural stone. You can see each one in our <a href=\"../materials.html\">Material Library</a>.</p>"),
+   ("Why do retaining walls fail?", "<p>Most failures come from what you can't see: a base that wasn't compacted, no drainage stone or pipe behind the wall so water pressure builds up, or a taller wall built without geogrid tying it into the hill. We build every wall with a compacted base, clean drainage stone and drain pipe, and geogrid where the height calls for it.</p>"),
+   ("Do you build retaining walls for commercial properties?", "<p>Yes. We build retaining walls for homeowners and for commercial properties across the Memphis area.</p>"),
    ("Can you match the existing wall or home exterior?", "<p>Yes. We can match existing retaining walls or complement your home's exterior using a variety of materials, colors, textures, and design options. Whether you're looking to maintain a consistent look or upgrade the overall appearance, we offer solutions that blend seamlessly with your property while maintaining structural strength and durability.</p>")],
   cta="Schedule a retaining wall estimate"),
  dict(slug="hardscaping-and-masonry", ap_title="What's under a patio that lasts.", gal="Hardscaping", name="Hardscaping & Masonry", short="Hardscaping", cat="hardscape",
   card="35kzt6tut6kt7vf954ki96ffvfom", hero="qqltpvgamkal5aixxf1d98fkd25r",
-  blurb="Paver patios, walkways, steps, seat walls and stonework set on a compacted base so they stay level and sharp for decades.",
-  title="Hardscaping & Paver Patios in Memphis, TN | Southern Scapes",
-  desc="Paver patio installation, walkways, steps, seat walls and stone masonry in Memphis, Germantown, Collierville and West Tennessee. Call (901) 860-8957.",
+  blurb="Paver patios, outdoor living areas, fire pits, steps, walkways and water features, set on a compacted base so they stay level for decades.",
+  title="Hardscaping & Paver Patios in Memphis & Germantown, TN | Southern Scapes",
+  desc="Paver patios, outdoor living areas, fire pits, steps, walkways and water features in Memphis, Germantown and Collierville. Built on a compacted base.",
   h1="Hardscaping & paver patios in Memphis, TN",
   sub="Hardscaping designed around your yard and built to hold up for decades.",
   intro="Most patio failures start underground.",
-  problems=["Bare or worn areas that should be usable outdoor space", "Patios and walkways that have sunk or shifted", "Entries and walkways that need clean structure", "Steps between levels of the yard", "Seat walls, outdoor bars and fireplaces"],
+  problems=["Bare or worn areas that should be usable outdoor space", "Patios and walkways that have sunk or shifted", "Entries and walkways that need clean structure", "Steps between levels of the yard", "Seat walls, fire pits, outdoor bars and fireplaces", "Water features"],
   approach=("diagram", ("patio",)),
   feats=[("Longevity", ["Stone and pavers hold up to heat, freezes, and heavy use for decades. No rot, no warping, no constant upkeep. Just an outdoor space that looks as good in 20 years as it does today."]),
    ("Local Expertise in Tennessee", ["Serving Shelby and Fayette Counties with trusted knowledge of local climate and styles."])],
-  faqs=[], cta="Plan your patio or hardscape project"),
+  faqs=[("Why do paver patios sink, and how do you prevent it?", "<p>A patio sinks when the ground under it moves. We dig out the soft soil, then build a crushed-stone base compacted in layers, add a thin screeded layer of bedding sand, lay the pavers tight, and lock the joints with polymeric sand. The compacted base is what keeps the surface level.</p>"),
+   ("What pavers do you install?", "<p>We install Techo-Bloc and Belgard pavers as well as natural flagstone. See them in our <a href=\"../materials.html\">Material Library</a>.</p>"),
+   ("Do you build outdoor living areas and water features?", "<p>Yes. Along with patios we build complete outdoor living areas, including fire pits, seat walls, steps, walkways and water features, and we plan the grading and drainage around them so the space stays level and dry.</p>"),
+   ("Do you work on commercial properties?", "<p>Yes. We build hardscaping for homes and for commercial properties across the Memphis area.</p>")],
+  cta="Plan your patio or hardscape project"),
  dict(slug="excavation", ap_title="Grade first. Build second.", gal="Grading & excavation", name="Grading & Excavation", short="Excavation", cat="excavation",
   card="u4xctcz4wh1ee6j56kuh0nf2z8h4", hero="5xu5em8vwe5g052yfvxlm4yfkvhn",
-  blurb="Land clearing, grading, trenching and site preparation with the right equipment and careful elevation control.",
-  title="Excavation & Grading Contractor in Memphis, TN | Southern Scapes",
-  desc="Land clearing, grading, trenching and site prep for residential and commercial projects in Memphis and West Tennessee. Call (901) 860-8957.",
+  blurb="Land clearing, grading, yard leveling, trenching and site preparation with the right equipment and careful elevation control.",
+  title="Excavation, Grading & Land Clearing in Memphis, TN | Southern Scapes",
+  desc="Excavation, grading, yard leveling, land clearing and site prep for homes and businesses in Memphis, Collierville, Eads and West Tennessee.",
   h1="Grading & excavation in Memphis, TN",
   sub="Land clearing, grading, trenching and site prep that gives every project a stable, well-drained start.",
   intro="Every lasting project depends on correct grade.",
-  problems=["Overgrown lots that need clearing", "Uneven ground and poor slope", "Water that pools because of grade", "Site prep for patios, walls, driveways and pads", "Trenching for drainage"],
+  problems=["Overgrown lots that need clearing", "Uneven ground that needs leveling", "Water that pools because of grade", "Slopes that are eroding", "Site prep for patios, walls, driveways and pads", "Trenching for drainage"],
   approach=("steps", [("Evaluate the site", "Soil conditions, existing grade and surrounding structures."),
                       ("Clear", "Underbrush, small trees and unwanted vegetation removed safely."),
                       ("Grade", "Slope and elevation shaped for drainage and stability."),
@@ -188,13 +217,14 @@ SERV = [
    ("Expert Grading and Site Preparation", ["Our expert grading services ensure your property has the proper slope, elevation, and foundation for long-term stability and performance. Every site is evaluated and adjusted with attention to soil conditions and surrounding structures, ensuring accurate elevation control and a finished surface that performs reliably over time."]),
    ("Reliable and Safe Operations", ["We operate with well-maintained equipment, clear planning, and disciplined jobsite practices to ensure each job is completed efficiently and responsibly. Our team prioritizes safe execution, organized work areas, and consistent communication."])],
   faqs=[("What types of excavation projects does Southern Scapes handle?", "<p>Southern Scapes handles a wide range of residential and commercial excavation projects. Our services include site preparation, grading and leveling, drainage correction, trenching, land clearing, foundation prep, driveway and pad preparation, and excavation for hardscape and retaining wall installations.</p>"),
+   ("Do you do land clearing and erosion control?", "<p>Yes. We clear underbrush, small trees and unwanted vegetation, and we stabilize eroding slopes and correct the grade so runoff stops cutting into the ground.</p>"),
    ("Are your excavation services suitable for both small and large projects?", "<p>Yes. Southern Scapes handles excavation projects of all sizes, from minor drainage corrections and trenching to full site preparation, grading, and land clearing operations. Every project is approached with the same level of precision, planning, and attention to detail.</p>")],
   cta="Start your site work the right way"),
  dict(slug="drainage-solutions", ap_title="Find it. Route it. Fix it.", gal="Drainage", name="Drainage Solutions", short="Drainage", cat="drainage",
   card="l56so3f8p17myjbgf1kuqh7i03wq", hero="b1y2pbk2pqiplgafmepgyuy84rc8",
   blurb="French drains, catch basins, channel drains, dry wells and dry creek beds that move water away from your home for good.",
-  title="Drainage Contractor in Memphis, TN | French Drains | Southern Scapes",
-  desc="French drains, catch basins, channel drains, dry wells and dry creek beds in Memphis and West Tennessee. Built with SDR 35 pipe. Call (901) 860-8957.",
+  title="French Drain & Yard Drainage Contractor in Memphis, TN | Southern Scapes",
+  desc="Standing water in your yard? French drains, catch basins, dry wells, dry creek beds and erosion control in Memphis and Collierville, built with SDR 35 pipe.",
   h1="Drainage solutions in Memphis, TN",
   sub="Professionally installed French drains, catch basins, channel drains, dry wells, and more, built to keep water away from your foundation and your yard dry year-round.",
   intro="Drainage is a system, not just a pipe.",
@@ -206,12 +236,16 @@ SERV = [
   feats=[("Built to last", ["Corrugated pipe sags, crushes, and clogs. SDR 35 is rigid, smooth-wall PVC that holds its slope, resists crushing, and keeps water flowing for decades."]),
    ("Dry wells", ["Dry wells are a great way to disperse water when there are no other options."]),
    ("Dry creek beds", ["Aesthetics and functionality: a river rock bed moves runoff away and looks great doing it."])],
-  faqs=[], cta="Fix the water problem at the source"),
+  faqs=[("How do you fix standing water in a yard?", "<p>We start by finding where the water comes from: roof runoff, downspouts, the grade of the yard, or a low spot. Then we choose the system that fits, such as a French drain, catch basin, channel drain, dry well or dry creek bed, and carry the water to a proper outlet.</p>"),
+   ("Why do you use SDR 35 pipe instead of corrugated pipe?", "<p>Corrugated pipe can sag, crush and clog over time. SDR 35 is rigid, smooth-wall PVC that holds its slope and resists crushing, so the drain keeps flowing for decades.</p>"),
+   ("What is the difference between a French drain and a dry well?", "<p>A French drain collects water in a gravel-filled trench with perforated pipe and carries it to an outlet. A dry well is an underground chamber that holds runoff and lets it soak into the soil, which is useful when there is nowhere to send the water.</p>"),
+   ("Do you handle erosion control?", "<p>Yes. We control erosion by correcting the grade, routing concentrated runoff into drains or dry creek beds, and stabilizing slopes, often together with a retaining wall.</p>")],
+  cta="Fix the water problem at the source"),
  dict(slug="landscape-design-and-installation", ap_title="Planted with a plan.", gal="Landscape", name="Landscape Design & Installation", short="Landscape Design", cat="landscape",
   card="dj5eonokdsdz6rq6ccjaaygf9mxo", hero="r6qdqc4icgrvikl18itj4idptngq",
   blurb="Flower bed design, plants, sod, mulch, stone borders and raised planters, planned to work with your hardscape.",
-  title="Landscape Design & Installation in Memphis, TN | Southern Scapes",
-  desc="Flower bed design and installation, sod, plants, mulch, stone borders and raised planters in Memphis and West Tennessee. Call (901) 860-8957.",
+  title="Landscape Installation & Design in Memphis, TN | Southern Scapes",
+  desc="Flower bed design and installation, sod, plants, stone borders and raised planters in Memphis, Germantown and Collierville, planned around your hardscape.",
   h1="Landscape design & installation in Memphis, TN",
   sub="Full flower bed design and installation, sod, plants and stone, planned around your property and built to last.",
   intro="Good planting starts with good structure.",
@@ -223,11 +257,13 @@ SERV = [
   feats=[("Planned around your property", ["Beds, borders and plantings laid out to frame the house, add privacy where you want it, and work with the way you use the yard."]),
    ("Hardscape and planting together", ["Because we build walls, patios and drainage too, the planting plan and the structure underneath it are designed as one project."]),
    ("Finished details", ["Stacked stone borders, raised planters and built-in lighting give beds a finished, permanent look."])],
-  faqs=[], cta="Plan your new landscape"),
+  faqs=[("Do you install sod?", "<p>Yes. We prepare and grade the soil, then lay new sod, often as part of a drainage, grading or wall project so the new lawn sits on correct grade.</p>"),
+   ("Can you design the landscape around a new wall or patio?", "<p>Yes. Because we build walls, patios and drainage too, the planting plan and the structure underneath it are designed as one project.</p>")],
+  cta="Plan your new landscape"),
  dict(slug="lawn-and-landscape", gal="Lawn care", ap_title="Done right, every visit.", name="Lawn & Landscape Maintenance", short="Lawn Maintenance", cat="lawn", minor=True,
   card="xrpcj2rlm9sq5nb8s3mokyfq4zu6", hero="nfyj2zvmvefqp050azzh8js1zel8",
   blurb="Mowing, edging, trimming, mulch and seasonal cleanups to keep the property sharp year-round.",
-  title="Lawn & Landscape Maintenance in Memphis, TN | Southern Scapes",
+  title="Lawn Care & Landscape Maintenance in Memphis, TN | Southern Scapes",
   desc="Professional mowing, edging, shrub trimming, mulch and seasonal cleanups in Memphis, Lakeland, Germantown, Collierville and Bartlett. Call (901) 860-8957.",
   h1="Lawn & landscape maintenance in Memphis, TN",
   sub="Consistent mowing, detailed edging, fresh mulch and seasonal cleanups that keep your property sharp all year.",
@@ -258,22 +294,41 @@ def tool(cls, label="Design Your Yard Free", loc=""):
     c = f' class="{cls}"' if cls else ''
     return f'<a{c} href="{DES}" target="_blank" rel="noopener" data-track="design_tool_click" data-loc="{loc}">{label}</a>'
 
+SERVICE_LIST = [("Retaining wall installation", "custom-retaining-walls"), ("Retaining wall repair and replacement", "custom-retaining-walls"),
+ ("Paver patio installation", "hardscaping-and-masonry"), ("Outdoor living areas and fire pits", "hardscaping-and-masonry"),
+ ("Water features", "hardscaping-and-masonry"), ("Stone masonry, steps and walkways", "hardscaping-and-masonry"),
+ ("French drain installation", "drainage-solutions"), ("Yard drainage and erosion control", "drainage-solutions"),
+ ("Excavation and grading", "excavation"), ("Land clearing and site preparation", "excavation"),
+ ("Landscape design and installation", "landscape-design-and-installation"), ("Sod installation", "landscape-design-and-installation"),
+ ("Lawn and landscape maintenance", "lawn-and-landscape")]
 BUSINESS = {
- "@type": "HomeAndConstructionBusiness", "@id": SITE + "/#business", "name": "Southern Scapes LLC",
- "url": SITE + "/", "logo": SITE + "/img/logo.png", "image": SITE + "/img/hero.jpg", "telephone": "+1-901-860-8957",
- "description": "Locally owned outdoor construction company serving Memphis and West Tennessee: retaining walls, hardscaping, excavation, grading, drainage and landscape installation.",
+ "@type": "HomeAndConstructionBusiness",
+ "@id": SITE + "/#business", "name": "Southern Scapes LLC", "alternateName": "Southern Scapes",
+ "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/img/logo.png"}, "image": SITE + "/img/hero.jpg", "telephone": "+1-901-860-8957",
+ "description": "Southern Scapes LLC is a locally owned outdoor construction company based in Eads, Tennessee. It builds retaining walls, paver patios and outdoor living areas, and handles excavation, grading, land clearing, drainage and landscape installation for homes and businesses across the Memphis area, including Collierville, Germantown and Piperton.",
+ "slogan": "Strong foundations. Lasting results.",
  "address": {"@type": "PostalAddress", "addressLocality": "Eads", "addressRegion": "TN", "addressCountry": "US"},
- "areaServed": [{"@type": "City", "name": f"{a}, TN"} for a in AREAS],
+ "areaServed": area_schema(),
+ "knowsAbout": ["Segmental retaining walls", "Geogrid reinforcement", "Paver patio base preparation", "French drains", "SDR 35 drain pipe", "Grading", "Excavation", "Erosion control", "Allan Block", "Keystone", "Belgard", "Techo-Bloc", "Natural stone"],
+ "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Outdoor construction services",
+   "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": f"{SITE}/services/{u}.html"}} for n, u in SERVICE_LIST]},
  "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:00", "closes": "17:00"}],
+ "contactPoint": {"@type": "ContactPoint", "telephone": "+1-901-860-8957", "contactType": "customer service", "areaServed": "US", "availableLanguage": "English"},
  "foundingDate": "2023", "sameAs": [FB, IG]}
 if EMAIL: BUSINESS["email"] = EMAIL
 
 def ld(obj):
+    if isinstance(obj, dict) and "@graph" in obj and getattr(ld, "page", None):
+        url, title, desc, img = ld.page
+        if not any(isinstance(n, dict) and n.get("@type") in ("WebPage", "CollectionPage") for n in obj["@graph"]):
+            obj = {"@graph": obj["@graph"] + [{"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
+                    "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#business"}, "primaryImageOfPage": {"@type": "ImageObject", "url": img}, "inLanguage": "en-US"}]}
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", **obj}, ensure_ascii=False).replace("</", "<\\/") + '</script>'
 
 def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=False, body="", preload=""):
     url = SITE + "/" + path
     if ogimg.startswith('/'): ogimg = SITE + ogimg
+    ld.page = (SITE + "/" + path, title, desc, ogimg) if not noindex else None
     canon = '<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">'
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -394,6 +449,8 @@ def _add_dims(m):
     src = re.search(r'\bsrc="([^"]+)"', tag)
     if not src or src.group(1).startswith(('http', 'data:')): return tag
     rel = re.sub(r'^(\.\./)+|^/', '', src.group(1).split('?')[0])
+    _m = re.match(r'img/p/(.+?)(-700|-1200)?\.webp$', rel)
+    if _m and _m.group(1) in PNAME_REV: rel = f"img/j/{PNAME_REV[_m.group(1)]}{_m.group(2) or ''}.webp"
     d = _DIM.get(rel)
     if rel not in _DIM:
         try:
@@ -409,7 +466,7 @@ def write(path, s):
     open(full, 'w').write(s)
 
 HOME_FAQ = [
- ("What areas do you serve?", "<p>We work throughout Memphis and the surrounding West Tennessee communities, including " + ", ".join(AREAS[1:-1]) + " and Piperton. Not sure if you're in range? Call (901) 860-8957.</p>"),
+ ("What areas do you serve?", "<p>We work throughout Memphis and the surrounding West Tennessee communities, including " + ", ".join(AREAS[1:-1]) + " and Olive Branch, MS. Not sure if you're in range? Call (901) 860-8957.</p>"),
  ("How do I get an estimate?", "<p>Request one online through our estimate form or call (901) 860-8957, Monday through Friday, 7:00 AM to 5:00 PM.</p>"),
  ("Can I see a design before you build?", "<p>Yes. Our free yard designer lets you upload a photo of your space and try new beds, walls, patios and stone on your actual yard. When you find a look you like, send it to us and we'll quote it.</p>"),
  ("Do you remove and replace failing retaining walls?", SERV[0]['faqs'][1][1]),
@@ -617,7 +674,7 @@ def home():
   <div class="slides">{hero_slides(p)}</div>
   <div class="wrap">
     {tool("chip", "<b>Free</b> Design your yard online and see it before we build it →", "hero_chip")}
-    <h1 class="h-xl">Expert landscaping, masonry &amp; drainage in Memphis, Tennessee</h1>
+    <h1 class="h-xl">Retaining walls, patios &amp; drainage in Memphis, Tennessee</h1>
     <p class="lead">Retaining walls, hardscaping, grading and drainage built correctly from the ground up, for homeowners across Memphis and West Tennessee.</p>
     <div class="ctas">{est("btn-gold", "Request an Estimate", "hero")}<a class="btn btn-line" href="#work">Explore Our Work</a></div>
     <div class="hero-foot">
@@ -741,7 +798,7 @@ def home():
         ss0 = slide_srcset(s0)
         pre = (f'<link rel="preload" as="image" imagesrcset="{ss0}" imagesizes="100vw" fetchpriority="high">\n' if ss0
                else f'<link rel="preload" as="image" href="{im(s0) if not s0.startswith("img/") else s0}" fetchpriority="high">\n')
-    write("index.html", head("Southern Scapes | Retaining Walls, Hardscaping & Drainage in Memphis, TN",
+    write("index.html", head("Retaining Walls, Patios & Drainage in Memphis, TN | Southern Scapes",
         "Retaining walls, paver patios, grading, excavation and drainage in Memphis, Germantown, Collierville and West Tennessee. Locally owned. Call (901) 860-8957.",
         "", p, schema, preload=pre) + header(p) + body + footer(p))
 
@@ -787,7 +844,7 @@ def materials():
 {final_cta("Pick the material. We'll build the rest.", p)}
 </main>
 '''
-    write("materials.html", head("Material Library: Allan Block, Keystone, Belgard, Techo-Bloc & Natural Stone | Southern Scapes",
+    write("materials.html", head("Allan Block, Keystone, Belgard & Techo-Bloc Installer in Memphis | Southern Scapes",
           "Retaining wall block from Allan Block, Keystone, Belgard and Techo-Bloc, Belgard and Techo-Bloc pavers, flagstone, fieldstone, limestone and more, installed by Southern Scapes in Memphis, TN.",
           "materials.html", p, schema) + header(p) + body + footer(p))
 
@@ -820,7 +877,7 @@ def case_pages():
 {final_cta("Outdoor construction without compromise.", p)}
 </main>
 '''
-        write(path, head(f"{c['title']} in {c['location']} | Southern Scapes Case Study", c['summary'][:155], path, p, schema, ogimg=(SITE + '/' + h0) if h0.startswith('img/') else im(h0)) + header(p) + body + footer(p))
+        write(path, head(c.get('seo_title') or f"{c['title']} in {c['location']} | Southern Scapes Case Study", c.get('seo_desc') or c['summary'][:155], path, p, schema, ogimg=(SITE + '/' + h0) if h0.startswith('img/') else im(h0)) + header(p) + body + footer(p))
 
 def cases_grid(p, eager=False):
     out = ''
@@ -919,7 +976,7 @@ def studio():
 </main>
 '''
     schema = {"@graph": [BUSINESS, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Project Studio", "item": SITE + "/studio.html"}]}]}
-    write("studio.html", head("Project Studio: Plan Your Wall, Patio or Drainage Project | Southern Scapes",
+    write("studio.html", head("Plan Your Retaining Wall, Patio or Drainage Project | Southern Scapes",
           "Configure your retaining wall, paver patio, drainage or grading project and send the brief to Southern Scapes in Memphis, TN.",
           "studio.html", p, schema) + header(p) + body + footer(p, '<script src="js/studio.js?v=7" defer></script>'))
 
@@ -1014,8 +1071,8 @@ def service(s):
     faqs = s['faqs']
     faqsec = f'''<section class="sec" aria-labelledby="faq-h"><div class="wrap faq-grid"><div><span class="eyebrow">FAQ</span><h2 class="h-m" id="faq-h" style="margin-top:18px">{e(s["name"])} questions</h2></div><div class="faq">{faq_html(faqs)}</div></div></section>''' if faqs else ''
     graph = [BUSINESS,
-             {"@type": "Service", "name": s['name'], "serviceType": s['name'], "description": s['desc'], "url": SITE + "/" + path,
-              "provider": {"@id": SITE + "/#business"}, "areaServed": [{"@type": "City", "name": f"{a}, TN"} for a in AREAS]},
+             {"@type": "Service", "@id": SITE + "/" + path + "#service", "name": s['name'], "serviceType": s['name'], "description": s['blurb'], "url": SITE + "/" + path, "image": (SITE + "/" + s['hero']) if s['hero'].startswith('img/') else im(s['hero']),
+              "provider": {"@id": SITE + "/#business"}, "areaServed": area_schema()},
              {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
                                                              {"@type": "ListItem", "position": 2, "name": s['name'], "item": SITE + "/" + path}]}]
     if faqs: graph.append(faq_schema(faqs))
@@ -1025,7 +1082,7 @@ def service(s):
     dark_head = "How we build it" if kind == 'diagram' else "Our approach"
     body = f'''<main id="main">
 <section class="phero">
-  <img src="{heroimg}"{(' srcset="' + p + 'img/hero-700.webp 700w, ' + p + 'img/hero-1100.webp 1100w, ' + p + 'img/hero-1800.webp 1800w" sizes="100vw"') if local else ((' srcset="' + jsrcset(s['hero']) + '" sizes="100vw"') if jsrcset(s['hero']) else '')} alt="{e(s['name'])} by Southern Scapes" fetchpriority="high">
+  <img src="{heroimg}"{(' srcset="' + p + 'img/hero-700.webp 700w, ' + p + 'img/hero-1100.webp 1100w, ' + p + 'img/hero-1800.webp 1800w" sizes="100vw"') if local else ((' srcset="' + jsrcset(s['hero']) + '" sizes="100vw"') if jsrcset(s['hero']) else '')} alt="{e(PCAP.get(s['hero'], s['name'] + ' by Southern Scapes'))}" fetchpriority="high">
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#services">Services</a> / {e(s['name'])}</nav>
     <h1 class="h-xl" style="max-width:900px">{e(s['h1'])}</h1>
@@ -1057,7 +1114,7 @@ def service(s):
 
 <section class="sec lime" aria-labelledby="gal-h">
   <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">Our work</span><h2 class="h-l" id="gal-h" style="margin-top:18px">{e(s.get("gal", s["short"]))} projects.</h2></div><div><a class="link-arrow" href="../work.html">See all projects <span>→</span></a></div></div>
+    <div class="sec-head"><div><span class="eyebrow">Our work</span><h2 class="h-l" id="gal-h" style="margin-top:18px">{e(s.get("gal", s["short"]))} projects.</h2></div><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">{''.join(f'<a class="link-arrow" href="../projects/{c["slug"]}.html">Case study: {e(c["title"].lower())} in {e(c["location"])} <span>→</span></a>' for c in CASES['cases'] if c['category'] == s['cat'])}<a class="link-arrow" href="../work.html">See all projects <span>→</span></a></div></div>
     <div class="pgrid" data-lightbox>{galh}</div>
   </div>
 </section>
@@ -1104,7 +1161,7 @@ def work():
 {final_cta("Ready to start yours?", p)}
 </main>
 '''
-    write("work.html", head("Project Portfolio: Retaining Walls, Patios & Drainage | Southern Scapes",
+    write("work.html", head("Our Work: Retaining Wall, Patio & Drainage Projects | Southern Scapes",
           "Photos of retaining walls, paver patios, stonework, grading and drainage projects built by Southern Scapes in Memphis and West Tennessee.",
           "work.html", p, schema) + header(p) + body + footer(p))
 
@@ -1115,11 +1172,31 @@ def notfound():
     write("404.html", head("Page not found | Southern Scapes", "This page could not be found.", "404.html", p, BUSINESS, noindex=True) + header(p) + body + footer(p))
 
 def seo_files():
-    urls = [("", "1.0"), ("work.html", "0.8"), ("studio.html", "0.8"), ("materials.html", "0.7"), ("privacy.html", "0.2")] + [(f"services/{s['slug']}.html", "0.9") for s in SERV] + [(f"projects/{c['slug']}.html", "0.7") for c in CASES['cases']]
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-        f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls) + '</urlset>\n'
-    write("sitemap.xml", sm)
+    import hashlib
+    urls = [("", "index.html"), ("work.html", "work.html"), ("studio.html", "studio.html"), ("materials.html", "materials.html"), ("privacy.html", "privacy.html")] + \
+           [(f"services/{s['slug']}.html",) * 2 for s in SERV] + [(f"projects/{c['slug']}.html",) * 2 for c in CASES['cases']]
+    lmf = os.path.join(HERE, 'content', 'lastmod.json')
+    lm = json.load(open(lmf)) if os.path.exists(lmf) else {}
+    rows = []
+    for u, f in urls:
+        html_ = open(os.path.join(OUT, f)).read()
+        main = re.search(r'<main.*?</main>', html_, re.S)
+        core = re.sub(r'\?v=\d+', '', (re.search(r'<title>.*?</title>', html_).group(0)) + (main.group(0) if main else html_))
+        h = hashlib.sha1(core.encode()).hexdigest()[:16]
+        if lm.get(u, {}).get('h') != h: lm[u] = {'h': h, 'd': TODAY}
+        imgs, seen = [], set()
+        for tag in re.findall(r'<img\b[^>]*>', main.group(0) if main else ''):
+            ss = re.search(r'\bsrcset="([^"]+)"', tag); sr = re.search(r'\b(?:data-)?src="([^"]+)"', tag)
+            src = ss.group(1).split(', ')[-1].split(' ')[0] if ss else (sr.group(1) if sr else '')
+            if not src or src.endswith('.svg') or 'logo' in src: continue
+            src = re.sub(r'^(\.\./)+|^/', '', src)
+            if src not in seen: seen.add(src); imgs.append(src)
+        rows.append(f'  <url><loc>{SITE}/{u}</loc><lastmod>{lm[u]["d"]}</lastmod>' + ''.join(f'<image:image><image:loc>{SITE}/{x}</image:loc></image:image>' for x in imgs[:1000]) + '</url>\n')
+    json.dump(lm, open(lmf, 'w'), indent=1)
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(rows) + '</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    # /services/ had no page (404): send visitors to the services section; not indexed
+    write("services/index.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Services | Southern Scapes</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="{SITE}/"><meta http-equiv="refresh" content="0; url=/#services"></head><body><p><a href="/#services">Southern Scapes services</a></p></body></html>')
     write("CNAME", "southernscapes901.com\n")
     write(".nojekyll", "")
 
@@ -1130,10 +1207,16 @@ if __name__ == '__main__':
             fp = os.path.join(OUT, n)
             shutil.rmtree(fp) if os.path.isdir(fp) else os.remove(fp)
     shutil.copytree(os.path.join(HERE, 'static'), OUT, dirs_exist_ok=True)
+    os.makedirs(os.path.join(OUT, 'img', 'p'), exist_ok=True)
+    for _pid, _n in PNAME.items():
+        for _suf in ('', '-700', '-1200'):
+            _f = os.path.join(HERE, 'static', 'img', 'j', _pid + _suf + '.webp')
+            if os.path.exists(_f): shutil.copyfile(_f, os.path.join(OUT, 'img', 'p', _n + _suf + '.webp'))
     for a, parts in (("css/site.css", ["css/site.css", "css/p2.css"]), ("js/site.js", ["js/site.js", "js/p2.js"])):
         txt = "\n".join(open(os.path.join(HERE, "static", x)).read() for x in parts)
         open(os.path.join(OUT, a), "w").write(txt)
     for x in ("css/p2.css", "js/p2.js"): os.remove(os.path.join(OUT, x))
-    home(); work(); notfound(); materials(); studio(); case_pages(); privacy(); seo_files()
+    home(); work(); notfound(); materials(); studio(); case_pages(); privacy()
     for s in SERV: service(s)
+    seo_files()
     print("built", OUT)
