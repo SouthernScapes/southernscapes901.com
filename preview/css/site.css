@@ -651,3 +651,29 @@ p{margin:0 0 1em}
 .saved-btn.mobile-only{display:none}
 @media (max-width:900px){.saved-btn.mobile-only{display:inline-flex;margin-left:auto;border:0;padding:0 8px}.nav{gap:6px}}
 @media (max-width:900px){.cmp{bottom:76px}}
+/* project map */
+.map-wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(24px,4vw,56px);align-items:start}
+.pmap{position:relative;background:var(--forest-dk);overflow:hidden}
+.pmap svg{display:block;width:100%;height:auto}
+.pmap .town{cursor:pointer}
+.pmap .town circle.dot{fill:var(--paper);stroke:var(--forest-dk);stroke-width:2;transition:r .25s var(--ease)}
+.pmap .town.main circle.dot{fill:var(--bronze-lt)}
+.pmap .town circle.ring{fill:none;stroke:var(--bronze-lt);stroke-width:1.5;opacity:.7}
+.pmap .town.main circle.ring{animation:ping 2.6s var(--ease) infinite}
+@keyframes ping{0%{r:10;opacity:.8}100%{r:34;opacity:0}}
+.pmap .town text{font:600 15px var(--body);fill:rgba(255,255,255,.86);paint-order:stroke;stroke:var(--forest-dk);stroke-width:4px}
+.pmap .town.main text{font-size:18px;fill:#fff}
+.pmap .town[aria-pressed="true"] circle.dot{fill:#fff;stroke:var(--bronze);stroke-width:4}
+.pmap .town:focus{outline:none}
+.pmap .town:focus-visible circle.dot{stroke:var(--bronze);stroke-width:4}
+.place{background:var(--paper);border:1px solid var(--line);padding:26px}
+.place h3{font-size:30px;margin:10px 0 8px}
+.place p{color:var(--muted)}
+.place .pics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0}
+.place .pics img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.place .links{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.legend-map{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px}
+.legend-map span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:-1px;background:var(--paper);border:2px solid var(--forest-dk)}
+.legend-map span.m::before{background:var(--bronze-lt)}
+@media (max-width:900px){.map-wrap{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pmap .town.main circle.ring{animation:none}}
