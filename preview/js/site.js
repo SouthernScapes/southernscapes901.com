@@ -107,10 +107,10 @@
     hero.addEventListener('keydown',function(e){if(e.target.closest('.ctl')){if(e.key==='ArrowLeft')go(cur-1,true);if(e.key==='ArrowRight')go(cur+1,true)}});
     // swipe
     var sx=null,sy=null;
-    hero.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+    hero.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;if(auto&&!stopped){clearTimeout(timer)}},{passive:true});
     hero.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)go(cur+(dx<0?1:-1),true);sx=null},{passive:true});
     // autoplay only on wide screens with motion allowed; pause on hover; stop for good after interaction
-    auto=!RM&&w.matchMedia('(min-width: 901px)').matches&&n>1;
+    auto=!RM&&n>1;
     paint(0);
     w.addEventListener('load',function(){load(1);if(auto)schedule()});
     hero.addEventListener('mouseenter',function(){if(auto&&!stopped){clearTimeout(timer);bar&&bar.classList.remove('run')}});
