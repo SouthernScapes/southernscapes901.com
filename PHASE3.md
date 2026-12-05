@@ -4,8 +4,8 @@ Scope: audit, refine and verify the existing site. No new features.
 Status: **technical pass complete; on /preview/ awaiting owner approval. Live site unchanged.**
 
 ## Rollback
-- Live (`main`) before Phase III: commit `4e4b44d` ("Portfolio captions from owner"). Phase III has not touched `main` except the noindex `/preview/` folder.
-- To undo a later publish: `git revert <publish commit>` on `main` (or `git reset --hard 4e4b44d && git push --force-with-lease`), then wait about a minute for GitHub Pages.
+- Live (`main`) before Phase III: commit `f4b2983` ("Portfolio captions from owner"). Phase III has not touched `main` except the noindex `/preview/` folder.
+- To undo a later publish: `git revert <publish commit>` on `main` (or `git reset --hard f4b2983 && git push --force-with-lease`), then wait about a minute for GitHub Pages.
 - Source for every state is on the `source` branch.
 
 ## Measurement method
