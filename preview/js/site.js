@@ -234,6 +234,16 @@
     }
   }
 
+  /* ---------- construction story ---------- */
+  var st=$('[data-story]');
+  if(st&&'IntersectionObserver' in w){
+    var imgs=$$('.story-stage img',st),lis=$$('.story-steps li',st),sn=$('.story-n b',st);
+    lis[0].classList.add('cur');
+    var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=+e.target.dataset.i;
+      imgs.forEach(function(m,j){m.classList.toggle('on',j===i)});lis.forEach(function(l,j){l.classList.toggle('cur',j===i)});if(sn)sn.textContent='0'+(i+1)})},{rootMargin:'-45% 0px -45% 0px'});
+    lis.forEach(function(l){sio.observe(l)});
+  }
+
   /* ---------- materials compare ---------- */
   var cmp=$('.cmp');
   if(cmp){
