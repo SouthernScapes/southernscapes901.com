@@ -7,7 +7,7 @@
     <pattern id="brick" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#9a4a35"/><path d="M0 .5H40M0 10.5H40M20 0V10M0 10V20M40 10V20" stroke="#d9cfc3" stroke-width="1.5"/></pattern>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4d2b"/></marker>
   </defs>
-  <rect width="660" height="400" fill="#fff"/>
+  <rect width="660" height="400" fill="#fbfaf6"/>
   <!-- subgrade -->
   <rect x="0" y="264" width="660" height="136" fill="url(#psoil)"/>
   <!-- soil beside patio -->
