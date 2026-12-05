@@ -36,7 +36,7 @@ PHOTOS_BASE = [  # (src, caption, category)
  ("img/wall-side.jpg", "Raised patio and retaining wall system. Piperton, TN", "walls"),
  ("rlbocs0aio5hwh7x788akqzs7trs", "Lakeside retaining wall by a dock", "walls"),
  ("cqtxfbfhabf6obolihm2g2nx9r0r", "Patio wall at sunset", "walls"),
- ("c18ilhbqxu5op26df3zfy5zjlhwk", "Front yard wall at a brick home", "walls"),
+ ("c18ilhbqxu5op26df3zfy5zjlhwk", "Cross tie wall along a front walk", "walls"),
  ("z7inpjinhua50il82bydo72sy0li", "Retaining wall project", "walls"),
  ("g9srp16iqps968mreragb905hzpt", "Wood retaining wall beside a brick house", "walls"),
  ("h1bxhxiwy3k7m7idgjbv5theom41", "Patio wall and steps at sunset", "walls"),
