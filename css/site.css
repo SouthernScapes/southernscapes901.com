@@ -76,7 +76,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 footer .fine{grid-column:1/-1;border-top:1px solid #243026;padding-top:20px;font-size:13px;color:#8d978f}
 @media (max-width:640px){.nav-links .hide-sm{display:none}.hero .wrap{padding-top:72px;padding-bottom:72px}section.block{padding:60px 0}.work img{height:240px}}
 
-.logo img{height:46px;width:auto}
+.logo img{height:46px;width:auto;mix-blend-mode:multiply}
 .svc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .svc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .svc:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,40,25,.12)}
