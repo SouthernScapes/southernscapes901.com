@@ -269,7 +269,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=10">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=11">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -335,7 +335,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=10" defer></script>{extra_js}
+<script src="{p}js/site.js?v=11" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -683,21 +683,26 @@ def home():
 # ---------------- materials
 def materials():
     p = ''
+    def ph_src(x, w=700):
+        if x.startswith('work:'): return wpath(x[5:], w)
+        if x == 'img/hero.jpg': return 'img/hero-700.webp'
+        if x == 'img/wall-side.jpg': return 'img/wall-side-700.webp'
+        return im(x)
     cards = ''
     for m in MATS['materials']:
         ph = m['photos']
-        sw = (p + ph[0]) if ph[0].startswith('img/') else im(ph[0])
-        if ph[0] == 'img/hero.jpg': sw = 'img/hero-700.webp'
-        if ph[0].startswith('work:'): sw = wpath(ph[0][5:], 700)
-        seen = ''.join(f'<img src="{(p + x) if x.startswith("img/") else (wpath(x[5:], 700) if x.startswith("work:") else im(x))}" alt="" loading="lazy">' for x in ph[:3])
-        attrs = ' '.join(f'data-{k}="{e(v)}"' for k, v in [("mat", m['id']), ("name", m['name']), ("look", m['look']), ("best", m['best_for']), ("dur", m['durability']), ("maint", m['maintenance']), ("gk", m['good_to_know'])])
-        cards += f'''<article class="mat rv" {attrs}>
-  <div class="sw"><img src="{sw}" alt="{e(m['name'])} in a Southern Scapes project" loading="lazy"><span class="tag">Seen in our projects</span></div>
-  <div class="bd"><h3>{e(m['name'])}</h3>
-  <dl><dt>Look</dt><dd>{e(m['look'])}</dd><dt>Best for</dt><dd>{e(m['best_for'])}</dd><dt>Durability</dt><dd>{e(m['durability'])}</dd><dt>Upkeep</dt><dd>{e(m['maintenance'])}</dd></dl>
-  <p class="gk">{e(m['good_to_know'])}</p>
-  <div class="seen" aria-label="Project photos">{seen}</div>
-  <div class="acts"><button type="button" data-cmp="{m['id']}" aria-pressed="false">Compare</button><button type="button" data-save-mat="{m['id']}" aria-pressed="false">Save</button></div></div>
+        if ph:
+            sw = f'<div class="sw"><img src="{ph_src(ph[0], 1200)}" alt="{e(m["name"])} in a Southern Scapes project" loading="lazy"><span class="tag">From our jobs</span></div>'
+        else:
+            sw = f'<div class="sw sw-empty"><span>{e(m["name"])}</span><small>Ask to see samples</small></div>'
+        brands = f'<p class="brands">{" · ".join(e(x) for x in m["brands"])}</p>' if m.get('brands') else ''
+        seen = (f'<div class="seen" aria-label="Project photos">' + ''.join(f'<img src="{ph_src(x)}" alt="" loading="lazy">' for x in ph[1:4]) + '</div>') if len(ph) > 1 else ''
+        cards += f'''<article class="mat rv" data-mat="{m['id']}" data-name="{e(m['name'])}">
+  {sw}
+  <div class="bd"><h3>{e(m['name'])}</h3>{brands}
+  <p class="use"><b>We use it for</b>{e(m['use'])}</p>
+  {seen}
+  <div class="acts"><button type="button" data-save-mat="{m['id']}" aria-pressed="false">Save</button></div></div>
 </article>'''
     schema = {"@graph": [BUSINESS, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Material Library", "item": SITE + "/materials.html"}]}]}
     body = f'''<main id="main">
@@ -705,21 +710,19 @@ def materials():
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Material Library</nav>
     <h1 class="h-xl">Material Library</h1>
-    <p class="lead">The materials we build with, shown in our own finished projects. Compare any two side by side, and save the ones you like to your project.</p>
+    <p class="lead">{e(MATS['note'])}</p>
   </div>
 </section>
 <section class="sec" style="padding-top:56px">
   <div class="wrap">
-    <p class="measure"><span>{len(MATS['materials'])} materials</span><i></i><span>{e(MATS['note'])}</span></p>
     <div class="mats">{cards}</div>
   </div>
 </section>
-<div class="cmp" aria-live="polite"><div class="wrap"><div class="cmp-top"><b>Compare materials</b><button type="button" data-cmp-close>Close</button></div><div class="cmp-body"></div></div></div>
 {final_cta("Pick the material. We'll build the rest.", p)}
 </main>
 '''
-    write("materials.html", head("Material Library: Pavers, Wall Block & Stone | Southern Scapes",
-          "Compare segmental wall block, concrete pavers, stacked stone, river rock and more, shown in Southern Scapes projects around Memphis, TN.",
+    write("materials.html", head("Material Library: Allan Block, Keystone, Belgard, Techo-Bloc & Natural Stone | Southern Scapes",
+          "Retaining wall block from Allan Block, Keystone, Belgard and Techo-Bloc, Belgard and Techo-Bloc pavers, flagstone, fieldstone, limestone and more, installed by Southern Scapes in Memphis, TN.",
           "materials.html", p, schema) + header(p) + body + footer(p))
 
 # ---------------- case studies
