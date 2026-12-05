@@ -1,0 +1,4 @@
+{
+  "_help": "Site-wide settings. ga_measurement_id: your Google Analytics 4 ID (starts with G-). Leave empty to turn analytics off.",
+  "ga_measurement_id": ""
+}

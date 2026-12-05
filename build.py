@@ -21,10 +21,17 @@ def _c(n): return json.load(open(os.path.join(HERE, 'content', n)))
 SLIDES, REVIEWS, MATS, CASES, PROBS = _c('slides.json'), _c('reviews.json'), _c('materials.json'), _c('case-studies.json'), _c('problems.json')
 STUDIO_TYPE = {"walls": "walls", "hardscape": "patio", "drainage": "drainage", "excavation": "excavation", "landscape": "landscape", "lawn": "landscape"}
 
+APPROVED = {a['slug']: a for a in json.load(open(os.path.join(HERE, 'content', 'approved-photos.json')))}
+def wpath(slug, maxw=1200):
+    a = APPROVED[slug]; ok = [s for s in sorted(a['sizes']) if s <= maxw] or sorted(a['sizes'])[:1]
+    return f"img/work/{slug}-{ok[-1]}.webp"
+def wsrcset(slug, p=''):
+    return ', '.join(f"{p}img/work/{slug}-{s}.webp {s}w" for s in sorted(APPROVED[slug]['sizes']))
 def im(x):
+    if x.startswith('work:'): return wpath(x[5:])
     return x if x.startswith('img/') else CF + x
 
-PHOTOS = [  # (src, caption, category)
+PHOTOS_BASE = [  # (src, caption, category)
  ("img/hero.jpg", "Segmental block retaining wall, one year after install. Piperton, TN", "walls"),
  ("img/wall-side.jpg", "Raised patio and retaining wall system. Piperton, TN", "walls"),
  ("rlbocs0aio5hwh7x788akqzs7trs", "Lakeside retaining wall by a dock", "walls"),
@@ -38,11 +45,7 @@ PHOTOS = [  # (src, caption, category)
  ("2f2e0i5cbf4c2xw524hg7o8vi2eg", "Paver patio with outdoor bar and stacked stone fireplace", "hardscape"),
  ("cyuud5nagzztcti9oc45uwtfh5yu", "Gray paver patio with a seat wall and stone veneer", "hardscape"),
  ("o2hxcihh9asbk5en9mkvth66ytox", "Oklahoma steps for easy patio access", "hardscape"),
- ("ek3mfxivk0cew04oj7l348dmegyc", "Two-tier paver entry with a charcoal border", "hardscape"),
- ("9flyawg20p29542ranwntbjenctr", "Side yard pavers with slate rock beds and turf", "hardscape"),
- ("d7m630dyn0jnyk0b0aldolz1s7vl", "Tan paver walkway with new sod", "hardscape"),
- ("img/patio.jpg", "Courtyard paver patio with a charcoal soldier course border", "hardscape"),
- ("35kzt6tut6kt7vf954ki96ffvfom", "Hardscape project", "hardscape"),
+    ("35kzt6tut6kt7vf954ki96ffvfom", "Hardscape project", "hardscape"),
  ("agpp22nuddqeskw0x9b4f0vlsc0l", "Hardscape project", "hardscape"),
  ("qqltpvgamkal5aixxf1d98fkd25r", "Paver patio with fire pit and seat walls", "hardscape"),
  ("urbqwbxa1g5hgf651opel85os3no", "River rock dry creek bed", "drainage"),
@@ -64,6 +67,12 @@ PHOTOS = [  # (src, caption, category)
  ("9udr2sheubnugnbekmy5beeqxx9o", "Lawn maintenance", "lawn"),
  ("nfyj2zvmvefqp050azzh8js1zel8", "Front yard with fresh beds and edged lawn", "lawn"),
 ]
+_order = ["walls", "hardscape", "drainage", "excavation", "landscape", "lawn"]
+PHOTOS = []
+for _c_ in _order:
+    PHOTOS += [("work:" + a["slug"], a["caption"], a["category"]) for a in APPROVED.values() if a["category"] == _c_ and a["slug"] != "retaining-wall-build"]
+    if _c_ == "walls": PHOTOS.insert(2, ("work:retaining-wall-build", APPROVED["retaining-wall-build"]["caption"], "walls"))
+    PHOTOS += [x for x in PHOTOS_BASE if x[2] == _c_]
 CATS = [("walls", "Retaining Walls"), ("hardscape", "Hardscaping"), ("drainage", "Drainage"),
         ("excavation", "Excavation"), ("landscape", "Landscape"), ("lawn", "Lawn")]
 CATNAME = dict(CATS)
@@ -262,7 +271,8 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://d13cw1lxlociqy.cloudfront.net">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=4">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=5">
+{ga_snippet()}
 {ld(schema)}
 </head>
 <body{body}>
@@ -312,7 +322,7 @@ def footer(p, extra_js=""):
     <div><h3>Services</h3>{links}</div>
     <div><h3>Contact</h3>{tel("", TEL, "footer")}{mail}<h3 style="margin-top:22px">Hours</h3>Mon–Fri 7:00 AM – 5:00 PM<br>Sat–Sun closed</div>
     <div><h3>Clients</h3><a href="{LOGIN}" target="_blank" rel="noopener" data-track="client_login_click">Client Login</a>{est("", "Request an Estimate", "footer")}{tool("", "Design Your Yard", "footer")}<a href="{p}work.html">Project Portfolio</a><h3 style="margin-top:22px">Follow</h3><a href="{FB}" target="_blank" rel="noopener">Facebook</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a></div>
-    <div class="fine"><span>© <span id="yr">2026</span> Southern Scapes LLC. All rights reserved.</span><span>{" · ".join(AREAS)}</span></div>
+    <div class="fine"><span>© <span id="yr">2026</span> Southern Scapes LLC. All rights reserved. · <a href="{p}privacy.html" style="display:inline">Privacy</a></span><span>{" · ".join(AREAS)}</span></div>
   </div>
 </footer>
 <div class="scrim"></div>
@@ -327,7 +337,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=4" defer></script>{extra_js}
+<script src="{p}js/site.js?v=5" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -341,8 +351,11 @@ def faq_schema(faqs):
 def fig(src, cap, cat=None, p='', cls='', lazy=True):
     c = f' data-cat="{cat}"' if cat else ''
     small = f'<small>{CATNAME[cat]}</small>' if cat else ''
-    url = (p + src) if src.startswith('img/') else im(src)
     lz = ' loading="lazy"' if lazy else ''
+    if src.startswith('work:'):
+        slug = src[5:]
+        return f'<figure{c} class="{cls}"><img src="{p}{wpath(slug, 700)}" srcset="{wsrcset(slug, p)}" sizes="(max-width: 900px) 100vw, 33vw" alt="{e(cap)}"{lz} decoding="async"><figcaption>{small}{e(cap)}</figcaption></figure>'
+    url = (p + src) if src.startswith('img/') else im(src)
     return f'<figure{c} class="{cls}"><img src="{url}" alt="{e(cap)}"{lz} decoding="async"><figcaption>{small}{e(cap)}</figcaption></figure>'
 
 def write(path, s):
@@ -398,7 +411,7 @@ def hero_slides(p):
         elif i == 0:
             imgh = f'<img src="{im(sl["src"]) if not sl["src"].startswith("img/") else p + sl["src"]}" alt="{e(sl["caption"])}" fetchpriority="high" style="{style}">'
         else:
-            src = (p + sl['src']) if sl['src'].startswith('img/') else im(sl['src'])
+            src = (p + wpath(sl['src'][5:], 1800)) if sl['src'].startswith('work:') else ((p + sl['src']) if sl['src'].startswith('img/') else im(sl['src']))
             imgh = f'<img data-src="{src}" alt="{e(sl["caption"])}" decoding="async" style="{style}">'
         out.append(f'<figure class="slide{" on" if i == 0 else ""}" data-cat="{e(sl["category"])}" data-cap="{e(sl["caption"])}" aria-hidden="{"false" if i == 0 else "true"}">{imgh}</figure>')
     return ''.join(out)
@@ -460,6 +473,9 @@ def anat_svg():
 def anatomy_section(p):
     steps = ''
     for n, part, title, text in ANAT_STEPS:
+        if n == 6:
+            steps += f'<li data-part="{part}"><div><span class="k">Step 0{n}</span><h3>{e(title)}</h3><p>{e(text)}</p><img src="{p}{wpath("retaining-wall-build", 700)}" alt="Southern Scapes crew placing block with drainage stone and fabric behind it" loading="lazy" style="aspect-ratio:3/4;max-width:340px"><p class="anat-note">The real thing: drainage stone and fabric going in behind the block on one of our walls.</p></div></li>'
+            continue
         extra = f'<img src="{p}img/hero-1100.webp" alt="The finished wall one year after install, Piperton, TN" loading="lazy" width="1100" height="825"><p class="anat-note">The real thing: a Southern Scapes wall in Piperton, TN, one year after it was built.</p>' if n == 9 else ''
         steps += f'<li data-part="{part}"><div><span class="k">Step 0{n}</span><h3>{e(title)}</h3><p>{e(text)}</p>{extra}</div></li>'
     parts_btns = ''.join(f'<button type="button" data-part="{k}" aria-pressed="false">{e(v[0])}</button>' for k, v in ANAT_PARTS.items())
@@ -511,7 +527,7 @@ def home():
         rows += (f'<a class="svc-row rv{" minor" if s.get("minor") else ""}" href="services/{s["slug"]}.html">'
                  f'<span class="num">0{i}</span><div><h3>{e(s["name"])}</h3><p>{e(s["blurb"])}</p></div>'
                  f'<span class="go" aria-hidden="true">→</span><div class="thumb"><img src="{im(s["card"])}" alt="" loading="lazy" decoding="async"></div></a>')
-    feat_ids = ["img/hero.jpg", "qqltpvgamkal5aixxf1d98fkd25r", "o2hxcihh9asbk5en9mkvth66ytox", "bw9s64obcpdcehcicek9m3birywi", "yi3pdigaocit8j9adxzsz4ef80xh", "5xu5em8vwe5g052yfvxlm4yfkvhn"]
+    feat_ids = ["img/hero.jpg", "qqltpvgamkal5aixxf1d98fkd25r", "o2hxcihh9asbk5en9mkvth66ytox", "bw9s64obcpdcehcicek9m3birywi", "work:paver-patio-seat-wall", "5xu5em8vwe5g052yfvxlm4yfkvhn"]
     pm = {s: (c, k) for s, c, k in PHOTOS}
     proj = ''.join(fig(i, pm[i][0], pm[i][1], p, 'rv-img') for i in feat_ids)
     proj = proj.replace('src="img/hero.jpg"', 'src="img/hero-1100.webp"', 1)
@@ -615,13 +631,7 @@ def home():
   </div>
 </section>
 
-<section class="sec lime" aria-labelledby="area-h">
-  <div class="wrap">
-    <span class="eyebrow">Service area</span>
-    <h2 class="h-m" id="area-h" style="margin:18px 0 34px;max-width:760px">Serving Memphis and West Tennessee.</h2>
-    <p class="areas rv">{"".join(f"<span>{a}</span>" for a in AREAS)}</p>
-  </div>
-</section>
+{map_section(p)}
 
 <section class="sec" aria-labelledby="faq-h">
   <div class="wrap faq-grid">
@@ -646,7 +656,8 @@ def materials():
         ph = m['photos']
         sw = (p + ph[0]) if ph[0].startswith('img/') else im(ph[0])
         if ph[0] == 'img/hero.jpg': sw = 'img/hero-700.webp'
-        seen = ''.join(f'<img src="{(p + x) if x.startswith("img/") else im(x)}" alt="" loading="lazy">' for x in ph[:3])
+        if ph[0].startswith('work:'): sw = wpath(ph[0][5:], 700)
+        seen = ''.join(f'<img src="{(p + x) if x.startswith("img/") else (wpath(x[5:], 700) if x.startswith("work:") else im(x))}" alt="" loading="lazy">' for x in ph[:3])
         attrs = ' '.join(f'data-{k}="{e(v)}"' for k, v in [("mat", m['id']), ("name", m['name']), ("look", m['look']), ("best", m['best_for']), ("dur", m['durability']), ("maint", m['maintenance']), ("gk", m['good_to_know'])])
         cards += f'''<article class="mat rv" {attrs}>
   <div class="sw"><img src="{sw}" alt="{e(m['name'])} in a Southern Scapes project" loading="lazy"><span class="tag">Seen in our projects</span></div>
@@ -721,24 +732,24 @@ def cases_grid(p):
 # ---------------- studio
 STUDIO = {
  "walls": {"label": "Retaining wall", "img": "img/hero-700.webp", "matTitle": "Wall material", "matShort": "Material",
-   "mats": [{"id": "segmental-block", "label": "Segmental block", "img": "img/hero-700.webp"}, {"id": "stacked-stone", "label": "Natural stone", "img": "dj5eonokdsdz6rq6ccjaaygf9mxo"}, {"id": "timber", "label": "Timber", "img": "g9srp16iqps968mreragb905hzpt"}, {"id": "unsure", "label": "Not sure yet", "note": "We'll recommend one"}],
+   "mats": [{"id": "segmental-block", "label": "Segmental block", "img": "img/hero-700.webp"}, {"id": "stacked-stone", "label": "Natural stone", "img": "img/work/stacked-stone-wall-700.webp"}, {"id": "timber", "label": "Timber", "img": "img/work/timber-retaining-wall-700.webp"}, {"id": "unsure", "label": "Not sure yet", "note": "We'll recommend one"}],
    "dims": [{"kind": "range", "name": "len", "label": "Wall length", "min": 10, "max": 300, "step": 5, "value": 40, "unit": "ft"},
             {"kind": "range", "name": "ht", "label": "Height above grade", "min": 1, "max": 10, "step": 0.5, "value": 3, "unit": "ft"},
             {"kind": "chips", "name": "acc", "label": "Site access", "short": "Access", "opts": [{"id": "easy", "label": "Easy, equipment can get in"}, {"id": "limited", "label": "Limited, narrow gate or slope"}, {"id": "difficult", "label": "Difficult, hand-carry only"}]}]},
- "patio": {"label": "Paver patio", "img": "cyuud5nagzztcti9oc45uwtfh5yu", "matTitle": "Patio surface", "matShort": "Surface",
-   "mats": [{"id": "concrete-pavers", "label": "Concrete pavers", "img": "ek3mfxivk0cew04oj7l348dmegyc"}, {"id": "natural-stone", "label": "Natural stone"}, {"id": "unsure", "label": "Not sure yet", "note": "We'll recommend one"}],
+ "patio": {"label": "Paver patio", "img": "img/work/gray-paver-patio-charcoal-border-700.webp", "matTitle": "Patio surface", "matShort": "Surface",
+   "mats": [{"id": "concrete-pavers", "label": "Concrete pavers", "img": "img/work/gray-paver-patio-charcoal-border-700.webp"}, {"id": "natural-stone", "label": "Flagstone or natural stone", "img": "img/work/flagstone-stepping-stones-700.webp"}, {"id": "unsure", "label": "Not sure yet", "note": "We'll recommend one"}],
    "dims": [{"kind": "range", "name": "area", "label": "Patio size", "min": 50, "max": 2000, "step": 10, "value": 300, "unit": "sq ft"},
             {"kind": "chips", "name": "prep", "label": "Site preparation", "short": "Site prep", "opts": [{"id": "minimal", "label": "Mostly level"}, {"id": "moderate", "label": "Some grading needed"}, {"id": "major", "label": "Slope, or old patio to remove"}]},
             {"kind": "chips", "name": "opts", "multi": True, "label": "Add-ons", "short": "Add-ons", "opts": [{"id": "seat-wall", "label": "Seat wall"}, {"id": "steps", "label": "Steps"}, {"id": "fire", "label": "Fire feature"}, {"id": "bar", "label": "Outdoor bar"}, {"id": "lighting", "label": "Lighting"}]}]},
- "drainage": {"label": "Drainage", "img": "urbqwbxa1g5hgf651opel85os3no", "matTitle": "Drainage system", "matShort": "System",
-   "mats": [{"id": "french-drain", "label": "French drain", "img": "pqjbpip5tn2dns1tip9mjgazy9ag"}, {"id": "catch-basins", "label": "Catch basins"}, {"id": "channel-drain", "label": "Channel drain"}, {"id": "dry-well", "label": "Dry well", "img": "47t8idair957fxtk2gvvrj3id93y"}, {"id": "dry-creek", "label": "Dry creek bed", "img": "urbqwbxa1g5hgf651opel85os3no"}, {"id": "unsure", "label": "Not sure yet", "note": "We'll find the right fix"}],
+ "drainage": {"label": "Drainage", "img": "img/work/dry-creek-bed-new-sod-700.webp", "matTitle": "Drainage system", "matShort": "System",
+   "mats": [{"id": "french-drain", "label": "French drain", "img": "pqjbpip5tn2dns1tip9mjgazy9ag"}, {"id": "catch-basins", "label": "Catch basins"}, {"id": "channel-drain", "label": "Channel drain"}, {"id": "dry-well", "label": "Dry well", "img": "47t8idair957fxtk2gvvrj3id93y"}, {"id": "dry-creek", "label": "Dry creek bed", "img": "img/work/dry-creek-bed-new-sod-700.webp"}, {"id": "unsure", "label": "Not sure yet", "note": "We'll find the right fix"}],
    "dims": [{"kind": "range", "name": "len", "label": "Approximate run length", "min": 10, "max": 500, "step": 5, "value": 60, "unit": "ft"},
             {"kind": "chips", "name": "dcond", "multi": True, "label": "What's happening", "short": "Water issue", "opts": [{"id": "standing", "label": "Standing water"}, {"id": "downspouts", "label": "Downspouts"}, {"id": "toward-house", "label": "Runoff toward the house"}, {"id": "soggy", "label": "Soggy lawn"}, {"id": "erosion", "label": "Erosion"}]}]},
  "excavation": {"label": "Grading & excavation", "img": "ca1pdafl12upp7e1v70dix9kjann", "matTitle": "Type of work", "matShort": "Work",
    "mats": [{"id": "clearing", "label": "Land clearing", "img": "u4xctcz4wh1ee6j56kuh0nf2z8h4"}, {"id": "grading", "label": "Grading", "img": "ca1pdafl12upp7e1v70dix9kjann"}, {"id": "pad", "label": "Pad or driveway prep"}, {"id": "trenching", "label": "Trenching"}],
    "dims": [{"kind": "range", "name": "area", "label": "Approximate area", "min": 500, "max": 43560, "step": 100, "value": 5000, "unit": "sq ft"}]},
  "landscape": {"label": "Landscape install", "img": "r6qdqc4icgrvikl18itj4idptngq", "matTitle": "Main focus", "matShort": "Focus",
-   "mats": [{"id": "beds", "label": "Beds & plants", "img": "yi3pdigaocit8j9adxzsz4ef80xh"}, {"id": "sod", "label": "Sod", "img": "d7m630dyn0jnyk0b0aldolz1s7vl"}, {"id": "stone-borders", "label": "Stone borders & planters", "img": "dj5eonokdsdz6rq6ccjaaygf9mxo"}, {"id": "lighting", "label": "Landscape lighting", "img": "r6qdqc4icgrvikl18itj4idptngq"}],
+   "mats": [{"id": "beds", "label": "Beds & plants", "img": "img/work/flower-bed-stone-border-700.webp"}, {"id": "sod", "label": "Sod", "img": "img/work/paver-walkway-new-sod-700.webp"}, {"id": "stone-borders", "label": "Stone borders & planters", "img": "dj5eonokdsdz6rq6ccjaaygf9mxo"}, {"id": "lighting", "label": "Landscape lighting", "img": "r6qdqc4icgrvikl18itj4idptngq"}],
    "dims": [{"kind": "range", "name": "area", "label": "Approximate area", "min": 50, "max": 5000, "step": 10, "value": 400, "unit": "sq ft"}]},
  "other": {"label": "Something else", "img": "", "matTitle": "Details", "matShort": "Details", "mats": [{"id": "unsure", "label": "I'll describe it", "note": "Use the notes in step 5"}], "dims": []},
 }
@@ -807,6 +818,79 @@ def studio():
     write("studio.html", head("Project Studio: Plan Your Wall, Patio or Drainage Project | Southern Scapes",
           "Configure your retaining wall, paver patio, drainage or grading project and send the brief to Southern Scapes in Memphis, TN.",
           "studio.html", p, schema) + header(p) + body + footer(p, '<script src="js/studio.js?v=4" defer></script>'))
+
+# ---------------- project map (town-level, stylized SVG; no third-party tiles)
+PLACES = _c('places.json')
+SITECFG = _c('site.json')
+
+def map_section(p, n="07"):
+    W, H = 1000, 660
+    lon0, lon1, lat0, lat1 = -90.42, -89.48, 34.97, 35.36
+    def xy(lat, lon):
+        return round((lon - lon0) / (lon1 - lon0) * W), round((lat1 - lat) / (lat1 - lat0) * H)
+    # 10-mile scale bar: 1 deg lon ~ 56.7 mi at 35N
+    mi10 = round(10 / 56.7 / (lon1 - lon0) * W)
+    towns = ''
+    for pl in sorted(PLACES['places'], key=lambda x: x.get('main', False)):
+        x, y = xy(pl['lat'], pl['lon'])
+        main = pl.get('main', False)
+        name = pl['town'] + (', ' + pl['state'] if pl.get('state') else '')
+        anchor = 'end' if pl.get('label') == 'left' else 'start'
+        tx = x - 16 if anchor == 'end' else x + 16
+        towns += (f'<g class="town{" main" if main else ""}" data-town="{e(pl["town"])}" tabindex="0" role="button" aria-pressed="false" aria-label="{e(name)}">'
+                  f'<circle class="ring" cx="{x}" cy="{y}" r="{18 if main else 0}"/><circle class="dot" cx="{x}" cy="{y}" r="{10 if main else 6}"/>'
+                  f'<text x="{tx}" y="{y + 5}" text-anchor="{anchor}">{e(name)}</text></g>')
+    contours = ''
+    import math
+    for k in range(1, 9):
+        pts = []
+        for i in range(0, 61):
+            a = i / 60 * 2 * math.pi
+            r = k * 46 * (1 + .14 * math.sin(3 * a + k * .4) + .07 * math.sin(5 * a + 1.3))
+            pts.append(f'{620 + r * math.cos(a) * 1.4:.0f} {360 + r * math.sin(a):.0f}')
+        contours += f'<path d="M{" L".join(pts)}Z"/>'
+    cfgpl = {"places": PLACES['places'], "cf": CF, "cases": {c['slug']: c['title'] for c in CASES['cases']}, "p": p}
+    svg = f'''<svg viewBox="0 0 {W} {H}" role="group" aria-label="Map of Southern Scapes project areas around Memphis">
+<g fill="none" stroke="#c6a46e" stroke-opacity=".16">{contours}</g>
+<g stroke="rgba(255,255,255,.06)">{''.join(f'<path d="M{x} 0V{H}"/>' for x in range(0, W, 100))}{''.join(f'<path d="M0 {y}H{W}"/>' for y in range(0, H, 100))}</g>
+<g font-family="Inter,Arial,sans-serif" font-size="11" letter-spacing="2" fill="rgba(255,255,255,.4)"><text x="24" y="{H-28}">0</text><path d="M24 {H-20}h{mi10}" stroke="rgba(255,255,255,.5)"/><path d="M24 {H-26}v12M{24+mi10} {H-26}v12" stroke="rgba(255,255,255,.5)"/><text x="{24+mi10}" y="{H-28}" text-anchor="end">10 MI</text><text x="{W-24}" y="34" text-anchor="end">N ↑</text></g>
+{towns}
+</svg>'''
+    return f'''<section class="sec" id="map" aria-labelledby="map-h">
+  <div class="wrap">
+    {sec_head(n, "Project map", "Where we build.", '<p class="lead">Most of our work is in Collierville and Piperton. Tap a town to see projects there. Locations are shown by town only, never by address.</p>', "map-h")}
+    <div class="map-wrap" data-map>
+      <div><div class="pmap">{svg}</div><div class="legend-map"><span class="m">Most of our projects</span><span>Service area</span></div></div>
+      <div class="place" aria-live="polite"></div>
+    </div>
+  </div>
+  <script type="application/json" id="map-data">{json.dumps(cfgpl).replace("</", "<\\/")}</script>
+</section>'''
+
+def ga_snippet():
+    gid = SITECFG.get('ga_measurement_id', '').strip()
+    if not gid: return ''
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>\n'
+            f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{gid}");</script>\n')
+
+def privacy():
+    p = ''
+    gid = SITECFG.get('ga_measurement_id', '').strip()
+    ga = ('<h2>Analytics</h2><p>We use Google Analytics to understand how visitors use this site: which pages are viewed, roughly where visits come from, and which buttons are used (for example, tapping our phone number or the estimate button). Google Analytics uses cookies and collects information such as your browser, device and an approximate location. We do not send your name, phone number, project details or photos to Google Analytics. You can learn how Google uses this data at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">policies.google.com/technologies/partner-sites</a>, and you can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Google Analytics opt-out browser add-on</a>.</p>'
+          if gid else '<h2>Analytics</h2><p>This site does not currently use analytics or advertising trackers.</p>')
+    body = f'''<main id="main"><section class="phero plain"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Privacy</nav><h1 class="h-xl">Privacy policy</h1><p class="lead">Last updated {datetime.date.today().strftime("%B %-d, %Y")}.</p></div></section>
+<section class="sec"><div class="wrap faq" style="max-width:820px;font-size:17px">
+<h2>Who we are</h2><p>Southern Scapes LLC is a locally owned outdoor construction company serving Memphis and West Tennessee. Questions about this policy: call {TEL}.</p>
+<h2>What this site collects</h2><p>This site has no accounts or logins, and it does not store contact information on our servers.</p>
+<ul><li><b>Estimate requests</b> are submitted through our Jobber request form, which is hosted by Jobber. Jobber's privacy policy applies to what you enter there.</li>
+<li><b>The Project Studio</b> builds a project brief in your browser. It is only sent to us if you choose to text it, paste it into our estimate form, or share it yourself. Photos you add in the Studio stay on your device and are not uploaded.</li>
+<li><b>My Project Collection</b> (saved photos, materials and notes) is stored only in your own browser on your device. Clearing your browser data removes it.</li>
+<li><b>The free yard designer</b> is provided by a partner (aquihere). Its own privacy terms apply when you use it.</li></ul>
+{ga}
+<h2>Sharing</h2><p>We don't sell your information. We use what you send us to respond to you and to quote and complete your project.</p>
+<h2>Changes</h2><p>If this policy changes, we'll update the date at the top of this page.</p>
+</div></section></main>'''
+    write("privacy.html", head("Privacy Policy | Southern Scapes", "How the Southern Scapes website handles your information.", "privacy.html", p, BUSINESS) + header(p) + body + footer(p))
 
 def service(s):
     p = '../'
@@ -909,6 +993,7 @@ def work():
     <div class="pgrid" data-lightbox>{grid}</div>
   </div>
 </section>
+{map_section(p, "")}
 {final_cta("Ready to start yours?", p)}
 </main>
 '''
@@ -923,7 +1008,7 @@ def notfound():
     write("404.html", head("Page not found | Southern Scapes", "This page could not be found.", "404.html", p, BUSINESS, noindex=True) + header(p) + body + footer(p))
 
 def seo_files():
-    urls = [("", "1.0"), ("work.html", "0.8"), ("studio.html", "0.8"), ("materials.html", "0.7")] + [(f"services/{s['slug']}.html", "0.9") for s in SERV] + [(f"projects/{c['slug']}.html", "0.7") for c in CASES['cases']]
+    urls = [("", "1.0"), ("work.html", "0.8"), ("studio.html", "0.8"), ("materials.html", "0.7"), ("privacy.html", "0.2")] + [(f"services/{s['slug']}.html", "0.9") for s in SERV] + [(f"projects/{c['slug']}.html", "0.7") for c in CASES['cases']]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls) + '</urlset>\n'
     write("sitemap.xml", sm)
@@ -942,6 +1027,6 @@ if __name__ == '__main__':
         txt = "\n".join(open(os.path.join(HERE, "static", x)).read() for x in parts)
         open(os.path.join(OUT, a), "w").write(txt)
     for x in ("css/p2.css", "js/p2.js"): os.remove(os.path.join(OUT, x))
-    home(); work(); notfound(); materials(); studio(); case_pages(); seo_files()
+    home(); work(); notfound(); materials(); studio(); case_pages(); privacy(); seo_files()
     for s in SERV: service(s)
     print("built", OUT)

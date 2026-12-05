@@ -4,7 +4,7 @@
   var RM=w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE=w.matchMedia('(hover: hover) and (pointer: fine)').matches;
   w.dataLayer=w.dataLayer||[];
-  function track(ev,o){var x={event:ev};for(var k in o)x[k]=o[k];w.dataLayer.push(x)}
+  function track(ev,o){if(typeof w.gtag==='function'){w.gtag('event',ev,o||{})}else{var x={event:ev};for(var k in o)x[k]=o[k];w.dataLayer.push(x)}}
   w.ssTrack=track;
   function $(s,r){return (r||d).querySelector(s)}
   function $$(s,r){return [].slice.call((r||d).querySelectorAll(s))}
@@ -191,6 +191,23 @@
   if(svc)store('ss-interest',{svc:svc,name:d.body.dataset.serviceName,studio:d.body.dataset.studio});
   var pr=$('[data-personal]');
   if(pr){var it=store('ss-interest');if(it&&it.name){pr.innerHTML='Planning '+(/^[aeiou]/i.test(it.name)?'an ':'a ')+esc(it.name.toLowerCase())+' project? <a href="studio.html?type='+esc(it.studio)+'#s1">Pick up in the Project Studio →</a>';pr.hidden=false}}
+
+  /* ---------- project map ---------- */
+  var mp=$('[data-map]');
+  if(mp){
+    var MD=JSON.parse($('#map-data').textContent),panel=$('.place',mp),towns=$$('.town',mp);
+    function src(x){return x.indexOf('img/')===0?MD.p+(x==='img/hero.jpg'?'img/hero-700.webp':x==='img/wall-side.jpg'?'img/wall-side-700.webp':x):MD.cf+x}
+    function pick(t,user){
+      var pl=null;MD.places.forEach(function(x){if(x.town===t)pl=x});if(!pl)return;
+      towns.forEach(function(g){g.setAttribute('aria-pressed',g.dataset.town===t)});
+      var pics=pl.photos.length?'<div class="pics">'+pl.photos.slice(0,4).map(function(x){return '<img src="'+esc(src(x))+'" alt="Southern Scapes project in '+esc(pl.town)+'" loading="lazy">'}).join('')+'</div>':'';
+      var cs=pl.cases.map(function(c){return '<a class="link-arrow" href="'+MD.p+'projects/'+c+'.html">Case study: '+esc(MD.cases[c]||c)+' <span>→</span></a>'}).join('');
+      panel.innerHTML='<span class="eyebrow">'+(pl.main?'Most of our projects':'Service area')+'</span><h3>'+esc(pl.town+(pl.state?', '+pl.state:''))+'</h3><p>'+esc(pl.note)+'</p>'+pics+'<div class="links">'+cs+'<a class="link-arrow" href="'+MD.p+'studio.html#s1">Plan a project in '+esc(pl.town)+' <span>→</span></a></div>';
+      if(user)track('map_town',{town:t});
+    }
+    towns.forEach(function(g){g.addEventListener('click',function(){pick(g.dataset.town,true)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.town,true)}})});
+    pick('Piperton');
+  }
 
   /* ---------- microinteractions ---------- */
   if(FINE&&!RM){

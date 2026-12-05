@@ -1,0 +1,98 @@
+{
+  "_help": "Project map. Town-level markers only, never street addresses. 'main' towns get the large marker. Only list photos/case studies you know were in that town.",
+  "places": [
+    {
+      "town": "Collierville",
+      "lat": 35.042,
+      "lon": -89.6645,
+      "main": true,
+      "note": "Most of our projects are in and around Collierville.",
+      "photos": [],
+      "cases": [],
+      "label": "left"
+    },
+    {
+      "town": "Piperton",
+      "lat": 35.0459,
+      "lon": -89.6162,
+      "main": true,
+      "note": "Many of our wall and patio projects are in Piperton.",
+      "photos": [
+        "img/hero.jpg",
+        "img/wall-side.jpg"
+      ],
+      "cases": [
+        "piperton-retaining-wall-and-raised-patio"
+      ]
+    },
+    {
+      "town": "West Memphis",
+      "state": "AR",
+      "lat": 35.1465,
+      "lon": -90.1845,
+      "note": "Landscape project.",
+      "photos": [
+        "yi3pdigaocit8j9adxzsz4ef80xh"
+      ],
+      "cases": [],
+      "label": "left"
+    },
+    {
+      "town": "Memphis",
+      "lat": 35.1495,
+      "lon": -90.049,
+      "note": "Service area.",
+      "photos": [],
+      "cases": []
+    },
+    {
+      "town": "Germantown",
+      "lat": 35.0868,
+      "lon": -89.8101,
+      "note": "Service area.",
+      "photos": [],
+      "cases": [],
+      "label": "left"
+    },
+    {
+      "town": "Bartlett",
+      "lat": 35.2045,
+      "lon": -89.874,
+      "note": "Service area.",
+      "photos": [],
+      "cases": []
+    },
+    {
+      "town": "Cordova",
+      "lat": 35.1556,
+      "lon": -89.7762,
+      "note": "Service area.",
+      "photos": [],
+      "cases": []
+    },
+    {
+      "town": "Lakeland",
+      "lat": 35.2306,
+      "lon": -89.7406,
+      "note": "Service area.",
+      "photos": [],
+      "cases": []
+    },
+    {
+      "town": "Arlington",
+      "lat": 35.2962,
+      "lon": -89.6612,
+      "note": "Service area.",
+      "photos": [],
+      "cases": []
+    },
+    {
+      "town": "Eads",
+      "lat": 35.18,
+      "lon": -89.64,
+      "note": "Home base. Locally owned and operated.",
+      "photos": [],
+      "cases": []
+    }
+  ]
+}

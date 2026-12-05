@@ -1,0 +1,226 @@
+[
+ {
+  "n": 2,
+  "slug": "timber-retaining-wall",
+  "caption": "Timber retaining wall",
+  "category": "walls",
+  "w": 4032,
+  "h": 3024,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 3,
+  "slug": "flower-bed-stone-border",
+  "caption": "Flower bed with a natural stone border",
+  "category": "landscape",
+  "w": 4032,
+  "h": 3024,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 5,
+  "slug": "retaining-wall-build",
+  "caption": "Retaining wall build: block, drainage stone and fabric going in",
+  "category": "walls",
+  "w": 4284,
+  "h": 5712,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 7,
+  "slug": "boxwood-bed-stone-border",
+  "caption": "Boxwood bed with a stacked stone border",
+  "category": "landscape",
+  "w": 2856,
+  "h": 2142,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 9,
+  "slug": "flagstone-stepping-stones",
+  "caption": "Flagstone stepping stone path",
+  "category": "hardscape",
+  "w": 5712,
+  "h": 4284,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 10,
+  "slug": "dry-creek-bed-new-sod",
+  "caption": "River rock dry creek bed with new sod",
+  "category": "drainage",
+  "w": 5712,
+  "h": 4284,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 15,
+  "slug": "front-yard-landscape",
+  "caption": "Front yard landscape beds",
+  "category": "landscape",
+  "w": 2576,
+  "h": 1932,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 19,
+  "slug": "privacy-tree-planting",
+  "caption": "Privacy tree planting with fresh mulch beds",
+  "category": "landscape",
+  "w": 1600,
+  "h": 1200,
+  "sizes": [
+   700,
+   1200
+  ]
+ },
+ {
+  "n": 22,
+  "slug": "gray-paver-patio-charcoal-border",
+  "caption": "Gray paver patio with a charcoal border",
+  "category": "hardscape",
+  "w": 1920,
+  "h": 1440,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 23,
+  "slug": "front-bed-stone-border",
+  "caption": "Front bed with a stone border and ornamental grasses",
+  "category": "landscape",
+  "w": 1920,
+  "h": 1440,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 24,
+  "slug": "stacked-stone-wall",
+  "caption": "Stacked stone wall",
+  "category": "walls",
+  "w": 1932,
+  "h": 1932,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 27,
+  "slug": "courtyard-paver-patio",
+  "caption": "Courtyard paver patio with a charcoal soldier course border",
+  "category": "hardscape",
+  "w": 360,
+  "h": 480,
+  "sizes": [
+   360
+  ]
+ },
+ {
+  "n": 29,
+  "slug": "curved-paver-border-bed",
+  "caption": "Curved paver border around a landscape bed",
+  "category": "landscape",
+  "w": 1032,
+  "h": 762,
+  "sizes": [
+   700,
+   1032
+  ]
+ },
+ {
+  "n": 31,
+  "slug": "front-entry-paver-steps",
+  "caption": "Front entry paver walkway and steps",
+  "category": "hardscape",
+  "w": 360,
+  "h": 480,
+  "sizes": [
+   360
+  ]
+ },
+ {
+  "n": 33,
+  "slug": "paver-fire-pit-circle",
+  "caption": "Paver fire pit circle",
+  "category": "hardscape",
+  "w": 360,
+  "h": 480,
+  "sizes": [
+   360
+  ]
+ },
+ {
+  "n": 35,
+  "slug": "paver-patio-seat-wall",
+  "caption": "Paver patio with a seat wall",
+  "category": "hardscape",
+  "w": 1800,
+  "h": 2400,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 36,
+  "slug": "paver-walkway-new-sod",
+  "caption": "Paver walkway with new sod",
+  "category": "hardscape",
+  "w": 768,
+  "h": 1024,
+  "sizes": [
+   700,
+   768
+  ]
+ },
+ {
+  "n": 38,
+  "slug": "side-yard-paver-patio-turf",
+  "caption": "Side yard paver patio with artificial turf",
+  "category": "hardscape",
+  "w": 768,
+  "h": 1024,
+  "sizes": [
+   700,
+   768
+  ]
+ }
+]
