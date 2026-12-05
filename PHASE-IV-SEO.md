@@ -1,6 +1,6 @@
 # Southern Scapes — Phase IV: Search visibility log
 
-Status (2026-12-05): **on-site work built and tested; awaiting owner approval to publish.** Live site unchanged since Phase III (`df8a1bc`).
+Status (2026-12-05): **on-site work LIVE** (commit `8dc8799`, approved by Kyle). Verified on the live domain: new titles, old indexed URLs 200, `/services/` + favicon fixed, sitemap 12 URLs / 210 images, no broken images, preview removed. **IndexNow:** key file live, all 12 public URLs submitted to Bing/IndexNow (HTTP 200, 2026-12-05).
 Labels used below: **[Measured]** = observed directly, with source. **[Recommendation]** = my judgment. **[Needs Kyle]** = needs your account, answer or action.
 
 ---
@@ -196,14 +196,14 @@ Draft outreach (for approval, not sent):
 ## 10. 90-day plan
 | Window | I can do (with your OK) | You do |
 |---|---|---|
-| Days 1–30 | Publish Phase IV; add the Search Console file; submit the sitemap; request indexing; fix anything Search Console reports | Set up Search Console; fix GBP hours, categories, services and description; claim Bing, Apple and Facebook consistency; start asking every customer for a review |
+| Days 1–30 | ~~Publish Phase IV~~ (done); ~~IndexNow submission~~ (done; repeat after content changes); add the Search Console file; submit the sitemap; request indexing; fix anything Search Console reports | Set up Search Console; fix GBP hours, categories, services and description; claim Bing, Apple and Facebook consistency; start asking every customer for a review |
 | Days 31–60 | Build 2–3 approved town pages from real projects; expand the Piperton case study; add a second case study (the 6-photo wall build) | Houzz, Yelp, Nextdoor and BBB listings; verify the HomeAdvisor duplicates; contact suppliers and manufacturers; send project details for case studies |
 | Days 61–90 | Read Search Console: pages with impressions but low clicks get title/description rewrites; pages ranking 8–20 get content and internal-link help; Lighthouse re-check | Keep reviews and GBP posts steady; decide on chamber membership |
 
 No ranking timeline is guaranteed. Map rankings also depend heavily on how close the searcher is to the business, which no website change can alter.
 
 ## 11. Outstanding — needs Kyle
-1. Approve publishing Phase IV.
+1. ~~Approve publishing Phase IV.~~ Done 2026-12-05.
 2. Set up Search Console and send the verification file.
 3. Approve and make the Google Business Profile edits (hours first).
 4. Confirm real business hours.
