@@ -59,6 +59,7 @@
   d.addEventListener('click',function(e){
     var a=e.target.closest('a[data-track]');if(!a)return;
     var prm={link_location:a.dataset.loc||'',page_path:location.pathname};
+    if(window.ssTrack){window.ssTrack(a.dataset.track,prm);return}
     if(typeof window.gtag==='function')window.gtag('event',a.dataset.track,prm);else window.dataLayer.push(Object.assign({event:a.dataset.track},prm));
   });
 
@@ -71,7 +72,9 @@
   var RM=w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE=w.matchMedia('(hover: hover) and (pointer: fine)').matches;
   w.dataLayer=w.dataLayer||[];
-  function track(ev,o){if(typeof w.gtag==='function'){w.gtag('event',ev,o||{})}else{var x={event:ev};for(var k in o)x[k]=o[k];w.dataLayer.push(x)}}
+  function track(ev,o){gc(ev,o);if(typeof w.gtag==='function'){w.gtag('event',ev,o||{})}else{var x={event:ev};for(var k in o)x[k]=o[k];w.dataLayer.push(x)}}
+  var GC_KEEP={phone_click:'Phone tapped',estimate_click:'Estimate button',design_tool_click:'Yard designer opened',studio_send_intent:'Studio brief sent',studio_type:'Studio started',problem_select:'Not sure: problem picked',design_popup_view:'Designer popup shown',collection_save:'Saved item',map_town:'Map town tapped',client_login_click:'Client login'};
+  function gc(ev,o){try{if(!GC_KEEP[ev])return;var n=ev+(o&&o.method?'-'+o.method:o&&o.problem?'-'+o.problem:o&&o.town?'-'+o.town:'');var f=function(){w.goatcounter.count({path:n,title:GC_KEEP[ev],event:true})};if(w.goatcounter&&w.goatcounter.count)f();else setTimeout(function(){w.goatcounter&&w.goatcounter.count&&f()},1500)}catch(e){}}
   w.ssTrack=track;
   function $(s,r){return (r||d).querySelector(s)}
   function $$(s,r){return [].slice.call((r||d).querySelectorAll(s))}
