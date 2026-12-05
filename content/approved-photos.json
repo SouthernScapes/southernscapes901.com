@@ -393,5 +393,44 @@
   "sizes": [
    360
   ]
+ },
+ {
+  "n": 0,
+  "slug": "mat-fieldstone-1",
+  "caption": "Fieldstone / Stacked Stone",
+  "category": "material",
+  "w": 2576,
+  "h": 1932,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "mat-fieldstone-2",
+  "caption": "Fieldstone / Stacked Stone",
+  "category": "material",
+  "w": 1932,
+  "h": 2576,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "mat-fieldstone-3",
+  "caption": "Fieldstone / Stacked Stone",
+  "category": "material",
+  "w": 2576,
+  "h": 1932,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
  }
 ]
