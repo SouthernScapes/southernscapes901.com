@@ -97,7 +97,7 @@ Open Graph tags follow the titles and descriptions automatically.
 ## 4. On-site changes made (all built, tested, not yet live)
 1. **Service area:** 12 owner-confirmed towns (Memphis, Collierville, Germantown, Piperton, Eads, Cordova, Lakeland, Arlington, Bartlett, Oakland, Rossville, Olive Branch MS) in the footer, homepage FAQ, the "communities served" count and all structured data, each with the correct state. West Memphis stays only where there is a real project.
 2. **Location:** service-area business; town-level location (Eads, TN) only, no street address (owner decision).
-3. **Homepage H1:** "Expert landscaping, masonry & drainage…" → "Retaining walls, patios & drainage in Memphis, Tennessee". Same three lines on desktop, one line shorter on phones.
+3. **Homepage H1:** briefly changed to "Retaining walls, patios & drainage in Memphis, Tennessee"; **restored to the original "Expert landscaping, masonry & drainage in Memphis, Tennessee" at Kyle's request (2026-12-05).** The search title still leads with retaining walls.
 4. **Owner-confirmed services added to content:** retaining wall repair/replacement, commercial work, outdoor living areas, fire pits, water features, yard leveling, land clearing, erosion control.
 5. **14 new direct-answer FAQs**, all drawn from methods the site already documents (no invented credentials, prices or claims):
    - Retaining walls: block brands, why walls fail, commercial.
