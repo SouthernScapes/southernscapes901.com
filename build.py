@@ -646,7 +646,7 @@ def home():
 </main>
 <aside class="dpop" role="dialog" aria-labelledby="dpop-h" aria-modal="false" hidden>
   <button type="button" class="dpop-x" aria-label="Close">&times;</button>
-  <img src="{wpath('paver-patio-seat-wall', 700)}" alt="" loading="lazy">
+  <img src="{im('qqltpvgamkal5aixxf1d98fkd25r')}" alt="" loading="lazy">
   <div class="dpop-b"><span class="eyebrow">New · Free</span><h2 id="dpop-h">See your yard redesigned before we build it.</h2><p>Upload a photo and try new patios, walls and beds in minutes.</p>
   {tool("btn btn-gold", "Design My Yard Free", "popup")}<button type="button" class="dpop-later">Maybe later</button></div>
 </aside>
