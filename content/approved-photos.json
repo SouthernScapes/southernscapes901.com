@@ -222,5 +222,18 @@
    700,
    768
   ]
+ },
+ {
+  "n": 11,
+  "slug": "lakeside-excavation",
+  "caption": "Excavating along the water before a lakeside wall goes in",
+  "category": "excavation",
+  "w": 3024,
+  "h": 4032,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
  }
 ]

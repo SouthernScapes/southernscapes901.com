@@ -269,7 +269,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=8">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=9">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -335,7 +335,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=8" defer></script>{extra_js}
+<script src="{p}js/site.js?v=9" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -511,6 +511,27 @@ def not_sure_section(p):
   <script type="application/json" id="ns-data">{data}</script>
 </section>'''
 
+def story_section(p):
+    steps = [("01", "Dig", "Excavating along the water's edge down to firm ground, with room left for drainage.", "work:lakeside-excavation"),
+             ("02", "Build", "Block goes in course by course, with drainage stone and fabric right behind it.", "work:retaining-wall-build"),
+             ("03", "Drain", "Drain line is set in the trench so water has a way out.", "b1y2pbk2pqiplgafmepgyuy84rc8"),
+             ("04", "Finish", "Graded, capped and cleaned up. This wall in Piperton, one year later.", "img/hero.jpg")]
+    def src(x, w=1200):
+        if x.startswith('work:'): return p + wpath(x[5:], w)
+        if x == 'img/hero.jpg': return p + 'img/hero-1100.webp'
+        return im(x)
+    stack = ''.join(f'<img src="{src(s[3])}" alt="{e(s[2])}" loading="lazy" class="{"on" if i == 0 else ""}" data-i="{i}">' for i, s in enumerate(steps))
+    items = ''.join(f'<li data-i="{i}"><img class="m-only" src="{src(s[3], 700)}" alt="" loading="lazy"><span class="k">{s[0]}</span><h3>{s[1]}</h3><p>{e(s[2])}</p></li>' for i, s in enumerate(steps))
+    return f'''<section class="sec" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    {sec_head("04", "From raw ground to finished", "How a job comes together.", '<p class="lead">Real photos from Southern Scapes jobs, from the first dig to the finished wall. Photos are from different projects.</p>', "story-h")}
+    <div class="story" data-story>
+      <div class="story-stage" aria-hidden="true">{stack}<span class="story-n"><b>01</b> / 04</span></div>
+      <ol class="story-steps">{items}</ol>
+    </div>
+  </div>
+</section>'''
+
 def reviews_html():
     out = ''
     for i, r in enumerate(REVIEWS['reviews']):
@@ -605,9 +626,11 @@ def home():
 
 {anatomy_section(p)}
 
+{story_section(p)}
+
 <section class="sec" id="work" aria-labelledby="work-h">
   <div class="wrap">
-    {sec_head("04", "Featured work", "Craftsmanship you can see.", '<div><p class="lead" style="margin-bottom:20px">Real projects from around the Memphis area. Tap a photo to view it full screen, or bookmark it for your project.</p><a class="link-arrow" href="work.html">View the full portfolio <span>→</span></a></div>', "work-h")}
+    {sec_head("05", "Featured work", "Craftsmanship you can see.", '<div><p class="lead" style="margin-bottom:20px">Real projects from around the Memphis area. Tap a photo to view it full screen, or bookmark it for your project.</p><a class="link-arrow" href="work.html">View the full portfolio <span>→</span></a></div>', "work-h")}
     <div class="proj" data-lightbox>{proj}</div>
   </div>
 </section>
@@ -616,14 +639,14 @@ def home():
 
 <section class="sec char" id="reviews" aria-labelledby="rev-h">
   <div class="wrap">
-    {sec_head("05", "Client reviews", "Quality you can trust.", f'<div class="rating"><b>{REVIEWS["rating"]}</b><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><br><span style="color:rgba(255,255,255,.7);font-size:15px">Rating on Google</span></div></div>', "rev-h")}
+    {sec_head("06", "Client reviews", "Quality you can trust.", f'<div class="rating"><b>{REVIEWS["rating"]}</b><div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><br><span style="color:rgba(255,255,255,.7);font-size:15px">Rating on Google</span></div></div>', "rev-h")}
     <div class="quotes">{reviews_html()}</div>
   </div>
 </section>
 
 <section class="sec" id="process" aria-labelledby="proc-h">
   <div class="wrap">
-    {sec_head("06", "Our process", "Clear from the first call.", '<p class="lead">You\'ll know what\'s being built, how, and what it costs before any work starts.</p>', "proc-h")}
+    {sec_head("07", "Our process", "Clear from the first call.", '<p class="lead">You\'ll know what\'s being built, how, and what it costs before any work starts.</p>', "proc-h")}
     <ol class="process">
       <li class="rv"><h3>Request an estimate</h3><p>Send a request online or call {TEL}. Tell us about the project and the property.</p></li>
       <li class="rv d1"><h3>Site visit</h3><p>We walk the property, look at grade, drainage and soil, and talk through what you want.</p></li>
