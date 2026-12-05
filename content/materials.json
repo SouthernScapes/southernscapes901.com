@@ -18,16 +18,6 @@
       ]
     },
     {
-      "id": "large-block-stone",
-      "name": "Large Wall Block & Stone",
-      "brands": [],
-      "use": "Taller retaining walls and raised patios.",
-      "photos": [
-        "img/hero.jpg",
-        "img/wall-side.jpg"
-      ]
-    },
-    {
       "id": "pavers",
       "name": "Pavers",
       "brands": [
