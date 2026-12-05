@@ -269,7 +269,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=6">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=7">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -335,7 +335,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=6" defer></script>{extra_js}
+<script src="{p}js/site.js?v=7" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -576,6 +576,24 @@ def home():
   </div>
 </section>
 
+<section class="sec dark tool-big" id="design" aria-labelledby="tool-h">
+  <div class="wrap">
+    <div class="tb-grid">
+      <div class="rv">
+        <span class="eyebrow">Free yard designer</span>
+        <h2 class="h-xl" id="tool-h" style="margin:18px 0 22px">Design your dream outdoor space. <em>Free.</em></h2>
+        <p class="lead">Snap a photo of your yard and try new patios, walls, beds and stone on your actual space in minutes. Love a look? Send it to us and we'll quote it.</p>
+        <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">{tool("btn btn-gold tb-cta", "Design My Yard Free " + ARROW, "design_section")}<a class="btn btn-line" href="studio.html">Or plan it in the Project Studio</a></div>
+        <ol class="tb-steps"><li><b>01</b>Snap a photo</li><li><b>02</b>Try new looks</li><li><b>03</b>We build it</li></ol>
+      </div>
+      <a class="tb-vis rv d1" href="{DES}" target="_blank" rel="noopener" data-track="design_tool_click" data-loc="design_visual" aria-label="Open the free yard designer">
+        <img src="{wpath('gray-paver-patio-charcoal-border', 1200)}" srcset="{wsrcset('gray-paver-patio-charcoal-border')}" sizes="(max-width:900px) 100vw, 50vw" alt="Paver patio built by Southern Scapes" loading="lazy">
+        <span class="tb-tag">Your yard here <i>→</i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 {not_sure_section(p)}
 
 <section class="sec" id="services" aria-labelledby="svc-h">
@@ -594,21 +612,7 @@ def home():
   </div>
 </section>
 
-<section class="sec lime" aria-labelledby="tool-h">
-  <div class="wrap tool">
-    <div class="rv">
-      <span class="eyebrow">Plan before you call</span>
-      <h2 class="h-l" id="tool-h" style="margin-top:18px">See it before we build it.</h2>
-      <p class="lead" style="margin:22px 0 30px">Try designs on a photo of your own yard, or build a full project brief in the Project Studio: type, materials, size, conditions and budget, in a few minutes.</p>
-      <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px">{tool("btn btn-forest", "Design Your Yard Free " + ARROW, "tool_section")}<a class="btn btn-line-dk" href="studio.html">Open the Project Studio</a></div>
-    </div>
-    <ol class="steps rv d1">
-      <li><div><b>Snap a photo</b><span>Stand back far enough to get the whole area in frame.</span></div></li>
-      <li><div><b>Try new looks</b><span>Explore designs on your actual yard. No cost, no commitment.</span></div></li>
-      <li><div><b>Get it built</b><span>Send us your favorite and we'll make it real.</span></div></li>
-    </ol>
-  </div>
-</section>
+
 
 <section class="sec char" id="reviews" aria-labelledby="rev-h">
   <div class="wrap">
@@ -640,6 +644,12 @@ def home():
 
 {final_cta("Outdoor construction without compromise.", p)}
 </main>
+<aside class="dpop" role="dialog" aria-labelledby="dpop-h" aria-modal="false" hidden>
+  <button type="button" class="dpop-x" aria-label="Close">&times;</button>
+  <img src="{wpath('paver-patio-seat-wall', 700)}" alt="" loading="lazy">
+  <div class="dpop-b"><span class="eyebrow">New · Free</span><h2 id="dpop-h">See your yard redesigned before we build it.</h2><p>Upload a photo and try new patios, walls and beds in minutes.</p>
+  {tool("btn btn-gold", "Design My Yard Free", "popup")}<button type="button" class="dpop-later">Maybe later</button></div>
+</aside>
 '''
     pre = '<link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-700.webp 700w, img/hero-1100.webp 1100w, img/hero-1800.webp 1800w" imagesizes="100vw" fetchpriority="high">\n'
     write("index.html", head("Southern Scapes | Retaining Walls, Hardscaping & Drainage in Memphis, TN",
