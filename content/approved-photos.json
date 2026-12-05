@@ -484,5 +484,53 @@
    1200,
    1800
   ]
+ },
+ {
+  "n": 0,
+  "slug": "mat-mulch-1",
+  "caption": "Mulch",
+  "category": "material",
+  "w": 360,
+  "h": 480,
+  "sizes": [
+   360
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "mat-mulch-2",
+  "caption": "Mulch",
+  "category": "material",
+  "w": 1182,
+  "h": 665,
+  "sizes": [
+   700,
+   1182
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "mat-mulch-3",
+  "caption": "Mulch",
+  "category": "material",
+  "w": 1032,
+  "h": 762,
+  "sizes": [
+   700,
+   1032
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "mat-mulch-4",
+  "caption": "Mulch",
+  "category": "material",
+  "w": 2400,
+  "h": 1800,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
  }
 ]
