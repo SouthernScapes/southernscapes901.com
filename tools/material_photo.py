@@ -7,7 +7,9 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 mid, src = sys.argv[1], sys.argv[2]
 M = json.load(open(f'{HERE}/content/materials.json'))
 mat = next(m for m in M['materials'] if m['id'] == mid)
-n = sum(1 for f in os.listdir(f'{HERE}/static/img/work') if f.startswith(f'mat-{mid}-')) // 3 + 1
+_used = {a['slug'] for a in json.load(open(f'{HERE}/content/approved-photos.json'))}
+n = 1
+while f'mat-{mid}-{n}' in _used: n += 1
 slug = f'mat-{mid}-{n}'
 im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')          # re-encode = location/metadata stripped
 W, H = im.size; sizes = []

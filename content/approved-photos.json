@@ -325,5 +325,62 @@
    1200,
    1800
   ]
+ },
+ {
+  "n": 0,
+  "slug": "mat-pavers-1",
+  "caption": "Pavers",
+  "category": "material",
+  "w": 768,
+  "h": 1024,
+  "sizes": [
+   700,
+   768
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "mat-pavers-2",
+  "caption": "Pavers",
+  "category": "material",
+  "w": 768,
+  "h": 1024,
+  "sizes": [
+   700,
+   768
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "mat-pavers-3",
+  "caption": "Pavers",
+  "category": "material",
+  "w": 360,
+  "h": 480,
+  "sizes": [
+   360
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "mat-pavers-4",
+  "caption": "Pavers",
+  "category": "material",
+  "w": 360,
+  "h": 480,
+  "sizes": [
+   360
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "mat-pavers-5",
+  "caption": "Pavers",
+  "category": "material",
+  "w": 640,
+  "h": 359,
+  "sizes": [
+   640
+  ]
  }
 ]

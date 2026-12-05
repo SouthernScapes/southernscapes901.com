@@ -698,7 +698,7 @@ def materials():
         else:
             sw = f'<div class="sw sw-empty"><span>{e(m["name"])}</span><small>Ask to see samples</small></div>'
         brands = f'<p class="brands">{" · ".join(e(x) for x in m["brands"])}</p>' if m.get('brands') else ''
-        seen = (f'<div class="seen" aria-label="Project photos">' + ''.join(f'<img src="{ph_src(x)}" alt="" loading="lazy">' for x in ph[1:4]) + '</div>') if len(ph) > 1 else ''
+        seen = (f'<div class="seen" aria-label="Project photos">' + ''.join(f'<img src="{ph_src(x)}" alt="" loading="lazy">' for x in ph[1:9]) + '</div>') if len(ph) > 1 else ''
         cards += f'''<article class="mat rv" data-mat="{m['id']}" data-name="{e(m['name'])}">
   {sw}
   <div class="bd"><h3>{e(m['name'])}</h3>{brands}
