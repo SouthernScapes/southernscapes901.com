@@ -248,5 +248,82 @@
    1200,
    1800
   ]
+ },
+ {
+  "n": 0,
+  "slug": "build-step-1",
+  "caption": "Build step 1",
+  "category": "story",
+  "w": 2576,
+  "h": 1932,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "build-step-2",
+  "caption": "Build step 2",
+  "category": "story",
+  "w": 1932,
+  "h": 2576,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "build-step-3",
+  "caption": "Build step 3",
+  "category": "story",
+  "w": 2576,
+  "h": 1932,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "build-step-4",
+  "caption": "Build step 4",
+  "category": "story",
+  "w": 1560,
+  "h": 1170,
+  "sizes": [
+   700,
+   1200,
+   1560
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "build-step-5",
+  "caption": "Build step 5",
+  "category": "story",
+  "w": 1170,
+  "h": 1560,
+  "sizes": [
+   700,
+   1170
+  ]
+ },
+ {
+  "n": 0,
+  "slug": "build-step-6",
+  "caption": "Build step 6",
+  "category": "story",
+  "w": 1932,
+  "h": 2576,
+  "sizes": [
+   700,
+   1200,
+   1800
+  ]
  }
 ]

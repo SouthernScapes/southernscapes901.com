@@ -394,3 +394,4 @@
 .sw-empty span{font:700 26px var(--display);font-stretch:112%}
 .sw-empty small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze-lt)}
 .mat .acts button{flex:0 0 auto;padding:12px 22px}
+.story-stage{aspect-ratio:1/1}

@@ -269,7 +269,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=11">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=12">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -335,7 +335,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=11" defer></script>{extra_js}
+<script src="{p}js/site.js?v=12" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -512,10 +512,12 @@ def not_sure_section(p):
 </section>'''
 
 def story_section(p):
-    steps = [("01", "Dig", "Excavating along the water's edge down to firm ground, with room left for drainage.", "work:lakeside-excavation"),
-             ("02", "Build", "Block goes in course by course, with drainage stone and fabric right behind it.", "work:retaining-wall-build"),
-             ("03", "Drain", "Drain line is set in the trench so water has a way out.", "b1y2pbk2pqiplgafmepgyuy84rc8"),
-             ("04", "Finish", "Graded, capped and cleaned up. This wall in Piperton, one year later.", "img/hero.jpg")]
+    steps = [("01", "Dig", "We excavate along the patio down to firm ground and cut room for the base and drainage.", "work:build-step-1"),
+             ("02", "Base", "Gravel base goes in and gets compacted, set to a string line so the wall starts level.", "work:build-step-2"),
+             ("03", "First courses + drainage", "The first courses go down with drainage stone, fabric and drain pipe behind the block.", "work:build-step-3"),
+             ("04", "Wall going up", "Course by course, the wall rises along the patio edge.", "work:build-step-4"),
+             ("05", "Steps", "Natural stone steps are set right into the wall for access to the patio.", "work:build-step-5"),
+             ("06", "Finished", "Caps on, beds planted and mulched, and new sod laid.", "work:build-step-6")]
     def src(x, w=1200):
         if x.startswith('work:'): return p + wpath(x[5:], w)
         if x == 'img/hero.jpg': return p + 'img/hero-1100.webp'
@@ -524,9 +526,9 @@ def story_section(p):
     items = ''.join(f'<li data-i="{i}"><img class="m-only" src="{src(s[3], 700)}" alt="" loading="lazy"><span class="k">{s[0]}</span><h3>{s[1]}</h3><p>{e(s[2])}</p></li>' for i, s in enumerate(steps))
     return f'''<section class="sec" id="story" aria-labelledby="story-h">
   <div class="wrap">
-    {sec_head("04", "From raw ground to finished", "How a job comes together.", '<p class="lead">Real photos from Southern Scapes jobs, from the first dig to the finished wall. Photos are from different projects.</p>', "story-h")}
+    {sec_head("04", "From raw ground to finished", "How a job comes together.", '<p class="lead">One Southern Scapes job, start to finish. Real photos from the first dig to the finished wall.</p>', "story-h")}
     <div class="story" data-story>
-      <div class="story-stage" aria-hidden="true">{stack}<span class="story-n"><b>01</b> / 04</span></div>
+      <div class="story-stage" aria-hidden="true">{stack}<span class="story-n"><b>01</b> / 06</span></div>
       <ol class="story-steps">{items}</ol>
     </div>
   </div>
