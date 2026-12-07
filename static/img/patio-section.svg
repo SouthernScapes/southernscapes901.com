@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" role="img" aria-label="Cross-section of a paver patio showing pavers, polymeric sand joints, a #8 or #10 stone bedding layer, an open-graded clean stone base, geotextile fabric, compacted subgrade, edge restraint and slope away from the house">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" role="img" aria-label="Cross-section of a paver patio showing pavers, polymeric sand joints, a #8 or #10 stone bedding layer, an open-graded clean stone base, geotextile fabric, compacted subgrade, a mortar edge restraint and slope away from the house">
   <defs>
     <pattern id="psoil" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#7d6243"/><circle cx="7" cy="9" r="1.3" fill="#6a5236"/><circle cx="17" cy="18" r="1.1" fill="#6a5236"/></pattern>
     <pattern id="ptop" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#9a7a55"/><circle cx="5" cy="6" r="1.4" fill="#86683f"/><circle cx="16" cy="15" r="1.2" fill="#86683f"/></pattern>
     <pattern id="pbase" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#5f5c55"/><path d="M1.5 2.5l4.5-1.2 2.6 3.4-1.6 3.6-4.6.4-1.6-3.2z" fill="#c9c5bb" stroke="#8a867d" stroke-width=".6"/><path d="M10.5 1.2l4.8.6 1.6 3.8-3 2.6-4-1.2-.6-3.4z" fill="#d3cfc6" stroke="#8a867d" stroke-width=".6"/><path d="M3 10.6l4.2-.8 2.4 3.6-1.8 3.4-4.4-.2-1.4-3.4z" fill="#d6d2c9" stroke="#8a867d" stroke-width=".6"/><path d="M11.4 10.2l4.6.4 1.2 3.8-2.8 2.8-3.8-1-1-3.6z" fill="#c4c0b6" stroke="#8a867d" stroke-width=".6"/></pattern>
     <pattern id="psand" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="#8d8a83"/><path d="M.6 1.2l1.8-.6 1 1.4-.9 1.4-1.6-.3z" fill="#d2cec5"/><path d="M4.4 .6l1.9.2.7 1.6-1.2 1-1.6-.5z" fill="#c2beb4"/><path d="M2.2 3.6l1.7-.3.9 1.5-1 1-1.5-.4z" fill="#cdc9bf"/><path d="M5.8 3.4l1.6.4.3 1.6-1.4.5-1-.9z" fill="#d8d4cb"/></pattern>
     <pattern id="brick" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#9a4a35"/><path d="M0 .5H40M0 10.5H40M20 0V10M0 10V20M40 10V20" stroke="#d9cfc3" stroke-width="1.5"/></pattern>
+    <pattern id="pmortar" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#bdb9b0"/><circle cx="2" cy="3" r=".7" fill="#a29e95"/><circle cx="6" cy="6" r=".6" fill="#d2cec6"/></pattern>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4d2b"/></marker>
   </defs>
   <rect width="660" height="400" fill="#fbfaf6"/>
@@ -27,8 +28,7 @@
   <g stroke="#e3cf9f" stroke-width="4"><path d="M110 150V178M160 150V178M210 150V178M260 150V178M310 150V178M360 150V178M410 150V178M460 150V178M510 150V178"/></g>
   <rect x="510" y="150" width="50" height="28" fill="#4a4844"/>
   <!-- edge restraint -->
-  <path d="M560 146 H572 V182 H600 V190 H560 Z" fill="#222"/>
-  <path d="M586 190 V244" stroke="#555" stroke-width="5" stroke-linecap="round"/>
+  <path d="M560 152 L566 152 L600 190 L560 190 Z" fill="url(#pmortar)" stroke="#8d8a82" stroke-width="1.2"/>
   <!-- slope arrow -->
   <path d="M90 112 L420 128" stroke="#1f4d2b" stroke-width="3" marker-end="url(#arr)"/>
   <g font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" fill="#1b1f1c">

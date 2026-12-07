@@ -141,7 +141,7 @@ PATIO_LEGEND = [("Pavers", "Laid tight in your pattern and border."),
  ("Open-graded clean stone base", "Clean stone with no fines, compacted. Water drains down through it instead of sitting under the patio, and it won't pump or wash out."),
  ("Geotextile fabric", "Separates the base from the soil so it stays firm."),
  ("Compacted subgrade", "Native soil excavated and compacted."),
- ("Edge restraint", "Holds the border so pavers can't spread."),
+ ("Mortar edge restraint", "A sloped mortar collar along the border pavers, set on the base. It holds the edge so pavers can't spread, with no plastic edging or spikes."),
  ("Slope away from the house", "Built-in fall so rain runs off, away from your foundation.")]
 
 def legend(items):
