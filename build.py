@@ -330,6 +330,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
     if ogimg.startswith('/'): ogimg = SITE + ogimg
     ld.page = (SITE + "/" + path, title, desc, ogimg) if not noindex else None
     canon = '<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">'
+    ovh = ' class="ovh"' if (path in ('', 'index.html') or path.startswith(('services/', 'projects/'))) else ''
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -351,11 +352,11 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <script>document.documentElement.className+=" js"</script>
 <link rel="preload" href="{p}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=17">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=18">
 {ga_snippet()}
 {ld(schema)}
 </head>
-<body{body}>
+<body{ovh}{body}>
 <a class="skip" href="#main">Skip to content</a>
 '''
 
@@ -364,7 +365,7 @@ def header(p):
     msubs = ''.join(f'<a href="{p}services/{s["slug"]}.html">{e(s["name"])}</a>' for s in SERV)
     return f'''<header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="{p}index.html" aria-label="Southern Scapes LLC home"><img src="{LOGO}" alt="Southern Scapes LLC" width="120" height="54"></a>
+    <a class="brand" href="{p}index.html" aria-label="Southern Scapes LLC home"><img src="{LOGO}" alt="Southern Scapes LLC" width="120" height="54"><img class="logo-w" src="/img/logo-white.webp" alt="" width="120" height="54" aria-hidden="true"></a>
     <nav aria-label="Main">
       <ul class="menu">
         <li class="has-sub"><a href="{p}index.html#services">Services</a><ul class="sub">{subs}</ul></li>
@@ -417,7 +418,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=17" defer></script>{extra_js}
+<script src="{p}js/site.js?v=18" defer></script>{extra_js}
 </body>
 </html>
 '''

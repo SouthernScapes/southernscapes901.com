@@ -407,3 +407,24 @@ p,.lead{text-wrap:pretty}
 .st-prog a.done{background-image:linear-gradient(var(--forest),var(--forest))}
 .st-prog a.cur{background-image:linear-gradient(var(--bronze),var(--bronze))}
 .cs-grid h2{color:var(--bronze-tx)}
+/* transparent header over the hero photo (home, services, case studies); solid once past the hero */
+.brand{position:relative}
+.brand .logo-w{display:none}
+.ovh .site-header{position:fixed;left:0;right:0;top:0;transition:background-color .35s,box-shadow .35s,border-color .35s,backdrop-filter .35s}
+.ovh .site-header:not(.solid){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-bottom-color:transparent}
+.ovh .site-header:not(.solid) .brand img:not(.logo-w){visibility:hidden}
+.ovh .site-header:not(.solid) .brand .logo-w{display:block;position:absolute;left:0;top:50%;transform:translateY(-50%);mix-blend-mode:normal;filter:drop-shadow(0 1px 4px rgba(0,0,0,.55))}
+.ovh .site-header:not(.solid) .menu>li>a:not(.btn),.ovh .site-header:not(.solid) .menu .tel,.ovh .site-header:not(.solid) .saved-btn{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.ovh .site-header:not(.solid) .saved-btn{border-color:transparent}
+.ovh .site-header:not(.solid) .burger span{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.ovh .site-header:not(.solid) .btn-forest{background:var(--bronze);color:#151715}
+.ovh.menu-open .site-header{background:var(--off)}
+.ovh.menu-open .site-header .brand img:not(.logo-w){visibility:visible}
+.ovh.menu-open .site-header .brand .logo-w{display:none}
+.ovh.menu-open .site-header .burger span{background:var(--ink);box-shadow:none}
+.ovh.menu-open .site-header .saved-btn{color:var(--ink);text-shadow:none}
+/* outlines off in the home hero */
+.hero .chip,.hero .btn,.hero .hero-foot,.hero .prev,.hero .next{border-color:transparent}
+/* phone bottom bar: see-through */
+.mbar{background:transparent;box-shadow:none}
+.mbar .btn-line{border-color:transparent;background:rgba(21,23,21,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff}
