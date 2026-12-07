@@ -817,9 +817,13 @@ body:not(:has(.endcap)) .site-footer{background:linear-gradient(180deg,rgba(14,2
 .lb.single .prev,.lb.single .next{display:none}
 .lb img[src*="-section.svg"]{background:#fbfaf6;width:min(1400px,100%);max-height:calc(100vh - 120px)}
 @media (max-width:899px){.lb.diag{padding:64px 0 24px}.lb.diag figure{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;align-items:flex-start}.lb.diag img{width:900px!important;max-width:none;max-height:none}.lb.diag figcaption{padding:0 16px;align-self:stretch;text-align:left}}
-/* detailed construction diagrams: full width of the section, heading above */
-.build{grid-template-columns:1fr}
-.build>div:first-child{max-width:760px}
-@media (min-width:900px){.build .diagram .legend{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:1200px){.build .diagram .legend{grid-template-columns:repeat(4,1fr)}}
 .diag-hint{top:8px;bottom:auto}
+
+/* detailed wall in the homepage build animation: exploded spacing for the wider drawing */
+.anat.exploded [data-part=cap]{transform:translate(0,-34px)}
+.anat.exploded [data-part=blocks]{transform:translate(-90px,-8px)}
+.anat.exploded [data-part=geogrid]{transform:translate(70px,-20px)}
+.anat.exploded [data-part=aggregate]{transform:translate(40px,0)}
+.anat.exploded [data-part=fabric]{transform:translate(70px,0)}
+.anat.exploded [data-part=pipe]{transform:translate(30px,50px)}
+.anat.exploded [data-part=backfill]{transform:translate(60px,0)}
