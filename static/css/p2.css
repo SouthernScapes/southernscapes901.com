@@ -448,3 +448,8 @@ p,.lead{text-wrap:pretty}
 .endcap .site-footer{background:transparent;position:relative;z-index:2}
 /* pages without the closing band: same photo behind the footer */
 body:not(:has(.endcap)) .site-footer{background:linear-gradient(180deg,rgba(14,20,16,.80),rgba(14,20,16,.9)),url(/img/wall-side-1100.webp) center/cover no-repeat}
+/* hero fills the screen under the transparent header and fades into the next section */
+.ovh .hero{min-height:100svh}
+.hero::after{background:linear-gradient(180deg,rgba(15,18,16,0) 72%,rgb(15,18,16) 100%),linear-gradient(180deg,rgba(15,18,16,.15) 0%,rgba(15,18,16,.35) 45%,rgba(15,18,16,.86) 100%),linear-gradient(90deg,rgba(15,18,16,.66),rgba(15,18,16,.18) 62%,rgba(15,18,16,0) 85%)}
+.intro-photo{background:rgb(15,18,16)}
+.intro-photo::before{background:linear-gradient(180deg,rgb(15,18,16) 0,rgba(15,18,16,.82) 260px,rgba(15,18,16,.86) 100%)}
