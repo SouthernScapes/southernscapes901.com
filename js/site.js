@@ -2,7 +2,8 @@
   var d=document,root=d.documentElement;
   // header state on scroll
   var hdr=d.querySelector('.site-header');
-  function onScroll(){hdr&&hdr.classList.toggle('scrolled',window.scrollY>12)}
+  var ovh=d.body.classList.contains('ovh'),heroEl=d.querySelector('.hero,.phero,.cs-hero');
+  function onScroll(){if(!hdr)return;hdr.classList.toggle('scrolled',window.scrollY>12);if(ovh){var lim=heroEl?Math.max(12,heroEl.offsetTop+heroEl.offsetHeight-hdr.offsetHeight-8):12;hdr.classList.toggle('solid',window.scrollY>lim)}}
   onScroll();window.addEventListener('scroll',onScroll,{passive:true});
 
   // mobile menu
