@@ -19,7 +19,6 @@
 <path d="M0 606 C200 602 420 611 640 604 S860 609 900 606" stroke="#5a4026" stroke-width="1" fill="none" opacity=".6"/>
 <path d="M0 628 C200 624 420 633 640 626 S860 631 900 628" stroke="#5a4026" stroke-width="1" fill="none" opacity=".6"/>
 <polygon points="0,498 262,498 262,556 0,556" fill="url(#native)"/>
-<rect x="0" y="482" width="262" height="16" fill="url(#topsoil)"/>
 <polygon points="700,556 800,262 900,262 900,556" fill="url(#retained)"/>
 <path d="M795 300 C840 295 860 304 900 298" stroke="#6f5134" stroke-width="1" fill="none" opacity=".5"/>
 <path d="M778 350 C840 345 860 354 900 348" stroke="#6f5134" stroke-width="1" fill="none" opacity=".5"/>
@@ -41,6 +40,7 @@
 <path d="M486 292 L790 292" stroke="#8b704d" stroke-width=".8" stroke-dasharray="3 4" opacity=".8"/>
 <path d="M494 270 L797 270" stroke="#8b704d" stroke-width=".8" stroke-dasharray="3 4" opacity=".8"/>
 <path d="M700 556 L800 262" stroke="#4b3622" stroke-width="1.6" stroke-dasharray="8 5"/>
+<path d="M232 559 H470" stroke="#4b3622" stroke-width="5" stroke-dasharray="2 5" opacity=".7"/>
 <rect x="248" y="520" width="202" height="36" fill="url(#pad)" stroke="#6f6b62" stroke-width="1"/>
 <path d="M254 526 l6 0" stroke="#6f6b62" stroke-width=".7" opacity=".6"/>
 <path d="M268 526 l6 0" stroke="#6f6b62" stroke-width=".7" opacity=".6"/>
@@ -191,43 +191,44 @@
 <path d="M653 277 v6" stroke="#d48a2a" stroke-width="1.2"/>
 <path d="M662 277 v6" stroke="#d48a2a" stroke-width="1.2"/>
 <path d="M671 277 v6" stroke="#d48a2a" stroke-width="1.2"/>
-<g><rect x="262" y="480" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
+<g class="course"><rect x="262" y="480" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
 <path d="M262 482 q3 6 -1 12 q4 7 0 13 q3 6 1 11" stroke="#6f6b64" stroke-width="1.2" fill="none"/>
 <rect x="262" y="480" width="7" height="40" fill="#7d7973" opacity=".35"/>
 <rect x="292" y="487" width="56" height="26" rx="3" fill="url(#core)" stroke="#5f5c56" stroke-width="1"/>
 <rect x="366" y="520" width="10" height="4" fill="#77736c"/></g>
-<g><rect x="270" y="440" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
+<g class="course"><rect x="270" y="440" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
 <path d="M270 442 q3 6 -1 12 q4 7 0 13 q3 6 1 11" stroke="#6f6b64" stroke-width="1.2" fill="none"/>
 <rect x="270" y="440" width="7" height="40" fill="#7d7973" opacity=".35"/>
 <rect x="300" y="447" width="56" height="26" rx="3" fill="url(#core)" stroke="#5f5c56" stroke-width="1"/>
 <rect x="374" y="480" width="10" height="4" fill="#77736c"/></g>
-<g><rect x="278" y="400" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
+<g class="course"><rect x="278" y="400" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
 <path d="M278 402 q3 6 -1 12 q4 7 0 13 q3 6 1 11" stroke="#6f6b64" stroke-width="1.2" fill="none"/>
 <rect x="278" y="400" width="7" height="40" fill="#7d7973" opacity=".35"/>
 <rect x="308" y="407" width="56" height="26" rx="3" fill="url(#core)" stroke="#5f5c56" stroke-width="1"/>
 <rect x="382" y="440" width="10" height="4" fill="#77736c"/></g>
-<g><rect x="286" y="360" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
+<g class="course"><rect x="286" y="360" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
 <path d="M286 362 q3 6 -1 12 q4 7 0 13 q3 6 1 11" stroke="#6f6b64" stroke-width="1.2" fill="none"/>
 <rect x="286" y="360" width="7" height="40" fill="#7d7973" opacity=".35"/>
 <rect x="316" y="367" width="56" height="26" rx="3" fill="url(#core)" stroke="#5f5c56" stroke-width="1"/>
 <rect x="390" y="400" width="10" height="4" fill="#77736c"/></g>
-<g><rect x="294" y="320" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
+<g class="course"><rect x="294" y="320" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
 <path d="M294 322 q3 6 -1 12 q4 7 0 13 q3 6 1 11" stroke="#6f6b64" stroke-width="1.2" fill="none"/>
 <rect x="294" y="320" width="7" height="40" fill="#7d7973" opacity=".35"/>
 <rect x="324" y="327" width="56" height="26" rx="3" fill="url(#core)" stroke="#5f5c56" stroke-width="1"/>
 <rect x="398" y="360" width="10" height="4" fill="#77736c"/></g>
-<g><rect x="302" y="280" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
+<g class="course"><rect x="302" y="280" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
 <path d="M302 282 q3 6 -1 12 q4 7 0 13 q3 6 1 11" stroke="#6f6b64" stroke-width="1.2" fill="none"/>
 <rect x="302" y="280" width="7" height="40" fill="#7d7973" opacity=".35"/>
 <rect x="332" y="287" width="56" height="26" rx="3" fill="url(#core)" stroke="#5f5c56" stroke-width="1"/>
 <rect x="406" y="320" width="10" height="4" fill="#77736c"/></g>
-<g><rect x="310" y="240" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
+<g class="course"><rect x="310" y="240" width="118" height="40" rx="2" fill="url(#blk)" stroke="#5f5c56" stroke-width="1.6"/>
 <path d="M310 242 q3 6 -1 12 q4 7 0 13 q3 6 1 11" stroke="#6f6b64" stroke-width="1.2" fill="none"/>
 <rect x="310" y="240" width="7" height="40" fill="#7d7973" opacity=".35"/>
 <rect x="340" y="247" width="56" height="26" rx="3" fill="url(#core)" stroke="#5f5c56" stroke-width="1"/>
 <rect x="414" y="280" width="10" height="4" fill="#77736c"/></g>
 <rect x="302" y="222" width="132" height="18" rx="2" fill="url(#cap)" stroke="#5f5c56" stroke-width="1.6"/>
 <path d="M314 240.5 H420" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="10 6"/>
+<rect x="0" y="482" width="262" height="16" fill="url(#topsoil)"/>
 <polygon points="434,242 900,234 900,262 434,262" fill="url(#topsoil)"/>
 <path d="M434 242 Q494 248 554 240 T900 234" stroke="#3d7a35" stroke-width="5" fill="none"/>
 <path d="M0 482 H262" stroke="#3d7a35" stroke-width="5"/>

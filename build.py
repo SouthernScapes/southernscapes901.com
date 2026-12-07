@@ -352,7 +352,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <script>document.documentElement.className+=" js"</script>
 <link rel="preload" href="{p}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=25">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=27">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -418,7 +418,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Request a Consultation", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=25" defer></script>{extra_js}
+<script src="{p}js/site.js?v=27" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -610,7 +610,7 @@ def anatomy_section(p):
     {sec_head("03", "Construction anatomy", "What you don't see matters most.", '<p class="lead">Scroll to build a retaining wall layer by layer. Tap any part to see what it does, and what happens when it gets skipped.</p>', "anat-h")}
     <div class="anat-wrap">
       <div class="anat-stage">
-        <div class="anat-card">{anat_svg()}</div>
+        <div class="anat-card">{open(os.path.join(HERE, 'content', 'wall-anat.svg')).read()}</div>
         <div class="anat-tools"><button type="button" data-explode aria-pressed="false">Exploded view</button></div>
         <div class="anat-info" aria-live="polite"></div>
         <div class="parts" aria-label="Wall components">{parts_btns}</div>
