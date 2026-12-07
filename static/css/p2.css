@@ -453,3 +453,10 @@ body:not(:has(.endcap)) .site-footer{background:linear-gradient(180deg,rgba(14,2
 .hero::after{background:linear-gradient(180deg,rgba(15,18,16,0) 72%,rgb(15,18,16) 100%),linear-gradient(180deg,rgba(15,18,16,.15) 0%,rgba(15,18,16,.35) 45%,rgba(15,18,16,.86) 100%),linear-gradient(90deg,rgba(15,18,16,.66),rgba(15,18,16,.18) 62%,rgba(15,18,16,0) 85%)}
 .intro-photo{background:rgb(15,18,16)}
 .intro-photo::before{background:linear-gradient(180deg,rgb(15,18,16) 0,rgba(15,18,16,.82) 260px,rgba(15,18,16,.86) 100%)}
+/* construction diagrams open full screen */
+.diag-zoom{position:relative}
+.diag-zoom figure{margin:0;cursor:zoom-in}
+.diag-hint{position:absolute;right:8px;bottom:8px;background:rgba(21,23,21,.78);color:#fff;font-size:11px;font-weight:600;letter-spacing:.04em;padding:5px 9px;pointer-events:none}
+.lb.single .prev,.lb.single .next{display:none}
+.lb img[src*="-section.svg"]{background:#fbfaf6;width:min(1400px,100%);max-height:calc(100vh - 120px)}
+@media (max-width:899px){.lb.diag{padding:64px 0 24px}.lb.diag figure{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;align-items:flex-start}.lb.diag img{width:900px!important;max-width:none;max-height:none}.lb.diag figcaption{padding:0 16px;align-self:stretch;text-align:left}}

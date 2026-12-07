@@ -148,8 +148,8 @@ def legend(items):
     return '<ol class="legend">' + ''.join(f'<li><span><b>{e(a)}</b>{e(b)}</span></li>' for a, b in items) + '</ol>'
 
 def diagram_block(p, which=("wall", "patio"), uid="d"):
-    data = {"wall": ("Retaining wall", "wall-section.svg", "Cross-section of a segmental block retaining wall", WALL_LEGEND, 660, 560),
-            "patio": ("Paver patio", "patio-section.svg", "Cross-section of a paver patio", PATIO_LEGEND, 660, 400)}
+    data = {"wall": ("Retaining wall", "wall-section.svg", "Cross-section of a segmental block retaining wall", WALL_LEGEND, 900, 490),
+            "patio": ("Paver patio", "patio-section.svg", "Cross-section of a paver patio", PATIO_LEGEND, 900, 400)}
     tabs, panels = '', ''
     for i, k in enumerate(which):
         name, f, alt, lg, w, h = data[k]
@@ -157,7 +157,7 @@ def diagram_block(p, which=("wall", "patio"), uid="d"):
             tabs += f'<button role="tab" id="{uid}-t{i}" aria-selected="{str(i==0).lower()}" aria-controls="{uid}-p{i}">{e(name)}</button>'
         lab = f' aria-labelledby="{uid}-t{i}"' if len(which) > 1 else f' aria-label="{e(name)} diagram"'
         panels += (f'<div class="panel" id="{uid}-p{i}" role="tabpanel"{lab}{"" if i==0 else " hidden"}>'
-                   f'<div class="diagram"><img src="{p}img/{f}?v=2" alt="{e(alt)}" width="{w}" height="{h}">{legend(lg)}'
+                   f'<div class="diagram"><div class="diag-zoom" data-lightbox><figure><img src="{p}img/{f}?v=3" alt="{e(alt)}" width="{w}" height="{h}"></figure><span class="diag-hint" aria-hidden="true">Tap to enlarge</span></div>{legend(lg)}'
                    f'<p class="diagram-note">Typical section for illustration. Final design depends on {"height, soil and site conditions" if k == "wall" else "soil, use and site conditions"}.</p></div></div>')
     t = f'<div class="tabs" role="tablist" aria-label="Construction diagrams">{tabs}</div>' if tabs else ''
     return t + panels
@@ -352,7 +352,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <script>document.documentElement.className+=" js"</script>
 <link rel="preload" href="{p}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=21">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=23">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -418,7 +418,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Request a Consultation", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=21" defer></script>{extra_js}
+<script src="{p}js/site.js?v=23" defer></script>{extra_js}
 </body>
 </html>
 '''

@@ -44,7 +44,7 @@
   d.body.appendChild(lb);
   var set=[],idx=0,lbImg=lb.querySelector('img'),lbCap=lb.querySelector('figcaption'),last;
   function show(i){idx=(i+set.length)%set.length;var f=set[idx],im=f.querySelector('img');var ss=(im.getAttribute('srcset')||'').split(',').pop().trim().split(' ')[0];lbImg.src=ss||im.currentSrc||im.src;lbImg.alt=im.alt;lbCap.textContent=im.alt}
-  function open(fig){var g=fig.closest('[data-lightbox]');set=[].filter.call(g.querySelectorAll('figure'),function(x){return !x.classList.contains('hide')});last=d.activeElement;show(set.indexOf(fig));lb.classList.add('open');root.style.overflow='hidden';lb.querySelector('.x').focus()}
+  function open(fig){var g=fig.closest('[data-lightbox]');set=[].filter.call(g.querySelectorAll('figure'),function(x){return !x.classList.contains('hide')});lb.classList.toggle('single',set.length<2);lb.classList.toggle('diag',!!fig.closest('.diag-zoom'));last=d.activeElement;show(set.indexOf(fig));lb.classList.add('open');root.style.overflow='hidden';lb.querySelector('.x').focus()}
   function close(){lb.classList.remove('open');root.style.overflow='';last&&last.focus()}
   d.querySelectorAll('[data-lightbox] figure').forEach(function(f){
     f.tabIndex=0;f.setAttribute('role','button');
