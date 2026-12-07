@@ -157,7 +157,7 @@ def diagram_block(p, which=("wall", "patio"), uid="d"):
             tabs += f'<button role="tab" id="{uid}-t{i}" aria-selected="{str(i==0).lower()}" aria-controls="{uid}-p{i}">{e(name)}</button>'
         lab = f' aria-labelledby="{uid}-t{i}"' if len(which) > 1 else f' aria-label="{e(name)} diagram"'
         panels += (f'<div class="panel" id="{uid}-p{i}" role="tabpanel"{lab}{"" if i==0 else " hidden"}>'
-                   f'<div class="diagram"><img src="{p}img/{f}" alt="{e(alt)}" width="{w}" height="{h}">{legend(lg)}'
+                   f'<div class="diagram"><img src="{p}img/{f}?v=2" alt="{e(alt)}" width="{w}" height="{h}">{legend(lg)}'
                    f'<p class="diagram-note">Typical section for illustration. Final design depends on {"height, soil and site conditions" if k == "wall" else "soil, use and site conditions"}.</p></div></div>')
     t = f'<div class="tabs" role="tablist" aria-label="Construction diagrams">{tabs}</div>' if tabs else ''
     return t + panels
