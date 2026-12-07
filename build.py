@@ -167,7 +167,7 @@ SERV = [
   card="8oktomi87ob2mi7klgvjhzbqw6fi", hero="img/hero.jpg",
   blurb="New walls and failing-wall replacement, with proper base preparation, reinforcement and drainage, built to hold grade for the long run.",
   title="Retaining Wall Contractor in Memphis & Collierville, TN | Southern Scapes",
-  desc="New retaining walls and failing-wall replacement in Memphis, Collierville, Germantown and Piperton. Compacted base, drainage stone and geogrid. Free estimates.",
+  desc="New retaining walls and failing-wall replacement in Memphis, Collierville, Germantown and Piperton. Compacted base, drainage stone and geogrid. Request a consultation.",
   h1="Custom retaining walls in Memphis, TN",
   sub="Engineered for strength, proper drainage, and long-term durability while enhancing the structure and appearance of your property.",
   intro="A retaining wall is only as good as what's behind and beneath it.",
@@ -182,7 +182,7 @@ SERV = [
    ("Why do retaining walls fail?", "<p>Most failures come from what you can't see: a base that wasn't compacted, no drainage stone or pipe behind the wall so water pressure builds up, or a taller wall built without geogrid tying it into the hill. We build every wall with a compacted base, clean drainage stone and drain pipe, and geogrid where the height calls for it.</p>"),
    ("Do you build retaining walls for commercial properties?", "<p>Yes. We build retaining walls for homeowners and for commercial properties across the Memphis area.</p>"),
    ("Can you match the existing wall or home exterior?", "<p>Yes. We can match existing retaining walls or complement your home's exterior using a variety of materials, colors, textures, and design options. Whether you're looking to maintain a consistent look or upgrade the overall appearance, we offer solutions that blend seamlessly with your property while maintaining structural strength and durability.</p>")],
-  cta="Schedule a retaining wall estimate"),
+  cta="Schedule a retaining wall consultation"),
  dict(slug="hardscaping-and-masonry", ap_title="What's under a patio that lasts.", gal="Hardscaping", name="Hardscaping & Masonry", short="Hardscaping", cat="hardscape",
   card="35kzt6tut6kt7vf954ki96ffvfom", hero="qqltpvgamkal5aixxf1d98fkd25r",
   blurb="Paver patios, outdoor living areas, fire pits, steps, walkways and water features, set on a compacted base so they stay level for decades.",
@@ -284,7 +284,7 @@ SERV = [
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
 
-def est(cls, label="Request an Estimate", loc=""):
+def est(cls, label="Request a Consultation", loc=""):
     c = f' class="btn {cls}"' if cls else ''
     return f'<a{c} href="{EST}" target="_blank" rel="noopener" data-track="estimate_click" data-loc="{loc}">{label}</a>'
 def tel(cls, label=TEL, loc=""):
@@ -352,7 +352,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <script>document.documentElement.className+=" js"</script>
 <link rel="preload" href="{p}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=19">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=20">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -374,7 +374,7 @@ def header(p):
         <li><a href="{p}studio.html">Project Studio</a></li>
         <li class="hide-md">{tel("tel", TEL, "header")}</li>
         <li><button class="saved-btn" type="button" data-open-coll ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span>Saved</span><b>0</b><span class="sr"> items, open My Project Collection</span></button></li>
-        <li>{est("btn-forest", "Free Estimate", "header")}</li>
+        <li>{est("btn-forest", "Request a Consultation", "header")}</li>
       </ul>
     </nav>
     <button class="saved-btn mobile-only" type="button" data-open-coll ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><b>0</b><span class="sr"> saved items, open My Project Collection</span></button>
@@ -390,7 +390,7 @@ def header(p):
   <a href="{p}index.html#reviews">Reviews</a>
   {tool("", "Design Your Yard Free", "mobile_menu")}
   {tel("", TEL, "mobile_menu")}
-  {est("btn-forest", "Request an Estimate", "mobile_menu")}
+  {est("btn-forest", "Request a Consultation", "mobile_menu")}
 </nav>
 '''
 
@@ -402,7 +402,7 @@ def footer(p, extra_js=""):
     <div><p class="big">Strong foundations.<br>Lasting results.</p><p>Locally owned outdoor construction serving Memphis and West Tennessee since 2023.</p></div>
     <div><h3>Services</h3>{links}</div>
     <div><h3>Contact</h3>{tel("", TEL, "footer")}{mail}<h3 style="margin-top:22px">Hours</h3>Mon–Fri 7:00 AM – 5:00 PM<br>Sat–Sun closed</div>
-    <div><h3>Clients</h3><a href="{LOGIN}" target="_blank" rel="noopener" data-track="client_login_click">Client Login</a>{est("", "Request an Estimate", "footer")}{tool("", "Design Your Yard", "footer")}<a href="{p}work.html">Project Portfolio</a><h3 style="margin-top:22px">Follow</h3><a href="{FB}" target="_blank" rel="noopener">Facebook</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a></div>
+    <div><h3>Clients</h3><a href="{LOGIN}" target="_blank" rel="noopener" data-track="client_login_click">Client Login</a>{est("", "Request a Consultation", "footer")}{tool("", "Design Your Yard", "footer")}<a href="{p}work.html">Project Portfolio</a><h3 style="margin-top:22px">Follow</h3><a href="{FB}" target="_blank" rel="noopener">Facebook</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a></div>
     <div class="fine"><span>© <span id="yr">2026</span> Southern Scapes LLC. All rights reserved. · <a href="{p}privacy.html" style="display:inline">Privacy</a></span><span>{" · ".join(AREAS)}</span></div>
   </div>
 </footer>
@@ -417,8 +417,8 @@ def footer(p, extra_js=""):
   </div>
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
-<div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=19" defer></script>{extra_js}
+<div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Request a Consultation", "mobile_bar")}</div>
+<script src="{p}js/site.js?v=20" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -480,7 +480,7 @@ def write(path, s):
 
 HOME_FAQ = [
  ("What areas do you serve?", "<p>We work throughout Memphis and the surrounding West Tennessee communities, including " + ", ".join(AREAS[1:-1]) + " and Olive Branch, MS. Not sure if you're in range? Call (901) 860-8957.</p>"),
- ("How do I get an estimate?", "<p>Request one online through our estimate form or call (901) 860-8957, Monday through Friday, 7:00 AM to 5:00 PM.</p>"),
+ ("How do I request a consultation?", "<p>Request one online through our consultation form or call (901) 860-8957, Monday through Friday, 7:00 AM to 5:00 PM.</p>"),
  ("Can I see a design before you build?", "<p>Yes. Our free yard designer lets you upload a photo of your space and try new beds, walls, patios and stone on your actual yard. When you find a look you like, send it to us and we'll quote it.</p>"),
  ("Do you remove and replace failing retaining walls?", SERV[0]['faqs'][1][1]),
  ("What types of excavation projects do you handle?", SERV[2]['faqs'][0][1]),
@@ -494,9 +494,9 @@ def final_cta(title, p):
     <span class="eyebrow">Start your project</span>
     <h2 class="h-l" id="final-h" style="margin-top:18px;max-width:900px">{e(title)}</h2>
     {tel("phone", TEL, "final_cta")}
-    <div class="ctas">{est("btn-gold", "Request an Estimate", "final_cta")}{tool("btn btn-line", "Design Your Yard Free", "final_cta")}</div>
+    <div class="ctas">{est("btn-gold", "Request a Consultation", "final_cta")}{tool("btn btn-line", "Design Your Yard Free", "final_cta")}</div>
     <div class="cta-next">
-      <div><b>Request</b>Send the estimate form or call. It takes a couple of minutes.</div>
+      <div><b>Request</b>Send a consultation request or call. It takes a couple of minutes.</div>
       <div><b>Hours</b>Monday–Friday, 7:00 AM – 5:00 PM.</div>
       <div><b>Already a client?</b><a href="{LOGIN}" target="_blank" rel="noopener" style="color:#fff">Log in to your client hub →</a></div>
     </div>
@@ -689,7 +689,7 @@ def home():
     {tool("chip", "<b>Free</b> Design your yard online and see it before we build it →", "hero_chip")}
     <h1 class="h-xl">Expert landscaping, masonry &amp; drainage in Memphis, Tennessee</h1>
     <p class="lead">Retaining walls, hardscaping, grading and drainage built correctly from the ground up, for homeowners across Memphis and West Tennessee.</p>
-    <div class="ctas">{est("btn-gold", "Request an Estimate", "hero")}<a class="btn btn-line" href="#work">Explore Our Work</a></div>
+    <div class="ctas">{est("btn-gold", "Request a Consultation", "hero")}<a class="btn btn-line" href="#work">Explore Our Work</a></div>
     <div class="hero-foot">
       <div class="hero-meta">
         <span><span class="stars" aria-hidden="true">★★★★★</span> <strong>{REVIEWS['rating']}</strong> on Google</span>
@@ -887,7 +887,7 @@ def case_pages():
 {f'<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="stats">{stats}</div></div></section>' if stats else ''}
 <section class="sec"><div class="wrap cs-grid">{grid}</div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="cs-photos" data-lightbox>{photos}</div></div></section>
-<section class="sec lime"><div class="wrap"><span class="eyebrow">Similar project?</span><h2 class="h-l" style="margin:18px 0 26px">Start yours.</h2><div style="display:flex;flex-wrap:wrap;gap:12px">{est("btn-forest", "Request an Estimate", "case_study")}<a class="btn btn-line-dk" href="../studio.html?type={STUDIO_TYPE[c['category']]}#s1">Plan it in the Project Studio</a><a class="btn btn-line-dk" href="../services/{svc['slug']}.html">About {e(svc['name'].lower())}</a></div></div></section>
+<section class="sec lime"><div class="wrap"><span class="eyebrow">Similar project?</span><h2 class="h-l" style="margin:18px 0 26px">Start yours.</h2><div style="display:flex;flex-wrap:wrap;gap:12px">{est("btn-forest", "Request a Consultation", "case_study")}<a class="btn btn-line-dk" href="../studio.html?type={STUDIO_TYPE[c['category']]}#s1">Plan it in the Project Studio</a><a class="btn btn-line-dk" href="../services/{svc['slug']}.html">About {e(svc['name'].lower())}</a></div></div></section>
 {final_cta("Outdoor construction without compromise.", p)}
 </main>
 '''
@@ -968,11 +968,11 @@ def studio():
         <div class="st-step" id="s7"><span class="st-k">07 · Timing</span><h2>When would you like it done?</h2>{chips("time", COMMON["time"], "radio")}</div>
         <div class="st-step" id="s8"><span class="st-k">08 · Photos</span><h2>Photos of your property</h2><p class="hint">Optional. Your photos stay on your device and are not uploaded. Attach them when you send the brief by text.</p><label class="drop"><input type="file" id="photos" accept="image/*" multiple><b>Choose photos</b><br><span style="color:var(--muted);font-size:14px">Up to 8 images</span></label><div class="thumbs"></div></div>
         <div class="st-step st-send" id="s9"><span class="st-k" style="color:var(--bronze-lt)">09 · Send</span><h2>Send your brief to Southern Scapes</h2>
-          <p>Add your name and number so we can reach you. Choose how to send it. Nothing is sent until you press send in your messaging app or submit the estimate form.</p>
+          <p>Add your name and number so we can reach you. Choose how to send it. Nothing is sent until you press send in your messaging app or submit the consultation form.</p>
           <div class="fld"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name"></div>
           <div class="fld"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
           <div class="fld"><label for="ct">City</label><input id="ct" name="city" autocomplete="address-level2" placeholder="e.g. Collierville"></div>
-          <div class="acts"><a class="btn btn-gold" href="sms:+19018608957" data-send="sms">Text brief to Southern Scapes</a><button class="btn btn-line" type="button" data-send="form">Copy brief &amp; open estimate form</button><button class="btn btn-line" type="button" data-send="download">Download brief</button></div>
+          <div class="acts"><a class="btn btn-gold" href="sms:+19018608957" data-send="sms">Text brief to Southern Scapes</a><button class="btn btn-line" type="button" data-send="form">Copy brief &amp; open consultation form</button><button class="btn btn-line" type="button" data-send="download">Download brief</button></div>
           <p class="status" role="status" hidden></p>
         </div>
       </form>
@@ -992,7 +992,7 @@ def studio():
     schema = {"@graph": [BUSINESS, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Project Studio", "item": SITE + "/studio.html"}]}]}
     write("studio.html", head("Plan Your Retaining Wall, Patio or Drainage Project | Southern Scapes",
           "Configure your retaining wall, paver patio, drainage or grading project and send the brief to Southern Scapes in Memphis, TN.",
-          "studio.html", p, schema) + header(p) + body + footer(p, '<script src="js/studio.js?v=7" defer></script>'))
+          "studio.html", p, schema) + header(p) + body + footer(p, '<script src="js/studio.js?v=8" defer></script>'))
 
 # ---------------- project map (town-level, stylized SVG; no third-party tiles)
 PLACES = _c('places.json')
@@ -1053,14 +1053,14 @@ def ga_snippet():
 def privacy():
     p = ''
     gid = SITECFG.get('ga_measurement_id', '').strip()
-    ga = ('<h2>Analytics</h2><p>We use Google Analytics to understand how visitors use this site: which pages are viewed, roughly where visits come from, and which buttons are used (for example, tapping our phone number or the estimate button). Google Analytics uses cookies and collects information such as your browser, device and an approximate location. We do not send your name, phone number, project details or photos to Google Analytics. You can learn how Google uses this data at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">policies.google.com/technologies/partner-sites</a>, and you can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Google Analytics opt-out browser add-on</a>.</p>'
-          if gid else ('<h2>Analytics</h2><p>We use GoatCounter, a privacy-friendly visitor counter, to see how many people visit this site, which pages they view, roughly where visits come from (for example Google or Facebook), and which buttons are used, such as tapping our phone number or the estimate button. GoatCounter does not use cookies, does not track you across other websites, and does not collect your name, phone number, project details or photos. Learn more at <a href="https://www.goatcounter.com/help/privacy" rel="noopener" target="_blank">goatcounter.com/help/privacy</a>.</p>' if SITECFG.get('goatcounter_code') else '<h2>Analytics</h2><p>This site does not currently use analytics or advertising trackers.</p>'))
+    ga = ('<h2>Analytics</h2><p>We use Google Analytics to understand how visitors use this site: which pages are viewed, roughly where visits come from, and which buttons are used (for example, tapping our phone number or the consultation button). Google Analytics uses cookies and collects information such as your browser, device and an approximate location. We do not send your name, phone number, project details or photos to Google Analytics. You can learn how Google uses this data at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">policies.google.com/technologies/partner-sites</a>, and you can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Google Analytics opt-out browser add-on</a>.</p>'
+          if gid else ('<h2>Analytics</h2><p>We use GoatCounter, a privacy-friendly visitor counter, to see how many people visit this site, which pages they view, roughly where visits come from (for example Google or Facebook), and which buttons are used, such as tapping our phone number or the consultation button. GoatCounter does not use cookies, does not track you across other websites, and does not collect your name, phone number, project details or photos. Learn more at <a href="https://www.goatcounter.com/help/privacy" rel="noopener" target="_blank">goatcounter.com/help/privacy</a>.</p>' if SITECFG.get('goatcounter_code') else '<h2>Analytics</h2><p>This site does not currently use analytics or advertising trackers.</p>'))
     body = f'''<main id="main"><section class="phero plain"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Privacy</nav><h1 class="h-xl">Privacy policy</h1><p class="lead">Last updated {datetime.date.today().strftime("%B %-d, %Y")}.</p></div></section>
 <section class="sec"><div class="wrap faq" style="max-width:820px;font-size:17px">
 <h2>Who we are</h2><p>Southern Scapes LLC is a locally owned outdoor construction company serving Memphis and West Tennessee. Questions about this policy: call {TEL}.</p>
 <h2>What this site collects</h2><p>This site has no accounts or logins, and it does not store contact information on our servers.</p>
-<ul><li><b>Estimate requests</b> are submitted through our Jobber request form, which is hosted by Jobber. Jobber's privacy policy applies to what you enter there.</li>
-<li><b>The Project Studio</b> builds a project brief in your browser. It is only sent to us if you choose to text it, paste it into our estimate form, or share it yourself. Photos you add in the Studio stay on your device and are not uploaded.</li>
+<ul><li><b>Consultation requests</b> are submitted through our Jobber request form, which is hosted by Jobber. Jobber's privacy policy applies to what you enter there.</li>
+<li><b>The Project Studio</b> builds a project brief in your browser. It is only sent to us if you choose to text it, paste it into our consultation form, or share it yourself. Photos you add in the Studio stay on your device and are not uploaded.</li>
 <li><b>My Project Collection</b> (saved photos, materials and notes) is stored only in your own browser on your device. Clearing your browser data removes it.</li>
 <li><b>The free yard designer</b> is provided by a partner (aquihere). Its own privacy terms apply when you use it.</li></ul>
 {ga}
@@ -1101,7 +1101,7 @@ def service(s):
     <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#services">Services</a> / {e(s['name'])}</nav>
     <h1 class="h-xl" style="max-width:900px">{e(s['h1'])}</h1>
     <p class="lead">{e(s['sub'])}</p>
-    <div class="ctas">{est("btn-gold", "Request an Estimate", "service_hero")}<a class="btn btn-line" href="../studio.html?type={STUDIO_TYPE[s['cat']]}#s1">Plan it in the Project Studio</a></div>
+    <div class="ctas">{est("btn-gold", "Request a Consultation", "service_hero")}<a class="btn btn-line" href="../studio.html?type={STUDIO_TYPE[s['cat']]}#s1">Plan it in the Project Studio</a></div>
   </div>
 </section>
 

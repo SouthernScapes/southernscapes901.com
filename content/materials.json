@@ -1,6 +1,6 @@
 {
   "_help": "Material Library. One card per material. 'brands' optional. 'photos' must be photos of your own jobs you approved (work:slug, a Jobber photo id, or img/...). Leave photos empty for no photo.",
-  "note": "The materials we build with. Brands, colors and availability vary. We'll bring samples to your estimate.",
+  "note": "The materials we build with. Brands, colors and availability vary. We'll bring samples to your consultation.",
   "materials": [
     {
       "id": "wall-block",
