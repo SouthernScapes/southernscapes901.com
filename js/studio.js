@@ -84,7 +84,7 @@
     if(c.photos.length||c.materials.length)dl.innerHTML+='<div><dt>Saved</dt><dd>'+c.photos.length+' photo'+(c.photos.length===1?'':'s')+(c.materials.length?', '+c.materials.length+' material'+(c.materials.length===1?'':'s'):'')+'</dd></div>';
     var sc=scope(),pr=price(sc),box=$('.scope');
     if(sc){box.hidden=false;box.innerHTML='<b>'+esc(sc.big)+'</b><span>'+esc(sc.small)+'</span>'+(pr?'<div style="margin-top:14px"><span>Preliminary investment range</span><b class="rng">'+pr+'</b></div>':'')}else box.hidden=true;
-    $('.brief .fine').textContent=pr?(PRICING.disclaimer||'Preliminary range only, not a quote. Final pricing requires an on-site evaluation.'):'Pricing ranges will show here once Southern Scapes publishes them. Every project gets a free on-site estimate.';
+    $('.brief .fine').textContent=pr?(PRICING.disclaimer||'Preliminary range only, not a quote. Final pricing requires an on-site evaluation.'):'Pricing ranges will show here once Southern Scapes publishes them. Every project starts with an on-site consultation.';
     // progress
     var done=[!!T(),!!val('mat'),!!sc,vals('cond').length>0,vals('style').length>0,!!val('budget'),!!val('time'),photos.length>0,!!($('[name=name]',f).value&&$('[name=phone]',f).value)];
     $$('.st-prog a').forEach(function(a,i){a.classList.toggle('done',done[i])});
@@ -134,12 +134,12 @@
     if(!ready()){e.preventDefault();return}
     this.href='sms:'+TELN+'?&body='+encodeURIComponent(briefText());
     track('studio_send_intent',{method:'sms',type:T()});
-    status('Your messaging app should open with the brief filled in'+(photos.length?'. Attach your photos there':'')+'. It is only sent when you press send in that app. On a computer? Use “Copy brief & open estimate form” instead.');
+    status('Your messaging app should open with the brief filled in'+(photos.length?'. Attach your photos there':'')+'. It is only sent when you press send in that app. On a computer? Use “Copy brief & open consultation form” instead.');
   });
   $('[data-send=form]').addEventListener('click',function(){
     if(!ready())return;
     var txt=briefText(),win=w.open(EST,'_blank','noopener');
-    function done(ok){status(ok?'Brief copied. Paste it into the project details box on the estimate form'+(win?' that just opened':' (open it with the Request an Estimate button)')+'. It is only sent when you submit that form.':'Your browser blocked copying. Use “Download brief” and paste it into the estimate form.')}
+    function done(ok){status(ok?'Brief copied. Paste it into the project details box on the consultation form'+(win?' that just opened':' (open it with the Request a Consultation button)')+'. It is only sent when you submit that form.':'Your browser blocked copying. Use “Download brief” and paste it into the consultation form.')}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)});else done(false);
     track('studio_send_intent',{method:'estimate_form',type:T()});
   });
