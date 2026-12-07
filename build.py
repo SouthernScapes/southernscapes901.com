@@ -352,7 +352,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <script>document.documentElement.className+=" js"</script>
 <link rel="preload" href="{p}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=23">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=25">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -418,7 +418,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Request a Consultation", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=23" defer></script>{extra_js}
+<script src="{p}js/site.js?v=25" defer></script>{extra_js}
 </body>
 </html>
 '''
