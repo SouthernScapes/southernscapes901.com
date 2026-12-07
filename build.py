@@ -352,7 +352,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <script>document.documentElement.className+=" js"</script>
 <link rel="preload" href="{p}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=18">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=19">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -418,7 +418,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Free Estimate", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=18" defer></script>{extra_js}
+<script src="{p}js/site.js?v=19" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -460,8 +460,20 @@ def _add_dims(m):
         except Exception: d = None
         _DIM[rel] = d
     return tag.replace('<img', f'<img width="{d[0]}" height="{d[1]}"', 1) if d else tag
+_FINAL = re.compile(r'<section class="final"[^>]*>\s*(<img\b[^>]*>).*?</section>\s*', re.S)
+_FOOT = re.compile(r'<footer class="site-footer">.*?</footer>', re.S)
+def _endcap(s):
+    m = _FINAL.search(s)
+    if not m or not _FOOT.search(s): return s
+    sec = m.group(0); img = m.group(1)
+    s = s[:m.start()] + s[m.end():]
+    sec = sec.replace(img, '', 1)
+    bg = img.replace('<img', '<img class="endcap-bg"', 1)
+    return _FOOT.sub(lambda f: f'<div class="endcap">{bg}{sec}{f.group(0)}</div>', s, count=1)
 def write(path, s):
     if path.endswith('.html') and not os.environ.get('SS_NODIMS'): s = _IMGTAG.sub(_add_dims, s)
+    if path.endswith('.html'):
+        s = _endcap(s)
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w').write(s)
@@ -695,7 +707,8 @@ def home():
   </div>
 </section>
 
-<section class="sec">
+<section class="sec intro-photo">
+  <img class="bg" src="{wpath('build-step-3', 1200)}" srcset="{wsrcset('build-step-3')}" sizes="100vw" alt="" loading="lazy" decoding="async">
   <div class="wrap">
     <div class="intro">
       <h2 class="stmt rv">Exceptional work begins <em>below the surface.</em></h2>
