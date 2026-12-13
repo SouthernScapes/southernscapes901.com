@@ -352,7 +352,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <script>document.documentElement.className+=" js"</script>
 <link rel="preload" href="{p}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=27">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=28">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -418,7 +418,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Request a Consultation", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=27" defer></script>{extra_js}
+<script src="{p}js/site.js?v=28" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -1026,7 +1026,7 @@ def map_section(p, n="07"):
         contours += f'<path d="M{" L".join(pts)}Z"/>'
     cfgpl = {"places": [dict(x, photos=[y if y.startswith("img/") else im(y) for y in x["photos"]]) for x in PLACES['places']], "cf": "", "cases": {c['slug']: c['title'] for c in CASES['cases']}, "p": p}
     svg = f'''<svg viewBox="0 0 {W} {H}" role="group" aria-label="Map of Southern Scapes project areas around Memphis">
-<g fill="none" stroke="#c6a46e" stroke-opacity=".16">{contours}</g>
+<g fill="none" stroke="#aabd84" stroke-opacity=".16">{contours}</g>
 <g stroke="rgba(255,255,255,.06)">{''.join(f'<path d="M{x} 0V{H}"/>' for x in range(0, W, 100))}{''.join(f'<path d="M0 {y}H{W}"/>' for y in range(0, H, 100))}</g>
 <g font-family="Inter,Arial,sans-serif" font-size="11" letter-spacing="2" fill="rgba(255,255,255,.4)"><text x="24" y="{H-28}">0</text><path d="M24 {H-20}h{mi10}" stroke="rgba(255,255,255,.5)"/><path d="M24 {H-26}v12M{24+mi10} {H-26}v12" stroke="rgba(255,255,255,.5)"/><text x="{24+mi10}" y="{H-28}" text-anchor="end">10 MI</text><text x="{W-24}" y="34" text-anchor="end">N ↑</text></g>
 {towns}
