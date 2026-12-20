@@ -312,7 +312,7 @@ BUSINESS = {
  "knowsAbout": ["Segmental retaining walls", "Geogrid reinforcement", "Open-graded paver base", "French drains", "SDR 35 drain pipe", "Grading", "Excavation", "Erosion control", "Allan Block", "Keystone", "Belgard", "Techo-Bloc", "Natural stone"],
  "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Outdoor construction services",
    "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": f"{SITE}/services/{u}.html"}} for n, u in SERVICE_LIST]},
- "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:00", "closes": "19:00"}],
+ "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "07:00", "closes": "19:00"}],
  "contactPoint": {"@type": "ContactPoint", "telephone": "+1-901-860-8957", "contactType": "customer service", "areaServed": "US", "availableLanguage": "English"},
  "foundingDate": "2023", "sameAs": [FB, IG]}
 if EMAIL: BUSINESS["email"] = EMAIL
@@ -401,7 +401,7 @@ def footer(p, extra_js=""):
   <div class="wrap">
     <div><p class="big">Strong foundations.<br>Lasting results.</p><p>Locally owned outdoor construction serving Greater Memphis since 2023.</p></div>
     <div><h3>Services</h3>{links}</div>
-    <div><h3>Contact</h3>{tel("", TEL, "footer")}{mail}<h3 style="margin-top:22px">Hours</h3>Mon–Fri 7:00 AM – 7:00 PM<br>Sat–Sun closed</div>
+    <div><h3>Contact</h3>{tel("", TEL, "footer")}{mail}<h3 style="margin-top:22px">Hours</h3>Mon–Sat 7:00 AM – 7:00 PM<br>Sunday closed</div>
     <div><h3>Clients</h3><a href="{LOGIN}" target="_blank" rel="noopener" data-track="client_login_click">Client Login</a>{est("", "Request a Consultation", "footer")}{tool("", "Design Your Yard", "footer")}<a href="{p}work.html">Project Portfolio</a><h3 style="margin-top:22px">Follow</h3><a href="{FB}" target="_blank" rel="noopener">Facebook</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a></div>
     <div class="fine"><span>© <span id="yr">2026</span> Southern Scapes LLC. All rights reserved. · <a href="{p}privacy.html" style="display:inline">Privacy</a></span><span>{" · ".join(AREAS)}</span></div>
   </div>
@@ -480,7 +480,7 @@ def write(path, s):
 
 HOME_FAQ = [
  ("What areas do you serve?", "<p>We work throughout Greater Memphis, including " + ", ".join(AREAS[:-1]) + " and Olive Branch, MS. Not sure if you're in range? Call (901) 860-8957.</p>"),
- ("How do I request a consultation?", "<p>Request one online through our consultation form or call (901) 860-8957, Monday through Friday, 7:00 AM to 7:00 PM.</p>"),
+ ("How do I request a consultation?", "<p>Request one online through our consultation form or call (901) 860-8957, Monday through Saturday, 7:00 AM to 7:00 PM.</p>"),
  ("Can I see a design before you build?", "<p>Yes. Our free yard designer lets you upload a photo of your space and try new beds, walls, patios and stone on your actual yard. When you find a look you like, send it to us and we'll quote it.</p>"),
  ("Do you remove and replace failing retaining walls?", SERV[0]['faqs'][1][1]),
  ("What types of excavation projects do you handle?", SERV[2]['faqs'][0][1]),
@@ -497,7 +497,7 @@ def final_cta(title, p):
     <div class="ctas">{est("btn-gold", "Request a Consultation", "final_cta")}{tool("btn btn-line", "Design Your Yard Free", "final_cta")}</div>
     <div class="cta-next">
       <div><b>Request</b>Send a consultation request or call. It takes a couple of minutes.</div>
-      <div><b>Hours</b>Monday–Friday, 7:00 AM – 7:00 PM.</div>
+      <div><b>Hours</b>Monday–Saturday, 7:00 AM – 7:00 PM.</div>
       <div><b>Already a client?</b><a href="{LOGIN}" target="_blank" rel="noopener" style="color:#fff">Log in to your client hub →</a></div>
     </div>
   </div>
