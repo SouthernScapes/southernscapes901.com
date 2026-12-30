@@ -166,9 +166,9 @@ SERV = [
  dict(slug="custom-retaining-walls", ap_title="What goes into a wall that lasts.", gal="Retaining wall", name="Custom Retaining Walls", short="Retaining Walls", cat="walls",
   card="8oktomi87ob2mi7klgvjhzbqw6fi", hero="img/hero.jpg",
   blurb="New walls and failing-wall replacement, with proper base preparation, reinforcement and drainage, built to hold grade for the long run.",
-  title="Retaining Wall Contractor in Collierville, Germantown & Greater Memphis | Southern Scapes",
-  desc="New retaining walls and failing-wall replacement in Collierville, Germantown, Piperton, Lakeland and across Greater Memphis. Compacted base, drainage stone and geogrid. Request a consultation.",
-  h1="Custom retaining walls across Greater Memphis",
+  title="Retaining Wall Contractor in Collierville & Germantown, TN | Southern Scapes",
+  desc="New retaining walls and failing-wall replacement in Collierville, Germantown, Piperton, Lakeland and across Shelby & Fayette Counties. Compacted base, drainage stone and geogrid. Request a consultation.",
+  h1="Custom retaining walls across Shelby & Fayette Counties",
   sub="Engineered for strength, proper drainage, and long-term durability while enhancing the structure and appearance of your property.",
   intro="A retaining wall is only as good as what's behind and beneath it.",
   problems=["Sloped yards with little usable space", "Soil washing out and eroding a grade", "Leaning, bulging or failing walls that need repair or replacement", "Elevation changes between the house, patio and lawn", "New walls that need to match an existing home or wall"],
@@ -180,15 +180,15 @@ SERV = [
    ("Do you remove and replace failing retaining walls?", "<p>Yes. We remove and replace failing or improperly installed retaining walls with structurally sound solutions built for long-term performance. Our process includes evaluating the cause of failure, such as poor drainage, inadequate base preparation, or soil pressure, and rebuilding the wall with proper compaction, reinforcement, and drainage systems to prevent future issues.</p>"),
    ("What retaining wall block do you install?", "<p>We install segmental wall block from Allan Block, Keystone, Belgard and Techo-Bloc, along with natural stone. You can see each one in our <a href=\"../materials.html\">Material Library</a>.</p>"),
    ("Why do retaining walls fail?", "<p>Most failures come from what you can't see: a base that wasn't compacted, no drainage stone or pipe behind the wall so water pressure builds up, or a taller wall built without geogrid tying it into the hill. We build every wall with a compacted base, clean drainage stone and drain pipe, and geogrid where the height calls for it.</p>"),
-   ("Do you build retaining walls for commercial properties?", "<p>Yes. We build retaining walls for homeowners and for commercial properties across Greater Memphis.</p>"),
+   ("Do you build retaining walls for commercial properties?", "<p>Yes. We build retaining walls for homeowners and for commercial properties across Shelby & Fayette Counties.</p>"),
    ("Can you match the existing wall or home exterior?", "<p>Yes. We can match existing retaining walls or complement your home's exterior using a variety of materials, colors, textures, and design options. Whether you're looking to maintain a consistent look or upgrade the overall appearance, we offer solutions that blend seamlessly with your property while maintaining structural strength and durability.</p>")],
   cta="Schedule a retaining wall consultation"),
  dict(slug="hardscaping-and-masonry", ap_title="What's under a patio that lasts.", gal="Hardscaping", name="Hardscaping & Masonry", short="Hardscaping", cat="hardscape",
   card="35kzt6tut6kt7vf954ki96ffvfom", hero="qqltpvgamkal5aixxf1d98fkd25r",
   blurb="Paver patios, outdoor living areas, fire pits, steps, walkways and water features, set on a compacted base so they stay level for decades.",
-  title="Hardscaping & Paver Patios in Germantown, Collierville & Greater Memphis | Southern Scapes",
+  title="Hardscaping & Paver Patios in Germantown & Collierville, TN | Southern Scapes",
   desc="Paver patios, outdoor living areas, fire pits, steps, walkways and water features in Germantown, Collierville, East Memphis and Lakeland. Built on a compacted base.",
-  h1="Hardscaping & paver patios across Greater Memphis",
+  h1="Hardscaping & paver patios across Shelby & Fayette Counties",
   sub="Hardscaping designed around your yard and built to hold up for decades.",
   intro="Most patio failures start underground.",
   problems=["Bare or worn areas that should be usable outdoor space", "Patios and walkways that have sunk or shifted", "Entries and walkways that need clean structure", "Steps between levels of the yard", "Seat walls, fire pits, outdoor bars and fireplaces", "Water features"],
@@ -198,14 +198,14 @@ SERV = [
   faqs=[("Why do paver patios sink, and how do you prevent it?", "<p>A patio sinks when the ground under it moves or when water sits in the base and washes it out. We dig out the soft soil, lay geotextile fabric, and build an open-graded base of clean stone, compacted. On top goes a thin screeded layer of #8 stone, then the pavers, locked in with polymeric sand. Water drains straight down through the clean stone instead of collecting under the patio, so it stays level.</p>"),
    ("What pavers do you install?", "<p>We install Techo-Bloc and Belgard pavers as well as natural flagstone. See them in our <a href=\"../materials.html\">Material Library</a>.</p>"),
    ("Do you build outdoor living areas and water features?", "<p>Yes. Along with patios we build complete outdoor living areas, including fire pits, seat walls, steps, walkways and water features, and we plan the grading and drainage around them so the space stays level and dry.</p>"),
-   ("Do you work on commercial properties?", "<p>Yes. We build hardscaping for homes and for commercial properties across Greater Memphis.</p>")],
+   ("Do you work on commercial properties?", "<p>Yes. We build hardscaping for homes and for commercial properties across Shelby & Fayette Counties.</p>")],
   cta="Plan your patio or hardscape project"),
  dict(slug="excavation", ap_title="Grade first. Build second.", gal="Grading & excavation", name="Grading & Excavation", short="Excavation", cat="excavation",
   card="u4xctcz4wh1ee6j56kuh0nf2z8h4", hero="5xu5em8vwe5g052yfvxlm4yfkvhn",
   blurb="Land clearing, grading, yard leveling, trenching and site preparation with the right equipment and careful elevation control.",
-  title="Excavation, Grading & Land Clearing in Greater Memphis, TN | Southern Scapes",
-  desc="Excavation, grading, yard leveling, land clearing and site prep for homes and businesses in Collierville, Piperton, Rossville, Eads and across Greater Memphis.",
-  h1="Grading & excavation across Greater Memphis",
+  title="Excavation, Grading & Land Clearing in Shelby & Fayette Counties, TN | Southern Scapes",
+  desc="Excavation, grading, yard leveling, land clearing and site prep for homes and businesses in Collierville, Piperton, Rossville, Eads and across Shelby & Fayette Counties.",
+  h1="Grading & excavation across Shelby & Fayette Counties",
   sub="Land clearing, grading, trenching and site prep that gives every project a stable, well-drained start.",
   intro="Every lasting project depends on correct grade.",
   problems=["Overgrown lots that need clearing", "Uneven ground that needs leveling", "Water that pools because of grade", "Slopes that are eroding", "Site prep for patios, walls, driveways and pads", "Trenching for drainage"],
@@ -223,9 +223,9 @@ SERV = [
  dict(slug="drainage-solutions", ap_title="Find it. Route it. Fix it.", gal="Drainage", name="Drainage Solutions", short="Drainage", cat="drainage",
   card="l56so3f8p17myjbgf1kuqh7i03wq", hero="b1y2pbk2pqiplgafmepgyuy84rc8",
   blurb="French drains, catch basins, channel drains, dry wells and dry creek beds that move water away from your home for good.",
-  title="French Drain & Yard Drainage Contractor in Greater Memphis, TN | Southern Scapes",
+  title="French Drain & Yard Drainage Contractor in Shelby & Fayette Counties, TN | Southern Scapes",
   desc="Standing water in your yard? French drains, catch basins, dry wells, dry creek beds and erosion control in Collierville, Germantown, Lakeland and East Memphis, built with SDR 35 pipe.",
-  h1="Drainage solutions across Greater Memphis",
+  h1="Drainage solutions across Shelby & Fayette Counties",
   sub="Professionally installed French drains, catch basins, channel drains, dry wells, and more, built to keep water away from your foundation and your yard dry year-round.",
   intro="Drainage is a system, not just a pipe.",
   problems=["Standing water after rain", "Soggy spots that never dry out", "Runoff toward your foundation", "Downspouts with nowhere to drain", "Erosion from concentrated runoff"],
@@ -244,9 +244,9 @@ SERV = [
  dict(slug="landscape-design-and-installation", ap_title="Planted with a plan.", gal="Landscape", name="Landscape Design & Installation", short="Landscape Design", cat="landscape",
   card="dj5eonokdsdz6rq6ccjaaygf9mxo", hero="r6qdqc4icgrvikl18itj4idptngq",
   blurb="Flower bed design, plants, sod, mulch, stone borders and raised planters, planned to work with your hardscape.",
-  title="Landscape Installation & Design in Greater Memphis, TN | Southern Scapes",
+  title="Landscape Installation & Design in Shelby & Fayette Counties, TN | Southern Scapes",
   desc="Flower bed design and installation, sod, plants, stone borders and raised planters in Germantown, Collierville, East Memphis and Lakeland, planned around your hardscape.",
-  h1="Landscape design & installation across Greater Memphis",
+  h1="Landscape design & installation across Shelby & Fayette Counties",
   sub="Full flower bed design and installation, sod, plants and stone, planned around your property and built to last.",
   intro="Good planting starts with good structure.",
   problems=["Empty or tired flower beds", "Bare soil that needs new sod", "Privacy along a property line", "Beds that need stone borders or raised planters", "Lighting to show off the work at night"],
@@ -263,9 +263,9 @@ SERV = [
  dict(slug="lawn-and-landscape", gal="Lawn care", ap_title="Done right, every visit.", name="Lawn & Landscape Maintenance", short="Lawn Maintenance", cat="lawn", minor=True,
   card="xrpcj2rlm9sq5nb8s3mokyfq4zu6", hero="nfyj2zvmvefqp050azzh8js1zel8",
   blurb="Mowing, edging, trimming, mulch and seasonal cleanups to keep the property sharp year-round.",
-  title="Lawn Care & Landscape Maintenance in Greater Memphis, TN | Southern Scapes",
+  title="Lawn Care & Landscape Maintenance in Shelby & Fayette Counties, TN | Southern Scapes",
   desc="Professional mowing, edging, shrub trimming, mulch and seasonal cleanups in Collierville, Germantown, Lakeland, East Memphis and Bartlett. Call (901) 860-8957.",
-  h1="Lawn & landscape maintenance across Greater Memphis",
+  h1="Lawn & landscape maintenance across Shelby & Fayette Counties",
   sub="Consistent mowing, detailed edging, fresh mulch and seasonal cleanups that keep your property sharp all year.",
   intro="Maintenance is about consistency.",
   problems=["Lawns that need consistent, even mowing", "Edges that need defining", "Leaves and debris after each season", "Beds that need fresh mulch", "Shrubs that need trimming"],
@@ -276,7 +276,7 @@ SERV = [
   feats=[("Professional Mowing", ["Our professional mowing services are designed to keep your lawn clean, even, and consistently maintained throughout the season. We focus on proper cutting height, sharp blade performance, and detailed edging to promote healthy turf growth and a well-defined finish."]),
    ("Enhance Curb Appeal", ["A well-maintained lawn and landscape make a strong first impression. Our services are designed to keep your property clean, manicured, and visually appealing through consistent mowing, detailed edging, fresh mulch, and seasonal cleanups."]),
    ("Seasonal Maintenance & Care", ["From leaf removal and debris cleanups to bed refreshing and routine landscape upkeep, we ensure your lawn and landscape stay healthy, organized, and prepared for each season."])],
-  faqs=[("What areas do you serve for lawn and landscape services?", "<p>Southern Scapes LLC proudly serves Collierville, Germantown, East Memphis, Lakeland, Piperton, Rossville, Cordova, Bartlett, Arlington and the rest of Greater Memphis, plus West Memphis, AR.</p>"),
+  faqs=[("What areas do you serve for lawn and landscape services?", "<p>Southern Scapes LLC proudly serves Collierville, Germantown, East Memphis, Lakeland, Piperton, Rossville, Cordova, Bartlett, Arlington and the rest of Shelby & Fayette Counties, plus West Memphis, AR.</p>"),
    ("What types of landscaping services do you offer?", "<p>We provide complete outdoor solutions, from routine maintenance to large-scale landscape construction:</p><ul><li>Professional lawn mowing and routine maintenance</li><li>Seasonal leaf cleanups and property cleanups</li><li>Shrub trimming and landscape maintenance</li><li>Grading and drainage correction</li><li>Erosion control and water management solutions</li><li>Custom hardscaping, including patios and walkways</li><li>Retaining wall construction</li><li>Full flower bed design and installation</li><li>Mulch, sod, and plant installation</li></ul>")],
   cta="Keep your property sharp year-round"),
 ]
@@ -305,7 +305,7 @@ BUSINESS = {
  "@type": "HomeAndConstructionBusiness",
  "@id": SITE + "/#business", "name": "Southern Scapes LLC", "alternateName": "Southern Scapes",
  "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/img/logo.png"}, "image": SITE + "/img/hero.jpg", "telephone": "+1-901-860-8957",
- "description": "Southern Scapes LLC is a locally owned outdoor construction company based in Eads, Tennessee. It builds retaining walls, paver patios and outdoor living areas, and handles excavation, grading, land clearing, drainage and landscape installation for homes and businesses across the Memphis area, including Collierville, Germantown and Piperton.",
+ "description": "Southern Scapes LLC is a locally owned outdoor construction company based in Eads, Tennessee. It builds retaining walls, paver patios and outdoor living areas, and handles excavation, grading, land clearing, drainage and landscape installation for homes and businesses across Shelby and Fayette Counties, including Collierville, Germantown and Piperton.",
  "slogan": "Strong foundations. Lasting results.",
  "address": {"@type": "PostalAddress", "addressLocality": "Eads", "addressRegion": "TN", "addressCountry": "US"},
  "areaServed": area_schema(),
@@ -399,7 +399,7 @@ def footer(p, extra_js=""):
     mail = f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else ''
     return f'''<footer class="site-footer">
   <div class="wrap">
-    <div><p class="big">Strong foundations.<br>Lasting results.</p><p>Locally owned outdoor construction serving Greater Memphis since 2023.</p></div>
+    <div><p class="big">Strong foundations.<br>Lasting results.</p><p>Locally owned outdoor construction serving Shelby & Fayette Counties since 2023.</p></div>
     <div><h3>Services</h3>{links}</div>
     <div><h3>Contact</h3>{tel("", TEL, "footer")}{mail}<h3 style="margin-top:22px">Hours</h3>Mon–Sat 7:00 AM – 7:00 PM<br>Sunday closed</div>
     <div><h3>Clients</h3><a href="{LOGIN}" target="_blank" rel="noopener" data-track="client_login_click">Client Login</a>{est("", "Request a Consultation", "footer")}{tool("", "Design Your Yard", "footer")}<a href="{p}work.html">Project Portfolio</a><h3 style="margin-top:22px">Follow</h3><a href="{FB}" target="_blank" rel="noopener">Facebook</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a></div>
@@ -479,7 +479,7 @@ def write(path, s):
     open(full, 'w').write(s)
 
 HOME_FAQ = [
- ("What areas do you serve?", "<p>We work throughout Greater Memphis, including " + ", ".join(AREAS[:-1]) + " and Olive Branch, MS. Not sure if you're in range? Call (901) 860-8957.</p>"),
+ ("What areas do you serve?", "<p>We work throughout Shelby & Fayette Counties and into north Mississippi, including " + ", ".join(AREAS[:-1]) + " and Olive Branch, MS. Not sure if you're in range? Call (901) 860-8957.</p>"),
  ("How do I request a consultation?", "<p>Request one online through our consultation form or call (901) 860-8957, Monday through Saturday, 7:00 AM to 7:00 PM.</p>"),
  ("Can I see a design before you build?", "<p>Yes. Our free yard designer lets you upload a photo of your space and try new beds, walls, patios and stone on your actual yard. When you find a look you like, send it to us and we'll quote it.</p>"),
  ("Do you remove and replace failing retaining walls?", SERV[0]['faqs'][1][1]),
@@ -687,14 +687,14 @@ def home():
   <div class="slides">{hero_slides(p)}</div>
   <div class="wrap">
     {tool("chip", "<b>Free</b> Design your yard online and see it before we build it →", "hero_chip")}
-    <h1 class="h-xl">Expert landscaping, masonry &amp; drainage across Greater Memphis</h1>
-    <p class="lead">Retaining walls, hardscaping, grading and drainage built correctly from the ground up, for homeowners in Collierville, Germantown, East Memphis, Lakeland, Piperton, Rossville and across Greater Memphis.</p>
+    <h1 class="h-xl">Expert landscaping, masonry &amp; drainage across Shelby & Fayette Counties</h1>
+    <p class="lead">Retaining walls, hardscaping, grading and drainage built correctly from the ground up, for homeowners in Collierville, Germantown, East Memphis, Lakeland, Piperton, Rossville and across Shelby & Fayette Counties.</p>
     <div class="ctas">{est("btn-gold", "Request a Consultation", "hero")}<a class="btn btn-line" href="#work">Explore Our Work</a></div>
     <div class="hero-foot">
       <div class="hero-meta">
         <span><span class="stars" aria-hidden="true">★★★★★</span> <strong>{REVIEWS['rating']}</strong> on Google</span>
         <span>Call {tel("", "<strong>" + TEL + "</strong>", "hero_meta")}</span>
-        <span>Locally owned · <strong>Greater Memphis</strong></span>
+        <span>Locally owned · <strong>Shelby &amp; Fayette Counties</strong></span>
       </div>
       <div class="ctl">
         <span class="cap" aria-live="polite"><small>{e(c0['category'])}</small>{e(c0['caption'])}</span>
@@ -713,16 +713,16 @@ def home():
     <div class="intro">
       <h2 class="stmt rv">Exceptional work begins <em>below the surface.</em></h2>
       <div class="rv d1">
-        <p>Southern Scapes is built on precision, hard work, and doing projects the right way from the ground up. As a locally owned and operated company serving Greater Memphis, we specialize in structural hardscaping, expert grading, excavation, retaining walls, drainage solutions, and professional landscape installations.</p>
+        <p>Southern Scapes is built on precision, hard work, and doing projects the right way from the ground up. As a locally owned and operated company serving Shelby & Fayette Counties, we specialize in structural hardscaping, expert grading, excavation, retaining walls, drainage solutions, and professional landscape installations.</p>
         <p>We focus on solid foundations, clean execution, and long-term durability, and we treat every property as if it were our own.</p>
         <a class="link-arrow" href="#anatomy">See how we build <span>→</span></a>
         <p class="lead" data-personal hidden style="font-size:16px;margin-top:22px"></p>
       </div>
     </div>
     <div class="facts">
-      <div class="rv"><b>2023</b><span>Serving Greater Memphis since</span></div>
+      <div class="rv"><b>2023</b><span>Serving Shelby & Fayette Counties since</span></div>
       <div class="rv d1"><b data-count="{REVIEWS['rating']}">{REVIEWS['rating']}</b><span>Rating on Google</span></div>
-      <div class="rv d2"><b data-count="{len(AREAS)}">{len(AREAS)}</b><span>Communities served across Greater Memphis</span></div>
+      <div class="rv d2"><b data-count="{len(AREAS)}">{len(AREAS)}</b><span>Communities served across Shelby & Fayette Counties</span></div>
     </div>
   </div>
 </section>
@@ -760,7 +760,7 @@ def home():
 
 <section class="sec" id="work" aria-labelledby="work-h">
   <div class="wrap">
-    {sec_head("05", "Featured work", "Craftsmanship you can see.", '<div><p class="lead" style="margin-bottom:20px">Real projects from around Greater Memphis. Tap a photo to view it full screen, or bookmark it for your project.</p><a class="link-arrow" href="work.html">View the full portfolio <span>→</span></a></div>', "work-h")}
+    {sec_head("05", "Featured work", "Craftsmanship you can see.", '<div><p class="lead" style="margin-bottom:20px">Real projects from around Shelby & Fayette Counties. Tap a photo to view it full screen, or bookmark it for your project.</p><a class="link-arrow" href="work.html">View the full portfolio <span>→</span></a></div>', "work-h")}
     <div class="proj" data-lightbox>{proj}</div>
   </div>
 </section>
@@ -812,7 +812,7 @@ def home():
         ss0 = slide_srcset(s0)
         pre = (f'<link rel="preload" as="image" imagesrcset="{ss0}" imagesizes="100vw" fetchpriority="high">\n' if ss0
                else f'<link rel="preload" as="image" href="{im(s0) if not s0.startswith("img/") else s0}" fetchpriority="high">\n')
-    write("index.html", head("Retaining Walls, Patios & Drainage in Collierville, Germantown & Greater Memphis | Southern Scapes",
+    write("index.html", head("Retaining Walls, Patios & Drainage in Collierville & Germantown, TN | Southern Scapes",
         "Retaining walls, paver patios, grading, excavation and drainage in Collierville, Germantown, East Memphis, Lakeland, Piperton and Rossville. Locally owned. Call (901) 860-8957.",
         "", p, schema, preload=pre) + header(p) + body + footer(p))
 
@@ -858,8 +858,8 @@ def materials():
 {final_cta("Pick the material. We'll build the rest.", p)}
 </main>
 '''
-    write("materials.html", head("Allan Block, Keystone, Belgard & Techo-Bloc Installer in Greater Memphis | Southern Scapes",
-          "Retaining wall block from Allan Block, Keystone, Belgard and Techo-Bloc, Belgard and Techo-Bloc pavers, flagstone, fieldstone, limestone and more, installed by Southern Scapes across Greater Memphis.",
+    write("materials.html", head("Allan Block, Keystone, Belgard & Techo-Bloc Installer in Shelby & Fayette Counties | Southern Scapes",
+          "Retaining wall block from Allan Block, Keystone, Belgard and Techo-Bloc, Belgard and Techo-Bloc pavers, flagstone, fieldstone, limestone and more, installed by Southern Scapes across Shelby & Fayette Counties.",
           "materials.html", p, schema) + header(p) + body + footer(p))
 
 # ---------------- case studies
@@ -991,7 +991,7 @@ def studio():
 '''
     schema = {"@graph": [BUSINESS, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Project Studio", "item": SITE + "/studio.html"}]}]}
     write("studio.html", head("Plan Your Retaining Wall, Patio or Drainage Project | Southern Scapes",
-          "Configure your retaining wall, paver patio, drainage or grading project and send the brief to Southern Scapes in Greater Memphis.",
+          "Configure your retaining wall, paver patio, drainage or grading project and send the brief to Southern Scapes in Shelby & Fayette Counties.",
           "studio.html", p, schema) + header(p) + body + footer(p, '<script src="js/studio.js?v=8" defer></script>'))
 
 # ---------------- project map (town-level, stylized SVG; no third-party tiles)
@@ -1057,7 +1057,7 @@ def privacy():
           if gid else ('<h2>Analytics</h2><p>We use GoatCounter, a privacy-friendly visitor counter, to see how many people visit this site, which pages they view, roughly where visits come from (for example Google or Facebook), and which buttons are used, such as tapping our phone number or the consultation button. GoatCounter does not use cookies, does not track you across other websites, and does not collect your name, phone number, project details or photos. Learn more at <a href="https://www.goatcounter.com/help/privacy" rel="noopener" target="_blank">goatcounter.com/help/privacy</a>.</p>' if SITECFG.get('goatcounter_code') else '<h2>Analytics</h2><p>This site does not currently use analytics or advertising trackers.</p>'))
     body = f'''<main id="main"><section class="phero plain"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Privacy</nav><h1 class="h-xl">Privacy policy</h1><p class="lead">Last updated {datetime.date.today().strftime("%B %-d, %Y")}.</p></div></section>
 <section class="sec"><div class="wrap faq" style="max-width:820px;font-size:17px">
-<h2>Who we are</h2><p>Southern Scapes LLC is a locally owned outdoor construction company serving Greater Memphis. Questions about this policy: call {TEL}.</p>
+<h2>Who we are</h2><p>Southern Scapes LLC is a locally owned outdoor construction company serving Shelby & Fayette Counties. Questions about this policy: call {TEL}.</p>
 <h2>What this site collects</h2><p>This site has no accounts or logins, and it does not store contact information on our servers.</p>
 <ul><li><b>Consultation requests</b> are submitted through our Jobber request form, which is hosted by Jobber. Jobber's privacy policy applies to what you enter there.</li>
 <li><b>The Project Studio</b> builds a project brief in your browser. It is only sent to us if you choose to text it, paste it into our consultation form, or share it yourself. Photos you add in the Studio stay on your device and are not uploaded.</li>
@@ -1156,7 +1156,7 @@ def work():
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Our Work</nav>
     <h1 class="h-xl">Our work</h1>
-    <p class="lead">Retaining walls, patios, stonework, grading and drainage from around Greater Memphis. Every photo is a Southern Scapes project.</p>
+    <p class="lead">Retaining walls, patios, stonework, grading and drainage from around Shelby & Fayette Counties. Every photo is a Southern Scapes project.</p>
   </div>
 </section>
 <section class="sec" style="padding-top:56px;padding-bottom:0">
@@ -1176,7 +1176,7 @@ def work():
 </main>
 '''
     write("work.html", head("Our Work: Retaining Wall, Patio & Drainage Projects | Southern Scapes",
-          "Photos of retaining walls, paver patios, stonework, grading and drainage projects built by Southern Scapes across Greater Memphis.",
+          "Photos of retaining walls, paver patios, stonework, grading and drainage projects built by Southern Scapes across Shelby & Fayette Counties.",
           "work.html", p, schema) + header(p) + body + footer(p))
 
 def notfound():
