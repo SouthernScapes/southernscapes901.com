@@ -133,6 +133,12 @@ for i in range(N):
 fpts += [f"{fx(N-1)+BD+66},{SOIL_TOP}", f"{fx(N-1)+BD+4},{SOIL_TOP}"]
 A(f'<polyline points="{" ".join(fpts)}" fill="none" stroke="#e8e4d6" stroke-width="4"/>')
 A(f'<polyline points="{" ".join(fpts)}" fill="none" stroke="#2c5e36" stroke-width="1.6" stroke-dasharray="5 3"/>')
+# label: filter fabric separates the clean stone from the soil
+_fx = fx(1) + BD + 66
+A(f'<path d="M{_fx+40} {yb(2)+14} L{_fx+6} {yb(2)+14}" stroke="#1c3a27" stroke-width="1.4" marker-end="url(#{P}da)"/>')
+A(f'<rect x="{_fx+42}" y="{yb(2)-1}" width="150" height="31" rx="3" fill="#fbfaf6" opacity=".92"/>')
+A(f'<text x="{_fx+48}" y="{yb(2)+12}" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="#1c3a27">Filter fabric</text>')
+A(f'<text x="{_fx+48}" y="{yb(2)+25}" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="500" fill="#2a2d29">separates clean stone from soil</text>')
 
 GE()
 G(5, "pipe")

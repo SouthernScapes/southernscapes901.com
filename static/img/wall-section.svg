@@ -59,6 +59,10 @@
 <polygon points="380,520 446,520 446,520 446,480 454,480 454,440 462,440 462,400 470,400 470,360 478,360 478,320 486,320 486,280 494,280 494,240 494,262 428,262 428,240 428,280 420,280 420,320 412,320 412,360 404,360 404,400 396,400 396,440 388,440 388,480 380,480 380,520" fill="url(#drain)"/>
 <polyline points="446,520 446,520 446,480 454,480 454,440 462,440 462,400 470,400 470,360 478,360 478,320 486,320 486,280 494,280 494,240 494,262 432,262" fill="none" stroke="#e8e4d6" stroke-width="4"/>
 <polyline points="446,520 446,520 446,480 454,480 454,440 462,440 462,400 470,400 470,360 478,360 478,320 486,320 486,280 494,280 494,240 494,262 432,262" fill="none" stroke="#2c5e36" stroke-width="1.6" stroke-dasharray="5 3"/>
+<path d="M494 454 L460 454" stroke="#1c3a27" stroke-width="1.4" marker-end="url(#da)"/>
+<rect x="496" y="439" width="150" height="31" rx="3" fill="#fbfaf6" opacity=".92"/>
+<text x="502" y="452" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="#1c3a27">Filter fabric</text>
+<text x="502" y="465" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="500" fill="#2a2d29">separates clean stone from soil</text>
 <circle cx="410" cy="504" r="16" fill="none" stroke="#e8e4d6" stroke-width="2.4" stroke-dasharray="2 2"/>
 <circle cx="410" cy="504" r="13" fill="#2b2b2b"/><circle cx="410" cy="504" r="9" fill="#4d4d4d"/><circle cx="410" cy="504" r="7" fill="#1d1d1d"/>
 <circle cx="399.7" cy="500.2" r="1.5" fill="#e5e5e5"/>

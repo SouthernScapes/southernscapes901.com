@@ -130,7 +130,7 @@ WALL_LEGEND = [("Capstone", "Secured with adhesive for a clean, finished top."),
  ("Wall blocks", "Each course steps back slightly into the hill to resist soil pressure."),
  ("Geogrid", "Reinforcement layers tie taller walls into the soil behind them."),
  ("Drainage stone", "Clean gravel lets water drain instead of building pressure."),
- ("Filter fabric", "Keeps soil from clogging the drainage stone."),
+ ("Filter fabric", "Separates the clean drainage stone from the soil, so dirt can't clog the stone."),
  ("Compacted backfill", "Placed and compacted in layers."),
  ("Perforated drain pipe", "Carries water out at the base of the wall."),
  ("Buried first course", "Locks the bottom of the wall in place."),
@@ -352,7 +352,7 @@ def head(title, desc, path, p, schema, ogimg=SITE + "/img/hero.jpg", noindex=Fal
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <script>document.documentElement.className+=" js"</script>
 <link rel="preload" href="{p}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-{preload}<link rel="stylesheet" href="{p}css/site.css?v=31">
+{preload}<link rel="stylesheet" href="{p}css/site.css?v=32">
 {ga_snippet()}
 {ld(schema)}
 </head>
@@ -418,7 +418,7 @@ def footer(p, extra_js=""):
   <div class="coll-foot"><a class="btn btn-forest" href="{p}studio.html#s1">Use in the Project Studio</a><button class="btn btn-line-dk" type="button" data-clear>Clear collection</button></div>
 </aside>
 <div class="mbar">{tel("btn btn-line", PHONE + " Call", "mobile_bar")}{est("btn-gold", "Request a Consultation", "mobile_bar")}</div>
-<script src="{p}js/site.js?v=31" defer></script>{extra_js}
+<script src="{p}js/site.js?v=32" defer></script>{extra_js}
 </body>
 </html>
 '''
@@ -550,7 +550,7 @@ ANAT_PARTS = {
  "blocks": ("Retaining wall blocks", "The first course is buried, and each course steps back slightly into the hill.", "Blocks stacked straight up on grade, with no setback or burial, are far easier to push over."),
  "pipe": ("Perforated drain pipe", "Collects water behind the wall and carries it out.", "Water with no exit builds pressure behind the wall, one of the most common reasons walls fail."),
  "aggregate": ("Drainage aggregate", "Clean stone behind the wall lets water drain freely instead of building pressure.", "Backfilling with dirt holds water against the back of the wall."),
- "fabric": ("Geotextile separation", "Fabric between the stone and the soil keeps fine soil from clogging the drainage zone.", "Without it, soil slowly works into the stone and the drainage stops doing its job."),
+ "fabric": ("Geotextile separation", "Filter fabric separates the clean stone from the soil, so fine dirt can't clog the drainage zone.", "Without it, soil slowly works into the stone and the drainage stops doing its job."),
  "geogrid": ("Geogrid reinforcement", "Where the design requires it, layers of grid tie the wall into the soil mass behind it.", "Taller walls built without required reinforcement can bulge or overturn."),
  "backfill": ("Compacted backfill", "Soil behind the drainage zone is placed and compacted in layers.", "Loose, dumped fill settles and leaves dips and gaps behind the wall."),
  "cap": ("Capstones", "Adhered caps finish the wall and lock the top course.", "Loose caps shift, slide and get knocked off."),
@@ -562,7 +562,7 @@ ANAT_STEPS = [
  (3, "pad", "Foundation & leveling pad", "The subgrade is compacted, then topped with a compacted gravel pad set dead level."),
  (4, "blocks", "Wall blocks", "The first course goes in below grade. Each course above steps back into the hill."),
  (5, "pipe", "Perforated drain pipe", "A drain pipe at the base collects water behind the wall and carries it out."),
- (6, "aggregate", "Drainage aggregate & fabric", "Clean stone relieves water pressure. Geotextile fabric keeps soil from clogging it."),
+ (6, "aggregate", "Drainage aggregate & fabric", "Clean stone relieves water pressure. Filter fabric separates the clean stone from the soil so dirt can't clog it."),
  (7, "geogrid", "Geogrid & compacted backfill", "Where the design calls for it, geogrid ties the wall into soil that's compacted in layers."),
  (8, "cap", "Capstones", "Caps are adhered to finish the wall and lock the top course in place."),
  (9, "grade", "Finished grading", "The final grade sends surface water away from the wall. What's left to see is the part everyone notices."),
