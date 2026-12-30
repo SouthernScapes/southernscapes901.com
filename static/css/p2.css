@@ -477,3 +477,6 @@ body:not(:has(.endcap)) .site-footer{background:linear-gradient(180deg,rgba(14,2
   #anatomy .anat-below{margin-top:28px}
   #anatomy .anat-steps{padding-bottom:90px}
 }
+
+/* owner request: no part info box in the wall build section */
+#anatomy .anat-info{display:none!important}
