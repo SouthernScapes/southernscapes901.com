@@ -827,3 +827,10 @@ body:not(:has(.endcap)) .site-footer{background:linear-gradient(180deg,rgba(14,2
 .anat.exploded [data-part=fabric]{transform:translate(70px,0)}
 .anat.exploded [data-part=pipe]{transform:translate(30px,50px)}
 .anat.exploded [data-part=backfill]{transform:translate(60px,0)}
+/* phones: pinned wall drawing is smaller and has a solid backing; steps get the screen */
+@media (max-width:899px){
+  #anatomy .anat-stage{top:60px;background:var(--forest);padding:8px 0 10px;margin:0 -2px;z-index:3;box-shadow:0 14px 18px -10px var(--forest)}
+  #anatomy .anat-card svg{max-height:34vh;width:100%}
+  #anatomy .anat-below{margin-top:28px}
+  #anatomy .anat-steps{padding-bottom:90px}
+}
