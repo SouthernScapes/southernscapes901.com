@@ -232,3 +232,10 @@
     $$('[data-count]').forEach(function(el){cio.observe(el)});
   }
 })();
+
+/* phones: only the wall drawing stays pinned in the build animation; its controls sit below the steps */
+(function(){var sec=document.querySelector('[data-anat]');if(!sec)return;var st=sec.querySelector('.anat-stage'),wrap=sec.querySelector('.anat-wrap');if(!st||!wrap)return;
+var box=document.createElement('div');box.className='anat-below';var sels=['.anat-tools','.anat-info','.parts','.anat-note'];var mq=window.matchMedia('(max-width: 899px)');
+function place(){if(mq.matches){if(!box.parentNode)wrap.parentNode.insertBefore(box,wrap.nextSibling);sels.forEach(function(s){var el=sec.querySelector(s);if(el&&el.parentNode!==box)box.appendChild(el)})}
+else{sels.forEach(function(s){var el=box.querySelector(s);if(el)st.appendChild(el)});if(box.parentNode)box.parentNode.removeChild(box)}}
+place();if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place)})();
