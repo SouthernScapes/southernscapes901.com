@@ -60,6 +60,9 @@
   d.addEventListener('click',function(e){
     var a=e.target.closest('a[data-track]');if(!a)return;
     var prm={link_location:a.dataset.loc||'',page_path:location.pathname};
+    // ChatGPT ads pixel: these are clicks, not confirmed leads
+    var oa={phone_click:'phone_click',estimate_click:'consultation_click'}[a.dataset.track];
+    if(oa&&typeof window.oaiq==='function')window.oaiq('measure','custom',{type:'custom'},{custom_event_name:oa});
     if(window.ssTrack){window.ssTrack(a.dataset.track,prm);return}
     if(typeof window.gtag==='function')window.gtag('event',a.dataset.track,prm);else window.dataLayer.push(Object.assign({event:a.dataset.track},prm));
   });
